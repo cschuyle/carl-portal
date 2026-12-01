@@ -19,14 +19,13 @@ opt_in_facets: [aspirations, languages]
 
 about:
   - >-
-    I'm a **software generalist**, meaning I am a full-stack developer and hands-on coding
-    architect. I am strongest at **backend distributed systems and data engineering**. I'm
+    I'm a **software generalist**: a full-stack developer and hands-on coding architect,
+    strongest at **backend distributed systems, data and platform engineering**, with front-end
+    skills in React and TypeScript.
+  - >-
+    Flexible and pragmatic, I pivot easily between platforms, languages and technologies. I'm
     enthusiastic about AI-assisted development, and good old clean, lean software development,
     agile delivery, and collaboration.
-  - >-
-    Expert in backend systems, data and platform engineering, with front-end skills in React and
-    TypeScript. Flexible and pragmatic: able to pivot between platforms, languages and
-    technologies easily.
   - text: I have worked in software development for 30+ years.
     detail: true
   - facets: [aspirations]
