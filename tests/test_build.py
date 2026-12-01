@@ -59,3 +59,11 @@ def test_build_views(tmp_path):
     assert "Overstock.com" not in abbrev and "Overstock.com" in full
     assert "30+ years" not in abbrev and "30+ years" in full
     assert (out / "_headers").exists() and (out / "index.html").exists()
+
+
+def test_toc_entities_not_double_escaped(tmp_path):
+    out = tmp_path / "public"
+    build.build(out)
+    home = (out / "index.html").read_text()
+    assert "Languages &hellip; Created by Humans</a>" in home
+    assert "&amp;hellip;" not in home
