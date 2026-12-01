@@ -65,9 +65,11 @@ def test_build_views(tmp_path):
 def test_cv_focus_markup(tmp_path):
     out = tmp_path / "public"
     build.build(out)
+    abbrev = (out / "cv.html").read_text()
     full = (out / "full-cv.html").read_text()
-    assert '<div class="cv-focus" hidden>' in full  # shown by the script; without it, the whole CV
-    assert 'data-facet="data-search"' in full
+    assert '<div class="cv-focus" hidden>' in abbrev  # shown by the script; without it, whole CV
+    assert 'data-facet="data-search"' in abbrev
+    assert 'class="cv-focus"' not in full  # the full CV is always whole
     # An untagged item inherits its role's facets; a tagged one keeps its own.
     assert '<li data-facets="data-search">Modernized and expanded full-text search' in full
     assert '<p data-facets="data-search">Correlation, filtering' in full

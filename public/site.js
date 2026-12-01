@@ -28,8 +28,10 @@
   });
 })();
 
-// CV focus: chips narrow the CV to the chosen facets. The choice lives in the URL
-// (?focus=backend,ai) and nowhere else. Without JS the chips stay hidden and the CV shows whole.
+// CV focus: chips choose which facets of the CV show. By default every chip is pressed except the
+// opt-in ones (e.g. aspirations), and the whole CV shows apart from their items; unpressing a chip
+// hides what's only on its facet. The choice lives in the URL (?focus=backend,ai; none when it's
+// the default) and nowhere else. Without JS the chips stay hidden and the CV shows whole.
 (function () {
   var box = document.querySelector(".cv-focus");
   if (!box) return;
@@ -43,55 +45,60 @@
   var present = {};
   items.forEach(function (el) { facetsOf(el).forEach(function (f) { present[f] = true; }); });
   chips.forEach(function (c) { if (!present[c.dataset.facet]) c.hidden = true; });
-  var known = chips.filter(function (c) { return !c.hidden; })
+  var shown = chips.filter(function (c) { return !c.hidden; });
+  var known = shown.map(function (c) { return c.dataset.facet; });
+  // Opt-in facets: their items show only while their chip is pressed, which adds them to the rest.
+  var optIn = shown.filter(function (c) { return c.hasAttribute("data-opt-in"); })
     .map(function (c) { return c.dataset.facet; });
+  var isOptIn = function (f) { return optIn.indexOf(f) >= 0; };
+  var regular = known.filter(function (f) { return !isOptIn(f); });
+  var has = function (list, f) { return list.indexOf(f) >= 0; };
+  var same = function (a, b) {
+    return a.length === b.length && a.every(function (f) { return has(b, f); });
+  };
 
   function fromUrl() {
-    var raw = new URLSearchParams(location.search).get("focus") || "";
-    return raw.split(",").filter(function (f) { return known.indexOf(f) >= 0; });
+    var raw = new URLSearchParams(location.search).get("focus");
+    if (raw === null) return regular.slice();  // the default
+    return raw.split(",").filter(function (f) { return has(known, f); });
   }
 
   function apply(focus) {
-    var on = focus.length > 0;
-    chips.forEach(function (c) {
-      c.setAttribute("aria-pressed", focus.indexOf(c.dataset.facet) >= 0 ? "true" : "false");
-    });
+    var narrowing = focus.filter(function (f) { return !isOptIn(f); });
+    var all = same(narrowing, regular);  // every regular chip pressed: nothing narrowed
+    chips.forEach(function (c) { c.setAttribute("aria-pressed", has(focus, c.dataset.facet) ? "true" : "false"); });
     items.forEach(function (el) {
-      var match = !on || facetsOf(el).some(function (f) { return focus.indexOf(f) >= 0; });
+      var fs = facetsOf(el);
+      var match = fs.length && fs.every(isOptIn)
+        ? fs.some(function (f) { return has(focus, f); })
+        : all || fs.some(function (f) { return has(narrowing, f); });
       el.classList.toggle("focus-out", !match);
     });
     // A list with nothing left goes; a role with nothing left shrinks to its heading line.
     cv.querySelectorAll("ul").forEach(function (ul) {
-      var lis = ul.querySelectorAll("li[data-facets]");
-      if (!lis.length) return;
-      ul.classList.toggle("focus-out", on && !ul.querySelector("li[data-facets]:not(.focus-out)"));
+      if (!ul.querySelector("li[data-facets]")) return;
+      ul.classList.toggle("focus-out", !ul.querySelector("li[data-facets]:not(.focus-out)"));
     });
     cv.querySelectorAll(".role").forEach(function (r) {
-      r.classList.toggle("focus-collapsed", on && !r.querySelector("[data-facets]:not(.focus-out)"));
+      r.classList.toggle("focus-collapsed", !all && !r.querySelector("[data-facets]:not(.focus-out)"));
     });
-    var names = chips.filter(function (c) { return focus.indexOf(c.dataset.facet) >= 0; })
-      .map(function (c) { return c.textContent; });
+    var isDefault = same(focus, regular);
     status.innerHTML = "";
-    if (on) {
-      status.appendChild(document.createTextNode("Showing " + names.join(", ") + ". "));
-      var clear = document.createElement("button");
-      clear.type = "button";
-      clear.className = "linklike";
-      clear.textContent = "Show everything";
-      clear.addEventListener("click", function () { set([]); });
-      status.appendChild(clear);
+    if (!isDefault) {
+      var reset = document.createElement("button");
+      reset.type = "button";
+      reset.className = "linklike";
+      reset.textContent = "Reset";
+      reset.addEventListener("click", function () { set(regular.slice()); });
+      status.appendChild(reset);
     }
-    // The Abbreviated / Full links keep the focus.
-    document.querySelectorAll("a[data-keep-query]").forEach(function (a) {
-      a.search = on ? "?focus=" + focus.join(",") : "";
-    });
     document.dispatchEvent(new Event("cv:changed"));  // pagination redoes the pages
   }
 
   function set(focus) {
     var url = new URL(location.href);
-    if (focus.length) url.searchParams.set("focus", focus.join(","));
-    else url.searchParams.delete("focus");
+    if (same(focus, regular)) url.searchParams.delete("focus");
+    else url.searchParams.set("focus", focus.join(","));
     history.replaceState(null, "", url.pathname + url.search.replace(/%2C/g, ",") + url.hash);
     apply(focus);
   }

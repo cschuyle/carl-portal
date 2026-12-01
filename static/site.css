@@ -124,9 +124,9 @@ kbd { font-family: var(--mono); font-size: .9em; }
   --border: #d6cdbb;
   color: var(--text);
 }
-.cv-toolbar { position: sticky; top: var(--nav-h); z-index: 4; max-width: 52rem; margin: -1rem auto 1rem;
-  padding: .6rem 0; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between;
-  gap: .6rem 1rem; background: var(--bg); border-bottom: 1px solid var(--border); }
+.cv-toolbar { position: sticky; top: var(--nav-h); z-index: 4; max-width: 52rem; margin: -1rem auto 1rem; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between;
+  gap: .6rem 1rem; background: #24222b; border: 1px solid #36333f; border-radius: .5rem;
+  padding: .6rem .9rem; }
 .cv-focus { flex: 1 1 28rem; display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .6rem; }
 .cv-focus[hidden] { display: none; }
 .cv-focus-label { font-size: .85rem; color: var(--muted); }

@@ -5,19 +5,21 @@
 {% block title %}{{ cv.title }}{% endblock %}
 {% block content %}
 <div class="cv-toolbar">
+  {% if view != 'full' %}
   <div class="cv-focus" hidden>
     <span class="cv-focus-label" id="cv-focus-label">Focus on:</span>
     <div class="chips" role="group" aria-labelledby="cv-focus-label">
-      {% for key, label in cv_facets.items() %}<button type="button" class="chip" data-facet="{{ key }}" aria-pressed="false">{{ label }}</button>
+      {% for key, label in cv_facets.items() %}<button type="button" class="chip" data-facet="{{ key }}"{% if key in cv.opt_in_facets %} data-opt-in{% endif %} aria-pressed="false">{{ label }}</button>
       {% endfor %}
     </div>
     <p class="cv-focus-status" aria-live="polite"></p>
   </div>
+  {% endif %}
   <div class="cv-actions">
     {% if view == 'full' %}
-    <a class="btn" href="cv.html" data-keep-query>Abbreviated CV</a>
+    <a class="btn" href="cv.html">View as Resume</a>
     {% else %}
-    <a class="btn" href="full-cv.html" data-keep-query>Full CV</a>
+    <a class="btn" href="full-cv.html">View as CV</a>
     {% endif %}
     <button class="btn" type="button" data-print>Print / Save as PDF</button>
   </div>

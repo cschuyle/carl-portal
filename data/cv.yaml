@@ -12,6 +12,9 @@ description: Professional experience, education, and skills
 email: carl@dragnon.com
 homepage: https://carlschuyler.com
 
+# Focus chips whose items are hidden until the chip is pressed (pressing adds them).
+opt_in_facets: [aspirations]
+
 about:
   - >-
     I'm a **software generalist**, meaning I am a full-stack developer and hands-on coding
