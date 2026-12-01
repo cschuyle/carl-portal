@@ -145,7 +145,7 @@ def normalise_portfolio(data: dict) -> list[dict]:
         if p.get("image") and not (STATIC / p["image"]).is_file():
             raise BuildError(f"portfolio.yaml: {p['slug']!r} image not found: static/{p['image']}")
         for key, default in (("stack", []), ("facets", []), ("url", None), ("demo", None),
-                             ("repo", None), ("guest", None), ("image", None),
+                             ("repo", None), ("guest", None), ("image", None), ("dot", None),
                              ("draft", False)):
             p.setdefault(key, default)
     return projects

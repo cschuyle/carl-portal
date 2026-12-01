@@ -8,6 +8,7 @@
 # guest    site path that signs a visitor in as a guest (optional)
 # image    path under static/       (optional; 1200x750 WebP)
 # facets   keys from facets.yaml
+# dot      colour of a trailing . in the name, as on the app's logo (optional)
 # draft    true until reviewed; release builds refuse drafts
 
 projects:
@@ -42,6 +43,7 @@ projects:
 
   - slug: gnfj
     name: gnfj.
+    dot: "#ec6a35"
     tagline: A better job search app.
     summary: >-
       A job search app that I built because I thought I could do better. Pulls jobs from public boards, ranks according to personal criteria, and lets you track applications and potential leads.

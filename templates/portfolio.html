@@ -14,7 +14,7 @@
     {% if primary %}</a>{% else %}</div>{% endif %}
     {% endif %}
     <div class="card-body">
-      <h2 class="card-title">{{ p.name }}{% if p.draft %} <span class="badge badge-draft">Draft</span>{% endif %}</h2>
+      <h2 class="card-title">{% if p.dot and p.name.endswith(".") %}{{ p.name[:-1] }}<span style="color: {{ p.dot }}">.</span>{% else %}{{ p.name }}{% endif %}{% if p.draft %} <span class="badge badge-draft">Draft</span>{% endif %}</h2>
       <p class="card-tagline">{{ p.tagline | mdi }}</p>
       <p>{{ p.summary | mdi }}</p>
       {% if p.stack %}
