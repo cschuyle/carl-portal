@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import filecmp
+import hashlib
 import re
 import shutil
 import subprocess
@@ -198,6 +199,13 @@ def load_yaml(path: Path):
             raise BuildError(f"{path.relative_to(ROOT)}: {e}") from None
 
 
+def asset(path: str) -> str:
+    """A static/ file's URL with a short hash of its contents: a changed file gets a new URL, so
+    browsers don't keep showing a cached old copy."""
+    digest = hashlib.sha256((STATIC / path).read_bytes()).hexdigest()[:10]
+    return f"{path}?v={digest}"
+
+
 def make_env() -> Environment:
     env = Environment(loader=FileSystemLoader(TEMPLATES), autoescape=True,
                       undefined=StrictUndefined, trim_blocks=True, lstrip_blocks=True,
@@ -205,6 +213,7 @@ def make_env() -> Environment:
     env.filters["md"] = md_block
     env.filters["mdi"] = md_inline
     env.filters["full_marks"] = full_marks
+    env.filters["asset"] = asset
     return env
 
 

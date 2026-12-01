@@ -10,7 +10,7 @@
     {% set primary = (root ~ p.guest if p.guest) or p.url or p.demo or p.repo %}
     {% if p.image %}
     {% if primary %}<a class="card-img" href="{{ primary }}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">{% else %}<div class="card-img">{% endif %}
-      <img src="{{ root }}{{ p.image }}" alt="" width="1200" height="750" loading="lazy">
+      <img src="{{ root }}{{ p.image | asset }}" alt="" width="1200" height="750" loading="lazy">
     {% if primary %}</a>{% else %}</div>{% endif %}
     {% endif %}
     <div class="card-body">

@@ -48,7 +48,6 @@ projects:
     stack: [Python, FastAPI, htmx, TypeScript, PostgreSQL, SQLite]
     facets: [data-search, backend, frontend]
     status: live
-    url: https://gnfj.com
     guest: go/gnfj
     image: img/projects/gnfj.webp
     

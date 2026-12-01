@@ -10,10 +10,10 @@
   <meta name="author" content="Carlton Schuyler">
   {% block meta %}{% endblock %}
   <title>{% block title %}Carlton Schuyler{% endblock %}</title>
-  <link rel="icon" href="{{ root }}favicon.ico" sizes="16x16 32x32 48x48">
-  <link rel="icon" href="{{ root }}favicon-32.png" type="image/png" sizes="32x32">
-  <link rel="apple-touch-icon" href="{{ root }}apple-touch-icon.png">
-  <link rel="stylesheet" href="{{ root }}site.css">
+  <link rel="icon" href="{{ root }}{{ "favicon.ico" | asset }}" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="{{ root }}{{ "favicon-32.png" | asset }}" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="{{ root }}{{ "apple-touch-icon.png" | asset }}">
+  <link rel="stylesheet" href="{{ root }}{{ "site.css" | asset }}">
 </head>
 <body class="page-{{ page }}">
   <a class="skip" href="#main">Skip to content</a>
@@ -45,6 +45,6 @@
     Source code licensed under <a href="https://www.gnu.org/licenses/gpl-3.0.en.html" target="_blank" rel="noopener">GPL-3.0</a>.</p>
     <p>Copyright &copy; {{ year }} by Carlton Schuyler</p>
   </footer>
-  <script src="{{ root }}site.js" defer></script>
+  <script src="{{ root }}{{ "site.js" | asset }}" defer></script>
 </body>
 </html>

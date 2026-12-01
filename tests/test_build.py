@@ -1,4 +1,5 @@
 import importlib.util
+import re
 from pathlib import Path
 
 import pytest
@@ -94,3 +95,12 @@ def test_portfolio_page(tmp_path):
     assert 'href="portfolio.html" aria-current="page"' in page
     assert 'href="go/snooze-news"' in page
     assert 'href="go/gnfj"' in page
+
+
+def test_asset_urls_change_with_contents(tmp_path, monkeypatch):
+    (tmp_path / "a.css").write_text("x")
+    monkeypatch.setattr(build, "STATIC", tmp_path)
+    first = build.asset("a.css")
+    assert re.fullmatch(r"a\.css\?v=[0-9a-f]{10}", first)
+    (tmp_path / "a.css").write_text("y")
+    assert build.asset("a.css") != first
