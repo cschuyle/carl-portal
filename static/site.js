@@ -79,6 +79,10 @@
       if (!ul.querySelector("li[data-facets]")) return;
       ul.classList.toggle("focus-out", !ul.querySelector("li[data-facets]:not(.focus-out)"));
     });
+    // A section with nothing left goes, heading and all.
+    cv.querySelectorAll(".cv-section").forEach(function (sec) {
+      sec.classList.toggle("focus-out", !sec.querySelector("[data-facets]:not(.focus-out)"));
+    });
     cv.querySelectorAll(".role").forEach(function (r) {
       r.classList.toggle("focus-collapsed", !all && !r.querySelector("[data-facets]:not(.focus-out)"));
     });

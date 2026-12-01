@@ -75,6 +75,16 @@
   <p>{{ e.degree }}</p>
   {% endfor %}
 
+  {% if cv.languages %}
+  <section class="cv-section">
+    <h2 id="languages">Languages</h2>
+    <ul>
+      {% for x in cv.languages %}{% call show(x) %}<li data-facets="{{ x.facets | join(' ') }}">{{ text(x) }}</li>
+      {% endcall %}{% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
   {% if view == 'full' %}
   <h2 id="references">References</h2>
   <p>{{ cv.references }}</p>

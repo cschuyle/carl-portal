@@ -13,7 +13,7 @@ email: carl@dragnon.com
 homepage: https://carlschuyler.com
 
 # Focus chips whose items are hidden until the chip is pressed (pressing adds them).
-opt_in_facets: [aspirations]
+opt_in_facets: [aspirations, languages]
 
 about:
   - >-
@@ -37,8 +37,8 @@ about:
 directions:
   - label: Currently active
     text: >-
-      Java, Kotlin, Spring Boot, Python, Bash, TypeScript, Clojure, Datomic, Elasticsearch,
-      Lucene, cloud deployment (Kubernetes, AWS, GCP), AI-assisted coding.
+      Java, Kotlin, Spring Boot, Python (especially NLP, ML, and AI ecosystem), Bash, TypeScript, Elasticsearch,
+      Lucene, cloud deployment (Kubernetes, AWS, GCP), AI-assisted coding (Claude Code, LangChain).
   - label: When I have time
     facets: [aspirations]
     text: >-
@@ -349,6 +349,10 @@ education:
   - school: The Ohio State University — Columbus
     dates: August 1991 – March 1993
     degree: M.S. in Computer and Information Science, concentration in Computational Linguistics.
+
+languages:
+  - text: "Fluent in English, Spanish, and French. I speak German, Russian, Hungarian, and Portuguese to varying degrees."
+    facets: [languages]
 
 references: Available upon request.
 
