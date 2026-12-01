@@ -26,11 +26,13 @@ make lint      # ruff
 ## Deploy
 
 ```
-make deploy
+deploy/cloudflare.sh
 ```
 
-Release build, commits `public/` if it changed, requires a clean tree, pushes. Cloudflare Pages serves
-the repo with build output directory `public`. `make hooks` installs a pre-commit hook that rejects
-commits while `public/` is stale.
+Runs tests and lint, then a release build that must match the committed `public/` (no draft/TODO
+content). Refuses uncommitted changes or a branch behind origin. Tags the commit
+`release-v<version>`, pushes the tag and the branch; Cloudflare Pages deploys from GitHub
+(build command empty, build output directory `public`). `make hooks` installs a pre-commit hook
+that rejects commits while `public/` is stale.
 
 Cloudflare URL: https://carl-portal.pages.dev/
