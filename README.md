@@ -80,11 +80,13 @@ Currently:
 4. After deploying, check:
 
    ```
-   curl -sI https://carlschuyler.com/go/snooze-news
+   curl -s -o /dev/null -D - https://carlschuyler.com/go/snooze-news
    ```
 
    Expect `302`, `Cache-Control: no-store`, and a `Location: https://snooze.news/login/guest?t=...`
-   whose `t=` differs on every call.
+   whose `t=` differs on every call. A `503` means the variables are missing from this deployment.
+   Use a GET as above, not `curl -I`: the function answers only GET, so a HEAD request falls through
+   to the static site and answers 200, which proves nothing.
 
 To add another app: copy `functions/go/snooze-news.js` to `functions/go/<app>.js` with its own pair of
 variables, set them as in step 2, and add `guest: go/<app>` to its card in `data/portfolio.yaml`.
