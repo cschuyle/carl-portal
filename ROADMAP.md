@@ -12,3 +12,11 @@
   - Content: facet tags on every role and bullet in `data/cv.yaml`, and more of it where a
     facet is thin (e.g. an "Independent projects" entry from the portfolio), drafts marked
     DRAFT / TODO for review (release builds refuse them).
+- **Full CV close to the European standard (Europass) format:** the full CV laid out in the
+  Europass CV's sections and order, from the same `data/cv.yaml`: personal information; work
+  experience (dates, employer, place, role, then activities); education and training (dates,
+  institution, qualification); language skills with CEFR levels (A1–C2) per language for
+  understanding, speaking and writing; digital and other skills; other sections as needed
+  (projects, references). Still faceted and printable; the abbreviated CV stays as it is.
+  Some of this is new content (e.g. CEFR levels for each language): drafts marked DRAFT /
+  TODO for review.

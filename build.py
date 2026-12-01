@@ -84,6 +84,8 @@ def normalise_cv(cv: dict) -> dict:
     cv["about"] = [as_item(a) for a in cv.get("about", [])]
     cv["projects"] = [as_item(p) for p in cv.get("projects", [])]
     cv["fun_facts"] = [as_item(f) for f in cv.get("fun_facts", [])]
+    for d in cv.setdefault("directions", []):
+        d.setdefault("facets", [])
     for role in cv["roles"]:
         for key in ("org", "title", "dates"):
             if key not in role:
@@ -115,6 +117,8 @@ def used_facets(cv: dict) -> list[tuple[str, str]]:
             out += [(where, f) for f in b["facets"]]
             for x in b.get("bullets", []):
                 out += [(where, f) for f in x["facets"]]
+    for d in cv["directions"]:
+        out += [(f"directions {d['label']}", f) for f in d["facets"]]
     for p in cv["projects"]:
         out += [("projects", f) for f in p["facets"]]
     return out
@@ -233,6 +237,10 @@ def build(out: Path, release: bool = False) -> None:
         if drafts:
             raise BuildError("release build has DRAFT/TODO content:\n  " + "\n  ".join(drafts))
 
+    # The CV's focus chips: facets the CV uses, in facets.yaml's order.
+    cv_used = {f for _, f in used_facets(cv)}
+    cv_facets = {k: v for k, v in facets.items() if k in cv_used}
+
     env = make_env()
     common = {"year": dt.date.today().year, "root": ""}
 
@@ -250,10 +258,10 @@ def build(out: Path, release: bool = False) -> None:
         "portfolio.html": env.get_template("portfolio.html").render(
             **common, page="portfolio", projects=projects, facets=facets),
         "cv.html": env.get_template("cv.html").render(
-            **common, page="cv", cv=cv, view="abbrev",
+            **common, page="cv", cv=cv, view="abbrev", cv_facets=cv_facets,
             updated=human_date(updated_date(DATA / "cv.yaml"))),
         "full-cv.html": env.get_template("cv.html").render(
-            **common, page="cv", cv=cv, view="full",
+            **common, page="cv", cv=cv, view="full", cv_facets=cv_facets,
             updated=human_date(updated_date(DATA / "cv.yaml"))),
     }
     for name, html in pages.items():

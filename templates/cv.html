@@ -4,18 +4,27 @@
 {% block meta %}<meta name="description" content="{{ cv.description }}">{% endblock %}
 {% block title %}{{ cv.title }}{% endblock %}
 {% block content %}
-<article class="prose cv">
-  <div class="cv-head">
-    <h1 class="page-title">{{ cv.title }}</h1>
-    <div class="cv-actions">
-      {% if view == 'full' %}
-      <a class="btn" href="cv.html">Abbreviated CV</a>
-      {% else %}
-      <a class="btn" href="full-cv.html">Full CV</a>
-      {% endif %}
-      <button class="btn" type="button" data-print>Print / Save as PDF</button>
+<div class="cv-toolbar">
+  <div class="cv-focus" hidden>
+    <span class="cv-focus-label" id="cv-focus-label">Focus on:</span>
+    <div class="chips" role="group" aria-labelledby="cv-focus-label">
+      {% for key, label in cv_facets.items() %}<button type="button" class="chip" data-facet="{{ key }}" aria-pressed="false">{{ label }}</button>
+      {% endfor %}
     </div>
+    <p class="cv-focus-status" aria-live="polite"></p>
   </div>
+  <div class="cv-actions">
+    {% if view == 'full' %}
+    <a class="btn" href="cv.html" data-keep-query>Abbreviated CV</a>
+    {% else %}
+    <a class="btn" href="full-cv.html" data-keep-query>Full CV</a>
+    {% endif %}
+    <button class="btn" type="button" data-print>Print / Save as PDF</button>
+  </div>
+</div>
+<div class="cv" data-paginate>
+<article class="prose sheet">
+  <h1 class="page-title">{{ cv.title }}</h1>
   <p class="cv-contact">
     <span><strong>Contact:</strong> {{ cv.email }}</span>
     <span><strong>Home page:</strong> <a href="{{ cv.homepage }}">{{ cv.homepage }}</a></span>
@@ -23,12 +32,12 @@
   </p>
 
   <h2 id="about">About</h2>
-  {% for a in cv.about %}{% call show(a) %}<p>{{ text(a) }}</p>
+  {% for a in cv.about %}{% call show(a) %}<p{% if a.facets %} data-facets="{{ a.facets | join(' ') }}"{% endif %}>{{ text(a) }}</p>
   {% endcall %}{% endfor %}
 
   <h3 id="technical-directions">Technical directions</h3>
   {% for d in cv.directions %}
-  <p><strong>{{ d.label }}:</strong> {{ d.text | mdi }}</p>
+  <p{% if d.facets %} data-facets="{{ d.facets | join(' ') }}"{% endif %}><strong>{{ d.label }}:</strong> {{ d.text | mdi }}</p>
   {% endfor %}
 
   <h2 id="experience">Experience</h2>
@@ -40,11 +49,11 @@
     {% for b in r.blocks %}{% call show(b) %}
     {% if 'bullets' in b %}
     <ul>
-      {% for x in b.bullets %}{% call show(x) %}<li>{{ text(x) }}</li>
+      {% for x in b.bullets %}{% call show(x) %}<li data-facets="{{ (x.facets or b.facets or r.facets) | join(' ') }}">{{ text(x) }}</li>
       {% endcall %}{% endfor %}
     </ul>
     {% else %}
-    <p>{{ text(b) }}</p>
+    <p data-facets="{{ (b.facets or r.facets) | join(' ') }}">{{ text(b) }}</p>
     {% endif %}
     {% endcall %}{% endfor %}
   </section>
@@ -52,8 +61,8 @@
 
   <h2 id="projects">Selected projects and engagements</h2>
   <p>{{ cv.projects_intro }}</p>
-  <ul>
-    {% for p in cv.projects %}{% call show(p) %}<li>{{ text(p) }}</li>
+  <ul class="cv-projects">
+    {% for p in cv.projects %}{% call show(p) %}<li data-facets="{{ p.facets | join(' ') }}">{{ text(p) }}</li>
     {% endcall %}{% endfor %}
   </ul>
 
@@ -75,4 +84,5 @@
   </ul>
   {% endif %}
 </article>
+</div>
 {% endblock %}

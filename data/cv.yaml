@@ -18,11 +18,14 @@ about:
     architect. I am strongest at **backend distributed systems and data engineering**. I'm
     enthusiastic about AI-assisted development, and good old clean, lean software development,
     agile delivery, and collaboration.
-  - >-
-    [[full: I have worked in software development for 30+ years. ]] I am fascinated by software
-    related to data and semantic processing, e.g. machine learning, computational linguistics,
-    natural language processing, and information retrieval. This dovetails nicely with modern AI
-    driven development.
+  - text: I have worked in software development for 30+ years.
+    detail: true
+  - facets: [aspirations]
+    text: >-
+      I am fascinated by software
+      related to data and semantic processing, e.g. machine learning, computational linguistics,
+      natural language processing, and information retrieval. This dovetails nicely with modern AI
+      driven development.
   - text: >-
       Aside from coding and designing, I’ve authored and taught courses on Java Spring enterprise
       architecture and API design.
@@ -34,10 +37,12 @@ directions:
       Java, Kotlin, Spring Boot, Python, Bash, TypeScript, Clojure, Datomic, Elasticsearch,
       Lucene, cloud deployment (Kubernetes, AWS, GCP), AI-assisted coding.
   - label: When I have time
+    facets: [aspirations]
     text: >-
       Agentic systems (MCP etc), Go, Big Data, deeper AI, NLP, visualization, Scala, React and
       modern web application frameworks in general.
   - label: Farther out (interests)
+    facets: [aspirations]
     text: >-
       Haskell, F#, Julia, Rust, PureScript, quantum computing, semantic web and RDF.
 
@@ -45,19 +50,22 @@ roles:
   - org: Ritchie Bros
     title: Senior Software Engineer
     dates: June 30, 2025 – October 20, 2025
+    facets: [backend]
     location: Westchester, Illinois
     blocks:
       - >-
         Built a greenfield asset management system using Java, Springboot, PostgreSQL, Kafka, and
         AWS OpenSearch. Took lead role in the design and implementation of a workflow framework
         to ensure data integrity in asset ingestion and sale.
-      - >-
-        **Tooling:** Snyk, CircleCI, LaunchDarkly, Amazon Q (Copilot as well), Honeycomb,
-        Kubernetes, Retool.
+      - facets: [tooling]
+        text: >-
+          **Tooling:** Snyk, CircleCI, LaunchDarkly, Amazon Q (Copilot as well), Honeycomb,
+          Kubernetes, Retool.
 
   - org: Oracle
     title: Principal Member of Technical Staff / Principal Software Developer
     dates: June 17, 2024 – April 11, 2025
+    facets: [cloud-platform, backend, tooling]
     blocks:
       - >-
         Infrastructure behind **Visual Builder**: services to create and deploy web applications
@@ -68,6 +76,7 @@ roles:
   - org: Broadcom
     title: Staff Solutions Architect
     dates: June 2018 – January 26, 2024 (5 years 8 months)
+    facets: [cloud-platform, leadership-teaching]
     note: >-
       (Formerly VMware; VMware acquired Pivotal December 31, 2019; Broadcom acquired VMware in a
       later consolidation.)
@@ -76,14 +85,16 @@ roles:
           - >-
             Continuation of the Pivotal / VMware platform and customer-facing solutions work
             below; engagement spanned the corporate transitions.
-          - >-
-            Authored an delivered in-person courses on Cloud Native Java applications. After
-            2020, they became online and self-paced. Example: Building REST APIs using Spring
-            Boot (https://spring.academy/courses/building-a-rest-api-with-spring-boot).
+          - facets: [leadership-teaching]
+            text: >-
+              Authored an delivered in-person courses on Cloud Native Java applications. After
+              2020, they became online and self-paced. Example: Building REST APIs using Spring
+              Boot (https://spring.academy/courses/building-a-rest-api-with-spring-boot).
 
   - org: Thoughtworks
     title: Lead Developer
     dates: September 2017 – June 2018 (10 months)
+    facets: [leadership-teaching, cloud-platform]
     blocks:
       - >-
         Consulting developer embedded with customer teams on site: cloud software delivery and
@@ -96,32 +107,40 @@ roles:
   - org: CA Technologies
     title: Senior Software Engineer
     dates: July 2010 – August 2017 · 7 years 2 months
+    facets: [backend, data-search]
     location: Boulder, Colorado
     note: (CA acquired Rally Software July 2015; CA was later acquired by Broadcom.)
     blocks:
-      - >-
-        I worked on the **Rally Software** product (also known as CA Agile Central): an Agile
-        Lifecycle Project Management SaaS product. I developed in Java and Javascript, and
-        performed various roles as needed: DevOps, deployment, support, technical leadership,
-        mentoring, advocating for innovation, and presenting.
+      - facets: [backend, frontend, leadership-teaching]
+        text: >-
+          I worked on the **Rally Software** product (also known as CA Agile Central): an Agile
+          Lifecycle Project Management SaaS product. I developed in Java and Javascript, and
+          performed various roles as needed: DevOps, deployment, support, technical leadership,
+          mentoring, advocating for innovation, and presenting.
       - bullets:
-          - >-
-            Completely refactored existing test suites. Decreased test execution time by orders
-            of magnitude.
-          - Created new modules for security and scalability, in Scala and Clojure, using Kafka.
-          - >-
-            Introduced Kafka, Hazelcast, and Datomic to drastically reduce latency between data
-            change and user-facing changes.
-          - >-
-            Modernized and expanded full-text search (Solr upgrade, faceting, boosting,
-            relevance); modularized the system and moved search stack toward **Elasticsearch**.
-      - >-
-        We created an agile and lean process: Continuous Deployment, Scrum, pairing, TDD, and
-        Kanban/lean. The team helped introduce the SAFe enterprise agile-at-scale framework.
+          - facets: [tooling]
+            text: >-
+              Completely refactored existing test suites. Decreased test execution time by orders
+              of magnitude.
+          - text: Created new modules for security and scalability, in Scala and Clojure, using Kafka.
+            facets: [backend]
+          - facets: [backend]
+            text: >-
+              Introduced Kafka, Hazelcast, and Datomic to drastically reduce latency between data
+              change and user-facing changes.
+          - facets: [data-search]
+            text: >-
+              Modernized and expanded full-text search (Solr upgrade, faceting, boosting,
+              relevance); modularized the system and moved search stack toward **Elasticsearch**.
+      - facets: [leadership-teaching]
+        text: >-
+          We created an agile and lean process: Continuous Deployment, Scrum, pairing, TDD, and
+          Kanban/lean. The team helped introduce the SAFe enterprise agile-at-scale framework.
 
   - org: Overstock.com
     title: Senior Developer
     dates: November 2009 – December 2009 · 2 months
+    facets: [backend, frontend]
     detail: true
     blocks:
       - Web site and internal systems—mostly Java web and backend programming.
@@ -129,6 +148,7 @@ roles:
   - org: Thoughtworks
     title: Consultant / Senior Developer
     dates: August 2007 – May 2009 · 1 year 10 months
+    facets: [tooling, backend]
     location: San Francisco and Chicago
     detail: true
     blocks:
@@ -141,6 +161,7 @@ roles:
   - org: DeepData
     title: Consultant
     dates: December 2006 – August 2007 · 9 months
+    facets: [data-search]
     detail: true
     blocks:
       - >-
@@ -150,6 +171,7 @@ roles:
   - org: Ask.com
     title: Senior Research Engineer
     dates: March 2006 – November 2006 · 9 months
+    facets: [data-search]
     location: Oakland, California
     detail: true
     blocks:
@@ -163,13 +185,15 @@ roles:
   - org: Aplicor International
     title: Office Director and Development Team Lead
     dates: September 2005 – March 2006 · 7 months
+    facets: [leadership-teaching]
     location: San José, Costa Rica
     detail: true
     blocks:
-      - >-
-        **Team lead:** Enhanced a hosted CRM product for mid-size organizations. **C#, ASP.NET,
-        JavaScript, Ajax, SQL Server.** Code generation, metadata-driven relational framework,
-        TDD, continuous integration, agile methods, distributed teams, refactoring.
+      - facets: [backend, frontend, leadership-teaching]
+        text: >-
+          **Team lead:** Enhanced a hosted CRM product for mid-size organizations. **C#, ASP.NET,
+          JavaScript, Ajax, SQL Server.** Code generation, metadata-driven relational framework,
+          TDD, continuous integration, agile methods, distributed teams, refactoring.
       - >-
         **Director:** Day-to-day operations of a seven-person office—HR, payroll, purchasing,
         project management, and operations.
@@ -177,6 +201,7 @@ roles:
   - org: Horizon 20 Inc.
     title: Chief Software Architect
     dates: September 2003 – September 2005 · 2 years 1 month
+    facets: [backend, leadership-teaching]
     location: San José, Costa Rica
     detail: true
     blocks:
@@ -191,6 +216,7 @@ roles:
   - org: Intel Corporation
     title: Senior Programmer / Analyst
     dates: September 2001 – September 2003 · 2 years 1 month
+    facets: [data-search, backend]
     location: San José, Costa Rica
     detail: true
     blocks:
@@ -204,6 +230,7 @@ roles:
   - org: ExpLore Reasoning Systems
     title: Senior Consultant
     dates: March 2000 – May 2001 · 1 year 3 months
+    facets: [backend, ai]
     location: McLean, Virginia
     detail: true
     blocks:
@@ -218,6 +245,7 @@ roles:
   - org: American Management Systems (now CGI-AMS)
     title: Senior Technical Staff
     dates: May 1998 – March 2000 · 1 year 11 months
+    facets: [backend]
     location: Düsseldorf, Germany
     detail: true
     blocks:
@@ -230,6 +258,7 @@ roles:
   - org: ExpLore Reasoning Systems
     title: Consultant
     dates: June 1996 – May 1998 · 2 years
+    facets: [backend, data-search]
     location: McLean, Virginia
     detail: true
     blocks:
@@ -242,6 +271,7 @@ roles:
   - org: TASC
     title: Member of Technical Staff
     dates: April 1993 – June 1996 · 3 years 3 months
+    facets: [data-search, ai]
     location: Reston, Virginia
     detail: true
     blocks:
@@ -254,6 +284,7 @@ roles:
   - org: IICA (Instituto Interamericano de Cooperación para la Agricultura)
     title: Intern
     dates: 1991–1992
+    facets: [data-search]
     location: San José, Costa Rica
     detail: true
     blocks:
@@ -274,6 +305,7 @@ roles:
   - org: GTE Laboratories
     title: Summer Intern
     dates: "1991"
+    facets: [data-search, frontend]
     location: Waltham, Massachusetts · less than one year
     detail: true
     blocks:
@@ -281,19 +313,30 @@ roles:
 
 projects_intro: "Representative initiatives across employers (approximate periods where noted):"
 projects:
-  - "**Asset Management** (Ritchie Bros) - 2025: Java, Postgres, Kafka. Replacement of legacy system."
-  - "**Cloud Infrastructure** (Oracle) - 2024: Java and OCI. Data and Control Plane development for Oracle Visual Builder."
-  - "**Video and Chat** (VMware) - 2023: Go. Video streaming and chat."
-  - "**LMS, Education** (VMware) — 2021–2023: Java, Elm, Kubernetes. Self-paced online Java Architecture education."
-  - "**NAVICA** (VMware) — 2020: iOS, Swift. Mobile app for contact tracing."
-  - "**Groundskeeper** (Pivotal) — 2019: Elm, Kotlin; auto-provisioning of users, accounts, and virtual environments; Conductor (Netflix open-source workflow engine)."
-  - "**Education** (Pivotal) — 2018: Java course code bases; nontrivial Git workflows. Authored and presented live courses on Java, Spring, and REST."
-  - "**Object Changes and Search** (Rally) — 2016–2017: EclipseLink, Oracle, Kafka data pipeline, Solr then Elasticsearch, Clojure, Datomic."
+  - text: "**Asset Management** (Ritchie Bros) - 2025: Java, Postgres, Kafka. Replacement of legacy system."
+    facets: [backend]
+  - text: "**Cloud Infrastructure** (Oracle) - 2024: Java and OCI. Data and Control Plane development for Oracle Visual Builder."
+    facets: [cloud-platform, backend]
+  - text: "**Video and Chat** (VMware) - 2023: Go. Video streaming and chat."
+    facets: [backend]
+  - text: "**LMS, Education** (VMware) — 2021–2023: Java, Elm, Kubernetes. Self-paced online Java Architecture education."
+    facets: [leadership-teaching, frontend, cloud-platform]
+  - text: "**NAVICA** (VMware) — 2020: iOS, Swift. Mobile app for contact tracing."
+    facets: [frontend]
+  - text: "**Groundskeeper** (Pivotal) — 2019: Elm, Kotlin; auto-provisioning of users, accounts, and virtual environments; Conductor (Netflix open-source workflow engine)."
+    facets: [cloud-platform, frontend, tooling]
+  - text: "**Education** (Pivotal) — 2018: Java course code bases; nontrivial Git workflows. Authored and presented live courses on Java, Spring, and REST."
+    facets: [leadership-teaching]
+  - text: "**Object Changes and Search** (Rally) — 2016–2017: EclipseLink, Oracle, Kafka data pipeline, Solr then Elasticsearch, Clojure, Datomic."
+    facets: [data-search, backend]
   - text: "**ALM Zuul** (Rally) — 2015: Clojure; authentication for agile lifecycle management."
+    facets: [backend]
     detail: true
   - text: "**New Code Quality Dashboard** (Thoughtworks) — San Francisco, 2007: Ruby on Rails. Code-quality dashboard (complexity, cohesion, change-focused metrics)."
+    facets: [tooling, frontend]
     detail: true
   - text: "**Ask Local** (Ask.com): maps, locale, and reviews search."
+    facets: [data-search]
     detail: true
 
 education:

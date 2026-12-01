@@ -1,4 +1,4 @@
-/* Fixed dark theme, nocturne violet accents. */
+/* Fixed dark theme, nocturne violet accents. The CV page is paper instead (.page-cv below). */
 :root {
   --bg: #000;
   --surface: #0d0b14;
@@ -7,10 +7,12 @@
   --h1: #c4b5fd;
   --h2: #a78bfa;
   --accent: #7c3aed;
+  --on-accent: #e6e3ef;
   --link: #c4b5fd;
   --border: #2a2440;
   --nav-h: 3.25rem;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   --mono: ui-monospace, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
   color-scheme: dark;
 }
@@ -76,7 +78,6 @@ kbd { font-family: var(--mono); font-size: .9em; }
 .btn:hover { border-color: var(--accent); text-decoration: none; }
 
 /* CV */
-.cv-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
 .cv-actions { display: flex; gap: .5rem; flex-wrap: wrap; }
 .cv-contact { display: flex; flex-wrap: wrap; gap: .25rem 2rem; }
 .role-meta, .role-note { color: var(--muted); font-style: italic; margin-top: -.5rem; }
@@ -99,7 +100,7 @@ kbd { font-family: var(--mono); font-size: .9em; }
 .tags li { font: .7rem var(--mono); color: var(--muted); border: 1px solid var(--border);
   border-radius: 999px; padding: .1rem .55rem; }
 .card-links { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-top: auto; }
-.btn-primary { background: var(--accent); border-color: var(--accent); }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .btn-primary:hover { filter: brightness(1.15); }
 .badge { font-size: .7rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted);
   border: 1px solid var(--border); border-radius: .3rem; padding: .05rem .4rem; vertical-align: middle; }
@@ -109,9 +110,55 @@ kbd { font-family: var(--mono); font-size: .9em; }
 .site-footer { border-top: 1px solid var(--border); color: var(--muted); font-size: .875rem;
   text-align: center; padding: 1.5rem 1rem; }
 
+/* CV: the CV is a sheet of paper on a desk; its controls sit above it, off the paper. */
+.sheet {
+  /* Paper: warm off-white, ink text, deeper violet. Only the sheet; around it, the site as usual. */
+  --surface: #fbf9f4;
+  --text: #24211c;
+  --muted: #6b655a;
+  --h1: #3b1f7a;
+  --h2: #4c2a99;
+  --accent: #6d28d9;
+  --on-accent: #fff;
+  --link: #5b21b6;
+  --border: #d6cdbb;
+  color: var(--text);
+}
+.cv-toolbar { position: sticky; top: var(--nav-h); z-index: 4; max-width: 52rem; margin: -1rem auto 1rem;
+  padding: .6rem 0; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between;
+  gap: .6rem 1rem; background: var(--bg); border-bottom: 1px solid var(--border); }
+.cv-focus { flex: 1 1 28rem; display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .6rem; }
+.cv-focus[hidden] { display: none; }
+.cv-focus-label { font-size: .85rem; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: .35rem; }
+.chip { font: inherit; font-size: .8rem; color: var(--text); background: var(--surface); cursor: pointer;
+  border: 1px solid var(--border); border-radius: 999px; padding: .2rem .7rem; }
+.chip:hover { border-color: var(--accent); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.chip[hidden] { display: none; }
+.cv-focus-status { flex-basis: 100%; margin: 0; font-size: .85rem; color: var(--muted); }
+.cv-focus-status:empty { display: none; }
+.linklike { font: inherit; color: var(--link); background: none; border: 0; padding: 0;
+  cursor: pointer; text-decoration: underline; }
+.sheet { font-family: var(--serif); font-size: .9rem; max-width: 52rem; margin: 0 auto; padding: 3rem 3.5rem; background: var(--surface);
+  border: 1px solid var(--border); border-radius: 2px; box-shadow: 0 1px 3px rgba(60, 50, 30, .12),
+  0 8px 24px rgba(60, 50, 30, .10); }
+.cv.paged .sheet { position: relative; overflow: hidden; margin-bottom: 2rem; }
+.page-number { position: absolute; bottom: 1.25rem; left: 0; right: 0; margin: 0; text-align: center;
+  font-size: .8rem; color: var(--muted); }
+.cv .focus-out { display: none; }
+.role.focus-collapsed > :not(h3):not(.role-meta) { display: none; }
+.role.focus-collapsed h3 { color: var(--muted); font-size: 1rem; }
+.role.focus-collapsed .role-meta { font-size: .85rem; }
+@media (max-width: 720px) {
+  .cv-toolbar { position: static; margin-top: 0; }
+  .sheet { padding: 1.5rem 1.25rem; }
+}
+
 @media print {
   :root { --bg: #fff; --text: #000; --muted: #333; --h1: #000; --h2: #000; --link: #000; }
-  .site-nav, .site-footer, .cv-actions, .toc, .skip { display: none !important; }
+  .site-nav, .site-footer, .cv-toolbar, .toc, .skip { display: none !important; }
+  .sheet { max-width: none; padding: 0; border: 0; box-shadow: none; background: none; }
   .main { padding: 0; max-width: none; }
   .prose { max-width: none; }
   .role { break-inside: avoid; }

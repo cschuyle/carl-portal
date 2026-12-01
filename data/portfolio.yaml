@@ -33,7 +33,7 @@ projects:
     tagline: My collection of *The Little Prince* in translation.
     summary: >-
       A searchable, sortable gallery of the more than 1,000 editions of *Le Petit Prince* I own,
-      in languages and scripts from all over the world, with a summary view and CSV export.
+      in languages and scripts from all over the world, with a summary view and export (in case you want to trade with me!).
     stack: [React, TypeScript, Vite]
     facets: [frontend, data-search]
     status: live
