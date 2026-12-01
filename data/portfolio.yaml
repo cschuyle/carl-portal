@@ -39,4 +39,14 @@ projects:
     url: https://lepetitprince.international
     repo: https://github.com/cschuyle/polyglit
     image: img/projects/le-petit-prince.webp
+
+  - slug: gnfj
+    name: gnfj
+    tagline: A better job search app.
+    summary: >-
+      A job search app that I build because I thought I could do better. Pulls jobs from public boards, ranks according to personal criteria, and lets you track applications and potential leads.
+    stack: [Python, FastAPI, htmx, TypeScript, PostgreSQL, SQLite]
+    facets: [data-search, backend, frontend]
+    status: coming
+    image: img/projects/gnfj.webp
     
