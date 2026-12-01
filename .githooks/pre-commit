@@ -1,17 +1,5 @@
 #!/bin/sh
-# Fail commits if built CV HTML still contains the source placeholder (run ./build.sh).
+# Fail commits when public/ is out of date with its sources (run `make build`).
 set -e
-REPO_ROOT=$(git rev-parse --show-toplevel)
-cd "$REPO_ROOT"
-
-for f in cv.html full-cv.html; do
-	if [ ! -f "$f" ]; then
-		continue
-	fi
-	if grep -q '__BUILD_DATE__' "$f"; then
-		echo "pre-commit: $f still contains __BUILD_DATE__. Run ./build.sh and git add $f." >&2
-		exit 1
-	fi
-done
-
-exit 0
+cd "$(git rev-parse --show-toplevel)"
+uv run --quiet build.py --check

@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% macro show(x) %}{% if view == 'full' or not x.detail %}{{ caller() }}{% endif %}{% endmacro %}
+{% macro text(x) %}{{ (x.text | full_marks(view)) | mdi }}{% endmacro %}
+{% block meta %}<meta name="description" content="{{ cv.description }}">{% endblock %}
+{% block title %}{{ cv.title }}{% endblock %}
+{% block content %}
+<article class="prose cv">
+  <div class="cv-head">
+    <h1 class="page-title">{{ cv.title }}</h1>
+    <div class="cv-actions">
+      {% if view == 'full' %}
+      <a class="btn" href="cv.html">Abbreviated CV</a>
+      {% else %}
+      <a class="btn" href="full-cv.html">Full CV</a>
+      {% endif %}
+      <button class="btn" type="button" data-print>Print / Save as PDF</button>
+    </div>
+  </div>
+  <p class="cv-contact">
+    <span><strong>Contact:</strong> {{ cv.email }}</span>
+    <span><strong>Home page:</strong> <a href="{{ cv.homepage }}">{{ cv.homepage }}</a></span>
+    <span><strong>Updated:</strong> {{ updated }}</span>
+  </p>
+
+  <h2 id="about">About</h2>
+  {% for a in cv.about %}{% call show(a) %}<p>{{ text(a) }}</p>
+  {% endcall %}{% endfor %}
+
+  <h3 id="technical-directions">Technical directions</h3>
+  {% for d in cv.directions %}
+  <p><strong>{{ d.label }}:</strong> {{ d.text | mdi }}</p>
+  {% endfor %}
+
+  <h2 id="experience">Experience</h2>
+  {% for r in cv.roles %}{% call show(r) %}
+  <section class="role">
+    <h3>{{ r.org }} — {{ r.title }}</h3>
+    <p class="role-meta">{{ r.dates }}{% if r.location %} · {{ r.location }}{% endif %}</p>
+    {% if r.note %}<p class="role-note">{{ r.note | mdi }}</p>{% endif %}
+    {% for b in r.blocks %}{% call show(b) %}
+    {% if 'bullets' in b %}
+    <ul>
+      {% for x in b.bullets %}{% call show(x) %}<li>{{ text(x) }}</li>
+      {% endcall %}{% endfor %}
+    </ul>
+    {% else %}
+    <p>{{ text(b) }}</p>
+    {% endif %}
+    {% endcall %}{% endfor %}
+  </section>
+  {% endcall %}{% endfor %}
+
+  <h2 id="projects">Selected projects and engagements</h2>
+  <p>{{ cv.projects_intro }}</p>
+  <ul>
+    {% for p in cv.projects %}{% call show(p) %}<li>{{ text(p) }}</li>
+    {% endcall %}{% endfor %}
+  </ul>
+
+  <h2 id="education">Education</h2>
+  {% for e in cv.education %}
+  <h3>{{ e.school }}</h3>
+  {% if view == 'full' %}<p class="role-meta">{{ e.dates }}</p>{% endif %}
+  <p>{{ e.degree }}</p>
+  {% endfor %}
+
+  {% if view == 'full' %}
+  <h2 id="references">References</h2>
+  <p>{{ cv.references }}</p>
+
+  <h2 id="fun-facts">Fun Facts</h2>
+  <ul>
+    {% for f in cv.fun_facts %}<li>{{ text(f) }}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</article>
+{% endblock %}

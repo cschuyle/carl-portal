@@ -1,0 +1,93 @@
+/* Fixed dark theme, nocturne violet accents. */
+:root {
+  --bg: #000;
+  --surface: #0d0b14;
+  --text: #e6e3ef;
+  --muted: #a49fb5;
+  --h1: #c4b5fd;
+  --h2: #a78bfa;
+  --accent: #7c3aed;
+  --link: #c4b5fd;
+  --border: #2a2440;
+  --nav-h: 3.25rem;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: calc(var(--nav-h) + 1rem); }
+body { margin: 0; background: var(--bg); color: var(--text); font: 1rem/1.6 var(--sans);
+  min-height: 100vh; display: flex; flex-direction: column; }
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3 { line-height: 1.25; }
+h1 { color: var(--h1); }
+h2 { color: var(--h2); }
+kbd { font-family: var(--mono); font-size: .9em; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: .5rem; z-index: 10; background: var(--surface); padding: .25rem .5rem; }
+
+/* Nav */
+.site-nav { position: sticky; top: 0; z-index: 5; background: rgba(13, 11, 20, .92);
+  backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+.nav-inner { max-width: 72rem; margin: 0 auto; padding: 0 1rem; min-height: var(--nav-h);
+  display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.brand { font-weight: 700; color: var(--text); }
+.nav-toggle { display: none; margin-left: auto; background: none; color: var(--text);
+  border: 1px solid var(--border); border-radius: .4rem; padding: .25rem .6rem; font: inherit; }
+.nav-links { list-style: none; display: flex; gap: 1.25rem; margin: 0 0 0 auto; padding: 0; align-items: center; }
+.nav-links a { color: var(--muted); }
+.nav-links a[aria-current="page"], .nav-links a:hover { color: var(--text); text-decoration: none; }
+.nav-more { position: relative; }
+.nav-more summary { cursor: pointer; color: var(--muted); list-style: none; }
+.nav-more summary::after { content: " ▾"; }
+.nav-more ul { position: absolute; right: 0; top: 1.8rem; min-width: 16rem; list-style: none; margin: 0;
+  padding: .5rem 0; background: var(--surface); border: 1px solid var(--border); border-radius: .5rem; }
+.nav-more li a { display: block; padding: .35rem 1rem; }
+@media (max-width: 720px) {
+  .nav-toggle { display: block; }
+  .nav-links { display: none; width: 100%; flex-direction: column; align-items: flex-start; gap: .5rem; padding-bottom: 1rem; }
+  .nav-links.open { display: flex; }
+  .nav-more ul { position: static; border: 0; background: none; }
+}
+
+/* Layout */
+.main { flex: 1; width: 100%; max-width: 72rem; margin: 0 auto; padding: 2rem 1rem 3rem; }
+.prose { max-width: 46rem; }
+.page-title { margin-top: 0; }
+.with-toc { display: grid; grid-template-columns: 1fr; gap: 2rem; }
+@media (min-width: 960px) {
+  .with-toc { grid-template-columns: minmax(0, 46rem) 14rem; justify-content: space-between; }
+  .with-toc .toc { order: 2; position: sticky; top: calc(var(--nav-h) + 1rem); align-self: start; }
+}
+.toc { font-size: .9rem; color: var(--muted); }
+.toc ul { list-style: none; padding-left: 0; margin: .5rem 0; }
+.toc ul ul { padding-left: 1rem; }
+.toc a { color: var(--muted); }
+.toc a:hover { color: var(--text); }
+
+.appleii { white-space: pre; filter: contrast(1.2) brightness(1.1); font-family: var(--mono);
+  line-height: 1.05; letter-spacing: -0.7px; }
+.appleii-squash { letter-spacing: -0.3em; }
+
+/* Buttons */
+.btn { display: inline-block; font: inherit; font-size: .875rem; color: var(--text); background: none;
+  border: 1px solid var(--border); border-radius: .4rem; padding: .3rem .75rem; cursor: pointer; }
+.btn:hover { border-color: var(--accent); text-decoration: none; }
+
+/* CV */
+.cv-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+.cv-actions { display: flex; gap: .5rem; flex-wrap: wrap; }
+.cv-contact { display: flex; flex-wrap: wrap; gap: .25rem 2rem; }
+.role-meta, .role-note { color: var(--muted); font-style: italic; margin-top: -.5rem; }
+
+.site-footer { border-top: 1px solid var(--border); color: var(--muted); font-size: .875rem;
+  text-align: center; padding: 1.5rem 1rem; }
+
+@media print {
+  :root { --bg: #fff; --text: #000; --muted: #333; --h1: #000; --h2: #000; --link: #000; }
+  .site-nav, .site-footer, .cv-actions, .toc, .skip { display: none !important; }
+  .main { padding: 0; max-width: none; }
+  .prose { max-width: none; }
+  .role { break-inside: avoid; }
+}

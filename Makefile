@@ -1,21 +1,29 @@
-.PHONY: watch deploy hooks build
+.PHONY: dev deploy hooks build check test lint
 
-# deploy: hooks → build → commit HTML if changed → require clean tree → push
+# deploy: hooks → release build → commit public/ if changed → require clean tree → push
 
-watch:
-	@chmod +x watch-render.sh 2>/dev/null || true
-	./watch-render.sh
+dev:
+	./run-dev.sh
 
 hooks:
 	@chmod +x scripts/install-git-hooks.sh .githooks/pre-commit 2>/dev/null || true
 	./scripts/install-git-hooks.sh
 
 build:
-	@chmod +x build.sh 2>/dev/null || true
-	./build.sh
+	uv run build.py
 
-deploy: hooks build
-	@git diff --quiet HEAD -- index.html cv.html full-cv.html 2>/dev/null || (git add index.html cv.html full-cv.html && git commit -m "chore: rebuild static HTML ($$(date +%Y-%m-%d))")
+check:
+	uv run build.py --check
+
+test:
+	uv run pytest -q tests
+
+lint:
+	uvx ruff check build.py tests
+
+deploy: hooks
+	uv run build.py --release
+	@git diff --quiet HEAD -- public 2>/dev/null && [ -z "$$(git ls-files --others --exclude-standard public)" ] || (git add public && git commit -m "chore: rebuild static site ($$(date +%Y-%m-%d))")
 	@if [ -n "$$(git status --porcelain)" ]; then \
 		echo >&2 "deploy: uncommitted changes remain — commit or stash before pushing."; \
 		git status --short >&2; \

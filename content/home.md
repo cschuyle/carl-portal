@@ -6,20 +6,6 @@ description: "A Portal to Online Me"
 
 I've created this portal in the hopes that I (or you!) can find pretty much all the important stuff, and then some! (about me).
 
-<style>
-  .appleii {
-    white-space: pre;
-    /* slight blur like scan softness */
-    filter: contrast(1.2) brightness(1.1);
-    font-family: Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-    line-height: 1.05;
-    /* ][ looked different back then */
-    letter-spacing: -0.7px;
-  }
-  .appleii-squash {
-    letter-spacing: -0.3em;
-  }
-</style>
 
 ---
 

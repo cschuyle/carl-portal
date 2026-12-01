@@ -1,0 +1,318 @@
+# CV source. Text fields are Markdown.
+#
+# detail: true      -> shown only in the full CV
+# facets: [...]     -> keys from facets.yaml
+# [[full: text]]    -> inline text shown only in the full CV
+#
+# Role blocks: a string is a paragraph; {bullets: [...]} is a list.
+# Bullets and blocks may be strings or {text, detail, facets}.
+
+title: Carlton Schuyler
+description: Professional experience, education, and skills
+email: carl@dragnon.com
+homepage: https://carlschuyler.com
+
+about:
+  - >-
+    I'm a **software generalist**, meaning I am a full-stack developer and hands-on coding
+    architect. I am strongest at **backend distributed systems and data engineering**. I'm
+    enthusiastic about AI-assisted development, and good old clean, lean software development,
+    agile delivery, and collaboration.
+  - >-
+    [[full: I have worked in software development for 30+ years. ]] I am fascinated by software
+    related to data and semantic processing, e.g. machine learning, computational linguistics,
+    natural language processing, and information retrieval. This dovetails nicely with modern AI
+    driven development.
+  - text: >-
+      Aside from coding and designing, I’ve authored and taught courses on Java Spring enterprise
+      architecture and API design.
+    detail: true
+
+directions:
+  - label: Currently active
+    text: >-
+      Java, Kotlin, Spring Boot, Python, Bash, TypeScript, Clojure, Datomic, Elasticsearch,
+      Lucene, cloud deployment (Kubernetes, AWS, GCP), AI-assisted coding.
+  - label: When I have time
+    text: >-
+      Agentic systems (MCP etc), Go, Big Data, deeper AI, NLP, visualization, Scala, React and
+      modern web application frameworks in general.
+  - label: Farther out (interests)
+    text: >-
+      Haskell, F#, Julia, Rust, PureScript, quantum computing, semantic web and RDF.
+
+roles:
+  - org: Ritchie Bros
+    title: Senior Software Engineer
+    dates: June 30, 2025 – October 20, 2025
+    location: Westchester, Illinois
+    blocks:
+      - >-
+        Built a greenfield asset management system using Java, Springboot, PostgreSQL, Kafka, and
+        AWS OpenSearch. Took lead role in the design and implementation of a workflow framework
+        to ensure data integrity in asset ingestion and sale.
+      - >-
+        **Tooling:** Snyk, CircleCI, LaunchDarkly, Amazon Q (Copilot as well), Honeycomb,
+        Kubernetes, Retool.
+
+  - org: Oracle
+    title: Principal Member of Technical Staff / Principal Software Developer
+    dates: June 17, 2024 – April 11, 2025
+    blocks:
+      - >-
+        Infrastructure behind **Visual Builder**: services to create and deploy web applications
+        visually. Improved team process, including automation of infrastructure provisioning;
+        focused on team velocity and sustainable delivery. Stack included Java, Python, Bash, and
+        Oracle Cloud Infrastructure—SaaS, IaaS, and distributed cloud applications.
+
+  - org: Broadcom
+    title: Staff Solutions Architect
+    dates: June 2018 – January 26, 2024 (5 years 8 months)
+    note: >-
+      (Formerly VMware; VMware acquired Pivotal December 31, 2019; Broadcom acquired VMware in a
+      later consolidation.)
+    blocks:
+      - bullets:
+          - >-
+            Continuation of the Pivotal / VMware platform and customer-facing solutions work
+            below; engagement spanned the corporate transitions.
+          - >-
+            Authored an delivered in-person courses on Cloud Native Java applications. After
+            2020, they became online and self-paced. Example: Building REST APIs using Spring
+            Boot (https://spring.academy/courses/building-a-rest-api-with-spring-boot).
+
+  - org: Thoughtworks
+    title: Lead Developer
+    dates: September 2017 – June 2018 (10 months)
+    blocks:
+      - >-
+        Consulting developer embedded with customer teams on site: cloud software delivery and
+        helping teams adopt agile practice—pair programming, test-driven development, and
+        balanced teams.
+      - bullets:
+          - text: "Locations: San Antonio, Cincinnati."
+            detail: true
+
+  - org: CA Technologies
+    title: Senior Software Engineer
+    dates: July 2010 – August 2017 · 7 years 2 months
+    location: Boulder, Colorado
+    note: (CA acquired Rally Software July 2015; CA was later acquired by Broadcom.)
+    blocks:
+      - >-
+        I worked on the **Rally Software** product (also known as CA Agile Central): an Agile
+        Lifecycle Project Management SaaS product. I developed in Java and Javascript, and
+        performed various roles as needed: DevOps, deployment, support, technical leadership,
+        mentoring, advocating for innovation, and presenting.
+      - bullets:
+          - >-
+            Completely refactored existing test suites. Decreased test execution time by orders
+            of magnitude.
+          - Created new modules for security and scalability, in Scala and Clojure, using Kafka.
+          - >-
+            Introduced Kafka, Hazelcast, and Datomic to drastically reduce latency between data
+            change and user-facing changes.
+          - >-
+            Modernized and expanded full-text search (Solr upgrade, faceting, boosting,
+            relevance); modularized the system and moved search stack toward **Elasticsearch**.
+      - >-
+        We created an agile and lean process: Continuous Deployment, Scrum, pairing, TDD, and
+        Kanban/lean. The team helped introduce the SAFe enterprise agile-at-scale framework.
+
+  - org: Overstock.com
+    title: Senior Developer
+    dates: November 2009 – December 2009 · 2 months
+    detail: true
+    blocks:
+      - Web site and internal systems—mostly Java web and backend programming.
+
+  - org: Thoughtworks
+    title: Consultant / Senior Developer
+    dates: August 2007 – May 2009 · 1 year 10 months
+    location: San Francisco and Chicago
+    detail: true
+    blocks:
+      - >-
+        Consulting across development, automation, QA, and organizational enablement—often open
+        source stacks and agile delivery. Work included Ruby, Java, and web technologies for test
+        automation, software quality metrics tooling, and varied Java, SQL, and web-stack
+        development.
+
+  - org: DeepData
+    title: Consultant
+    dates: December 2006 – August 2007 · 9 months
+    detail: true
+    blocks:
+      - >-
+        Correlation, filtering, and augmentation of data feeds using Ruby, statistical methods,
+        and NLP.
+
+  - org: Ask.com
+    title: Senior Research Engineer
+    dates: March 2006 – November 2006 · 9 months
+    location: Oakland, California
+    detail: true
+    blocks:
+      - >-
+        Built **Ask Local**: maps, locale, and reviews search in an R&D setting. Information
+        retrieval, ranking for vertical (faceted) search, web crawling, geographic
+        search—statistics, NLP, IR, and language intuition; led projects and mentored peers.
+      - >-
+        **Technologies:** C#, C++, SQL, Perl, ASP.NET, C, IIS, Subversion, Windows, Linux.
+
+  - org: Aplicor International
+    title: Office Director and Development Team Lead
+    dates: September 2005 – March 2006 · 7 months
+    location: San José, Costa Rica
+    detail: true
+    blocks:
+      - >-
+        **Team lead:** Enhanced a hosted CRM product for mid-size organizations. **C#, ASP.NET,
+        JavaScript, Ajax, SQL Server.** Code generation, metadata-driven relational framework,
+        TDD, continuous integration, agile methods, distributed teams, refactoring.
+      - >-
+        **Director:** Day-to-day operations of a seven-person office—HR, payroll, purchasing,
+        project management, and operations.
+
+  - org: Horizon 20 Inc.
+    title: Chief Software Architect
+    dates: September 2003 – September 2005 · 2 years 1 month
+    location: San José, Costa Rica
+    detail: true
+    blocks:
+      - >-
+        Head of software: six developers; business liaison and PM for software projects. Roughly
+        80% design, implementation, and test; 15% technical management. **C#, ASP.NET, SQL
+        Server, ASP, MFC, C/C++.** Backend services harvesting and transforming data for internal
+        and customer-facing web sites (online betting). Drove migration from a older two-tier
+        architecture toward a more modern, multi-tier, highly available, manageable platform
+        while shipping new features.
+
+  - org: Intel Corporation
+    title: Senior Programmer / Analyst
+    dates: September 2001 – September 2003 · 2 years 1 month
+    location: San José, Costa Rica
+    detail: true
+    blocks:
+      - >-
+        Individual contributor and technical lead. One year on an **ETL** engine in **C++** with
+        Oracle Call Interface, ODBC, Teradata, SAP RFC, and SQL Server 2000—replacing a legacy
+        pipeline for performance, stability, and operability. One year as technical lead on an
+        **enterprise indicators** system: business users maintained performance and health
+        metrics via a flexible web UI—**ASP.NET, C#, SQL Server.**
+
+  - org: ExpLore Reasoning Systems
+    title: Senior Consultant
+    dates: March 2000 – May 2001 · 1 year 3 months
+    location: McLean, Virginia
+    detail: true
+    blocks:
+      - >-
+        Personal-assistant style application: aggregation, HTML screen scraping, scheduling, and
+        smart transcoding of XML and HTML for PCs, PDAs, and phones (**Java**, XML, HTTP/HTTPS,
+        imaging). Financial planning system for a major New York financial firm (**JDBC**, XML,
+        **XSLT**, RTF, PDF). Network diagnostic tool for a large networking vendor—fault
+        diagnosis in **Java**, **C** (JNI), and Art\*Enterprise (rules and case-based
+        reasoning).
+
+  - org: American Management Systems (now CGI-AMS)
+    title: Senior Technical Staff
+    dates: May 1998 – March 2000 · 1 year 11 months
+    location: Düsseldorf, Germany
+    detail: true
+    blocks:
+      - >-
+        Workflow scheduling for customer care and billing for a German telecom carrier—ISO 9001
+        program, on the order of 350 developers. Component computed resource availability and
+        scheduled tasks with complex dependency graphs. **HP-UX**, rule- and constraint-based
+        programming, **C++**, **Oracle**, Ilog Rules, Ilog Solver/Scheduler.
+
+  - org: ExpLore Reasoning Systems
+    title: Consultant
+    dates: June 1996 – May 1998 · 2 years
+    location: McLean, Virginia
+    detail: true
+    blocks:
+      - >-
+        Web-based insurance claims adjustment (Java applet, RMI, JDBC / Soar server). Data
+        analysis engine for segmenting and tracking populations for a credit-card risk group
+        (**C++**, Pro\*C, CORBA, HP-UX). Call-center workflow engine (**Perl**, CLIPS, **C**,
+        Lex/Yacc, OS/2).
+
+  - org: TASC
+    title: Member of Technical Staff
+    dates: April 1993 – June 1996 · 3 years 3 months
+    location: Reston, Virginia
+    detail: true
+    blocks:
+      - >-
+        NLP software: data extraction and knowledge modeling; system competed in **MUC-4** (ARPA
+        Message Understanding Conference). Domain-specific information extraction (“text
+        miners”) for subject-matter analysts. Integrated information retrieval, visualization,
+        and in-house extraction for analyst workflows.
+
+  - org: IICA (Instituto Interamericano de Cooperación para la Agricultura)
+    title: Intern
+    dates: 1991–1992
+    location: San José, Costa Rica
+    detail: true
+    blocks:
+      - >-
+        Summer intern via MUCIA (Midwestern Universities Consortium for International
+        Activities). IICA is part of the Organization of American States, focused on animal and
+        plant health in the Americas. Automated and consolidated information systems using PC
+        database tools (**dBase**); learned Spanish.
+
+  - org: Argonne National Laboratory
+    title: Intern
+    dates: "1991"
+    location: Argonne, Illinois · less than one year
+    detail: true
+    blocks:
+      - Fortran for modeling liquid-metal-cooled reactors; mathematical modeling; VAX/VMS.
+
+  - org: GTE Laboratories
+    title: Summer Intern
+    dates: "1991"
+    location: Waltham, Massachusetts · less than one year
+    detail: true
+    blocks:
+      - Multimedia information retrieval prototype using **X/Motif** and Unix.
+
+projects_intro: "Representative initiatives across employers (approximate periods where noted):"
+projects:
+  - "**Asset Management** (Ritchie Bros) - 2025: Java, Postgres, Kafka. Replacement of legacy system."
+  - "**Cloud Infrastructure** (Oracle) - 2024: Java and OCI. Data and Control Plane development for Oracle Visual Builder."
+  - "**Video and Chat** (VMware) - 2023: Go. Video streaming and chat."
+  - "**LMS, Education** (VMware) — 2021–2023: Java, Elm, Kubernetes. Self-paced online Java Architecture education."
+  - "**NAVICA** (VMware) — 2020: iOS, Swift. Mobile app for contact tracing."
+  - "**Groundskeeper** (Pivotal) — 2019: Elm, Kotlin; auto-provisioning of users, accounts, and virtual environments; Conductor (Netflix open-source workflow engine)."
+  - "**Education** (Pivotal) — 2018: Java course code bases; nontrivial Git workflows. Authored and presented live courses on Java, Spring, and REST."
+  - "**Object Changes and Search** (Rally) — 2016–2017: EclipseLink, Oracle, Kafka data pipeline, Solr then Elasticsearch, Clojure, Datomic."
+  - text: "**ALM Zuul** (Rally) — 2015: Clojure; authentication for agile lifecycle management."
+    detail: true
+  - text: "**New Code Quality Dashboard** (Thoughtworks) — San Francisco, 2007: Ruby on Rails. Code-quality dashboard (complexity, cohesion, change-focused metrics)."
+    detail: true
+  - text: "**Ask Local** (Ask.com): maps, locale, and reviews search."
+    detail: true
+
+education:
+  - school: Tufts University
+    dates: September 1987 – June 1991
+    degree: B.A. in Mathematics and B.S. in Computer Science (2 degrees).
+  - school: The Ohio State University — Columbus
+    dates: August 1991 – March 1993
+    degree: M.S. in Computer and Information Science, concentration in Computational Linguistics.
+
+references: Available upon request.
+
+fun_facts:
+  - >-
+    I'm an amateur polyglot! I speak seven languages to varying degrees of fluency. I am fluent
+    in English, Spanish, and French.
+  - >-
+    I'm an avid traveler and have lived in Belgium, Costa Rica, Germany, and Hungary, in addition
+    to the United States.
+  - >-
+    I love to cook (and eat), and am always interested in new techniques and flavors from around
+    the world.

@@ -1,0 +1,9 @@
+# Shared vocabulary for CV and portfolio focus filters.
+# key: label shown to viewers
+backend: Backend & distributed systems
+data-search: Data, search & NLP
+ai: AI & agentic systems
+cloud-platform: Cloud & platform
+frontend: Frontend & mobile
+leadership-teaching: Leadership & teaching
+tooling: Automation & tooling

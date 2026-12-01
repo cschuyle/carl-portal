@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Block crawlers: noindex, nofollow, no search snippets/archives -->
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+  <meta name="googlebot" content="noindex, nofollow, noarchive">
+  <meta name="bingbot" content="noindex, nofollow">
+  <meta name="author" content="Carlton Schuyler">
+  {% block meta %}{% endblock %}
+  <title>{% block title %}Carlton Schuyler{% endblock %}</title>
+  <link rel="stylesheet" href="{{ root }}site.css">
+</head>
+<body class="page-{{ page }}">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-nav">
+    <nav class="nav-inner" aria-label="Main">
+      <a class="brand" href="{{ root }}index.html">Carl Schuyler</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <ul id="nav-links" class="nav-links">
+        <li><a href="{{ root }}index.html"{% if page == 'home' %} aria-current="page"{% endif %}>Home</a></li>
+        <li><a href="{{ root }}cv.html"{% if page == 'cv' %} aria-current="page"{% endif %}>CV</a></li>
+        <li class="nav-more">
+          <details>
+            <summary>Elsewhere</summary>
+            <ul>
+              <li><a href="https://github.com/cschuyle" target="_blank" rel="noopener">GitHub</a></li>
+              <li><a href="https://linkedin.com/in/cschuyle" target="_blank" rel="noopener">LinkedIn</a></li>
+              <li><a href="https://lepetitprince.international" target="_blank" rel="noopener">Collection: translations of “Le Petit Prince”</a></li>
+            </ul>
+          </details>
+        </li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main" class="main">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    <p>Content licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">Creative Commons BY-SA 4.0</a>.
+    Source code licensed under <a href="https://www.gnu.org/licenses/gpl-3.0.en.html" target="_blank" rel="noopener">GPL-3.0</a>.</p>
+    <p>Copyright &copy; {{ year }} by Carlton Schuyler</p>
+  </footer>
+  <script src="{{ root }}site.js" defer></script>
+</body>
+</html>
