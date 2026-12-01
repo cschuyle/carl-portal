@@ -1,0 +1,37 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+
+import { guestToken, newNonce } from "../lib/guest-token.js";
+import { onRequestGet } from "../functions/go/snooze-news.js";
+
+test("token matches the contract's test vector", async () => {
+  assert.equal(
+    await guestToken("test-secret", 1767225600, "AAAAAAAAAAAAAAAAAAAAAA"),
+    "eyJleHAiOjE3NjcyMjU2MDAsIm5vbmNlIjoiQUFBQUFBQUFBQUFBQUFBQUFBQUFBQSJ9"
+      + ".ILk6ePKVRHKiAs_XP_8vnyePDyGcDSfNnjRfIFK8CU0",
+  );
+});
+
+test("nonce is 16 bytes, base64url, unpadded", () => {
+  assert.match(newNonce(), /^[A-Za-z0-9_-]{22}$/);
+});
+
+test("redirects with a fresh, uncached token", async () => {
+  const env = { SNOOZE_NEWS_GUEST_SECRET: "s", SNOOZE_NEWS_URL: "https://snooze.news" };
+  const a = await onRequestGet({ env });
+  const b = await onRequestGet({ env });
+  assert.equal(a.status, 302);
+  assert.equal(a.headers.get("Cache-Control"), "no-store");
+  assert.match(a.headers.get("Location"), /^https:\/\/snooze\.news\/login\/guest\?t=[\w-]+\.[\w-]+$/);
+  assert.notEqual(a.headers.get("Location"), b.headers.get("Location"));
+  const exp = JSON.parse(atob(a.headers.get("Location").split("t=")[1].split(".")[0]
+    .replace(/-/g, "+").replace(/_/g, "/"))).exp;
+  const now = Math.floor(Date.now() / 1000);
+  assert.ok(exp > now && exp <= now + 60);
+});
+
+test("refuses without configuration", async () => {
+  const r = await onRequestGet({ env: {} });
+  assert.equal(r.status, 503);
+  assert.equal(r.headers.get("Cache-Control"), "no-store");
+});

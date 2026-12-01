@@ -1,0 +1,43 @@
+# Portfolio cards, in display order. Text fields are Markdown.
+#
+# slug     unique id; also the card's anchor (portfolio.html#<slug>)
+# status   live | demo | source-only | coming
+# url      the live site            (optional)
+# demo     a demo instance          (optional)
+# repo     public source repository (optional)
+# guest    site path that signs a visitor in as a guest (optional)
+# image    path under static/       (optional; 1200x750 WebP)
+# facets   keys from facets.yaml
+# draft    true until reviewed; release builds refuse drafts
+
+projects:
+  - slug: snooze-news
+    name: Snooze News
+    tagline: >-
+      A personal news browser, incorporating my own wishes: multilingual, and the concept of
+      "mood".
+    summary: >-
+      Gathers stories from news feeds around the world every hour, groups related stories into
+      clusters, and filters them by language and source with saved "moods". Stories are enriched
+      with the people, places and organizations they mention, and can be translated.
+    stack: [Python, spaCy, GLiNER, PyTorch, Argos Translate, PostgreSQL, SQLite, TypeScript]
+    facets: [data-search, backend, frontend]
+    status: live
+    url: https://snooze.news
+    guest: go/snooze-news
+    image: img/projects/snooze-news.webp
+    
+
+  - slug: le-petit-prince
+    name: Le Petit Prince in Lots of Languages
+    tagline: My collection of *The Little Prince* in translation.
+    summary: >-
+      A searchable, sortable gallery of the more than 1,000 editions of *Le Petit Prince* I own,
+      in languages and scripts from all over the world, with a summary view and CSV export.
+    stack: [React, TypeScript, Vite]
+    facets: [frontend, data-search]
+    status: live
+    url: https://lepetitprince.international
+    repo: https://github.com/cschuyle/polyglit
+    image: img/projects/le-petit-prince.webp
+    

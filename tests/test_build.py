@@ -67,3 +67,29 @@ def test_toc_entities_not_double_escaped(tmp_path):
     home = (out / "index.html").read_text()
     assert "Languages &hellip; Created by Humans</a>" in home
     assert "&amp;hellip;" not in home
+
+
+def project(**kw):
+    return {"slug": "a", "name": "A", "tagline": "t", "summary": "s", "status": "live", **kw}
+
+
+def test_portfolio_duplicate_slug_rejected():
+    with pytest.raises(build.BuildError, match="duplicate slug 'a'"):
+        build.normalise_portfolio({"projects": [project(), project()]})
+
+
+def test_portfolio_bad_status_and_missing_image_rejected():
+    with pytest.raises(build.BuildError, match="status must be one of"):
+        build.normalise_portfolio({"projects": [project(status="wip")]})
+    with pytest.raises(build.BuildError, match="image not found"):
+        build.normalise_portfolio({"projects": [project(image="img/nope.webp")]})
+
+
+def test_portfolio_page(tmp_path):
+    out = tmp_path / "public"
+    build.build(out)
+    page = (out / "portfolio.html").read_text()
+    assert 'id="snooze-news"' in page and 'id="le-petit-prince"' in page
+    assert (out / "img/projects/snooze-news.webp").exists()
+    assert 'href="portfolio.html" aria-current="page"' in page
+    assert 'href="go/snooze-news"' in page

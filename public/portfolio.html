@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Block crawlers: noindex, nofollow, no search snippets/archives -->
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+  <meta name="googlebot" content="noindex, nofollow, noarchive">
+  <meta name="bingbot" content="noindex, nofollow">
+  <meta name="author" content="Carlton Schuyler">
+<meta name="description" content="Things I've built, with links to try them.">  <title>Portfolio · Carlton Schuyler</title>
+  <link rel="stylesheet" href="site.css">
+</head>
+<body class="page-portfolio">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-nav">
+    <nav class="nav-inner" aria-label="Main">
+      <a class="brand" href="index.html">Carl Schuyler</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <ul id="nav-links" class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="portfolio.html" aria-current="page">Portfolio</a></li>
+        <li><a href="cv.html">CV</a></li>
+        <li class="nav-more">
+          <details>
+            <summary>Elsewhere</summary>
+            <ul>
+              <li><a href="https://github.com/cschuyle" target="_blank" rel="noopener">GitHub</a></li>
+              <li><a href="https://linkedin.com/in/cschuyle" target="_blank" rel="noopener">LinkedIn</a></li>
+              <li><a href="https://lepetitprince.international" target="_blank" rel="noopener">Collection: translations of “Le Petit Prince”</a></li>
+            </ul>
+          </details>
+        </li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main" class="main">
+<h1 class="page-title">Portfolio</h1>
+<p class="lede">Things I've built, with links to try them.</p>
+<div class="cards">
+  <article class="card" id="snooze-news">
+<a class="card-img" href="https://snooze.news" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">      <img src="img/projects/snooze-news.webp" alt="" width="1200" height="750" loading="lazy">
+</a>    <div class="card-body">
+      <h2 class="card-title">Snooze News</h2>
+      <p class="card-tagline">A personal news browser, incorporating my own wishes: multilingual, and the concept of &ldquo;mood&rdquo;.</p>
+      <p>Gathers stories from news feeds around the world every hour, groups related stories into clusters, and filters them by language and source with saved &ldquo;moods&rdquo;. Stories are enriched with the people, places and organizations they mention, and can be translated.</p>
+      <ul class="tags" aria-label="Built with">
+<li>Python</li><li>spaCy</li><li>GLiNER</li><li>PyTorch</li><li>Argos Translate</li><li>PostgreSQL</li><li>SQLite</li><li>TypeScript</li>      </ul>
+      <div class="card-links">
+<a class="btn btn-primary" href="go/snooze-news" target="_blank" rel="noopener">Try it as a guest</a><a class="btn" href="https://snooze.news" target="_blank" rel="noopener">Visit snooze.news</a>      </div>
+    </div>
+  </article>
+  <article class="card" id="le-petit-prince">
+<a class="card-img" href="https://lepetitprince.international" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">      <img src="img/projects/le-petit-prince.webp" alt="" width="1200" height="750" loading="lazy">
+</a>    <div class="card-body">
+      <h2 class="card-title">Le Petit Prince in Lots of Languages</h2>
+      <p class="card-tagline">My collection of <em>The Little Prince</em> in translation.</p>
+      <p>A searchable, sortable gallery of the more than 1,000 editions of <em>Le Petit Prince</em> I own, in languages and scripts from all over the world, with a summary view and CSV export.</p>
+      <ul class="tags" aria-label="Built with">
+<li>React</li><li>TypeScript</li><li>Vite</li>      </ul>
+      <div class="card-links">
+<a class="btn btn-primary" href="https://lepetitprince.international" target="_blank" rel="noopener">Visit lepetitprince.international</a><a class="btn" href="https://github.com/cschuyle/polyglit" target="_blank" rel="noopener">Source</a>      </div>
+    </div>
+  </article>
+</div>
+  </main>
+  <footer class="site-footer">
+    <p>Content licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">Creative Commons BY-SA 4.0</a>.
+    Source code licensed under <a href="https://www.gnu.org/licenses/gpl-3.0.en.html" target="_blank" rel="noopener">GPL-3.0</a>.</p>
+    <p>Copyright &copy; 2026 by Carlton Schuyler</p>
+  </footer>
+  <script src="site.js" defer></script>
+</body>
+</html>

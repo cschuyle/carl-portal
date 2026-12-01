@@ -37,7 +37,8 @@ if [ "$behind" -gt 0 ]; then
 fi
 
 if [ "$tests" = true ]; then
-  uv run --quiet pytest -q tests || { echo "Error: a test failed; not deploying." >&2; exit 1; }
+  { uv run --quiet pytest -q tests && node --test tests/ >/dev/null; } \
+    || { echo "Error: a test failed; not deploying." >&2; exit 1; }
   uvx ruff check build.py tests || { echo "Error: lint failed; not deploying." >&2; exit 1; }
 fi
 

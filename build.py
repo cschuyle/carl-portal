@@ -125,6 +125,31 @@ def validate_facets(pairs: list[tuple[str, str]], facets: dict) -> None:
         raise BuildError("unknown facets (add to facets.yaml): " + ", ".join(unknown))
 
 
+STATUSES = {"live", "demo", "source-only", "coming"}
+
+
+def normalise_portfolio(data: dict) -> list[dict]:
+    projects = data.get("projects") or []
+    seen = set()
+    for p in projects:
+        for key in ("slug", "name", "tagline", "summary", "status"):
+            if not p.get(key):
+                raise BuildError(f"portfolio.yaml: {p.get('slug', '?')!r} missing '{key}'")
+        if p["slug"] in seen:
+            raise BuildError(f"portfolio.yaml: duplicate slug {p['slug']!r}")
+        seen.add(p["slug"])
+        if p["status"] not in STATUSES:
+            raise BuildError(f"portfolio.yaml: {p['slug']!r} status must be one of "
+                             + ", ".join(sorted(STATUSES)))
+        if p.get("image") and not (STATIC / p["image"]).is_file():
+            raise BuildError(f"portfolio.yaml: {p['slug']!r} image not found: static/{p['image']}")
+        for key, default in (("stack", []), ("facets", []), ("url", None), ("demo", None),
+                             ("repo", None), ("guest", None), ("image", None),
+                             ("draft", False)):
+            p.setdefault(key, default)
+    return projects
+
+
 def find_drafts(obj, path: str = "") -> list[str]:
     """Paths of draft: true entries and strings containing TODO."""
     found = []
@@ -167,7 +192,10 @@ def updated_date(path: Path) -> dt.date:
 
 def load_yaml(path: Path):
     with path.open(encoding="utf-8") as f:
-        return yaml.safe_load(f)
+        try:
+            return yaml.safe_load(f)
+        except yaml.YAMLError as e:
+            raise BuildError(f"{path.relative_to(ROOT)}: {e}") from None
 
 
 def make_env() -> Environment:
@@ -183,12 +211,14 @@ def make_env() -> Environment:
 def build(out: Path, release: bool = False) -> None:
     facets = load_yaml(DATA / "facets.yaml")
     cv = normalise_cv(load_yaml(DATA / "cv.yaml"))
-    validate_facets(used_facets(cv), facets)
+    projects = normalise_portfolio(load_yaml(DATA / "portfolio.yaml"))
+    validate_facets(used_facets(cv) + [(f"portfolio {p['slug']}", f) for p in projects
+                                       for f in p["facets"]], facets)
 
     home_meta, home_md = split_front_matter((CONTENT / "home.md").read_text(encoding="utf-8"))
 
     if release:
-        drafts = find_drafts(cv)
+        drafts = find_drafts(cv) + [f"portfolio{d}" for d in find_drafts(projects)]
         drafts += [f"content/home.md: {line}" for line in home_md.splitlines()
                    if TODO_MARK.search(line)]
         if drafts:
@@ -208,6 +238,8 @@ def build(out: Path, release: bool = False) -> None:
         "index.html": env.get_template("home.html").render(
             **common, page="home", meta=home_meta, body=Markup(home_html),
             toc=md.toc_tokens),
+        "portfolio.html": env.get_template("portfolio.html").render(
+            **common, page="portfolio", projects=projects, facets=facets),
         "cv.html": env.get_template("cv.html").render(
             **common, page="cv", cv=cv, view="abbrev",
             updated=human_date(updated_date(DATA / "cv.yaml"))),

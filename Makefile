@@ -15,6 +15,7 @@ check:
 
 test:
 	uv run pytest -q tests
+	node --test tests/
 
 lint:
 	uvx ruff check build.py tests
