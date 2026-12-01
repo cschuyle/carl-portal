@@ -85,6 +85,9 @@ def normalise_cv(cv: dict) -> dict:
     cv["projects"] = [as_item(p) for p in cv.get("projects", [])]
     cv["fun_facts"] = [as_item(f) for f in cv.get("fun_facts", [])]
     cv["languages"] = [as_item(x) for x in cv.get("languages", [])]
+    cv["certifications"] = [as_item(x) for x in cv.get("certifications", [])]
+    for g in cv.setdefault("skills", []):
+        g.setdefault("facets", [])
     cv.setdefault("opt_in_facets", [])
     for d in cv.setdefault("directions", []):
         d.setdefault("facets", [])
@@ -123,6 +126,10 @@ def used_facets(cv: dict) -> list[tuple[str, str]]:
         out += [(f"directions {d['label']}", f) for f in d["facets"]]
     for x in cv["languages"]:
         out += [("languages", f) for f in x["facets"]]
+    for x in cv["certifications"]:
+        out += [("certifications", f) for f in x["facets"]]
+    for g in cv["skills"]:
+        out += [(f"skills {g['label']}", f) for f in g["facets"]]
     out += [("opt_in_facets", f) for f in cv["opt_in_facets"]]
     for p in cv["projects"]:
         out += [("projects", f) for f in p["facets"]]

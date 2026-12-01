@@ -11,6 +11,8 @@ title: Carlton Schuyler
 description: Professional experience, education, and skills
 email: carl@dragnon.com
 homepage: https://carlschuyler.com
+linkedin: https://linkedin.com/in/cschuyle
+github: https://github.com/cschuyle
 
 # Focus chips whose items are hidden until the chip is pressed (pressing adds them).
 opt_in_facets: [aspirations, languages]
@@ -21,6 +23,10 @@ about:
     architect. I am strongest at **backend distributed systems and data engineering**. I'm
     enthusiastic about AI-assisted development, and good old clean, lean software development,
     agile delivery, and collaboration.
+  - >-
+    Expert in backend systems, data and platform engineering, with front-end skills in React and
+    TypeScript. Flexible and pragmatic: able to pivot between platforms, languages and
+    technologies easily.
   - text: I have worked in software development for 30+ years.
     detail: true
   - facets: [aspirations]
@@ -49,7 +55,44 @@ directions:
     text: >-
       Haskell, F#, Julia, Rust, PureScript, quantum computing, semantic web and RDF.
 
+skills:
+  - label: Languages
+    text: Java, Kotlin, Clojure, Scala, Python, TypeScript, Go, JavaScript, Bash, SQL
+    facets: [backend, frontend]
+  - label: Frameworks & platforms
+    text: Spring Boot, Spring WebFlux, JPA, React, Node.js, Elm
+    facets: [backend, frontend]
+  - label: Cloud & infrastructure
+    text: AWS, Oracle OCI, GCP, Azure, Kubernetes, Terraform
+    facets: [cloud-platform]
+  - label: Data & messaging
+    text: >-
+      PostgreSQL, Redis, Cassandra, Kafka, Datomic, Elasticsearch, OpenSearch, Solr, Lucene
+    facets: [backend, data-search]
+  - label: Engineering practices
+    text: Agile, TDD, pair programming, refactoring, observability, CI/CD
+    facets: [leadership-teaching, tooling]
+  - label: AI & data science
+    text: ML fundamentals, Python ML ecosystem, AI-assisted coding workflows
+    facets: [ai, data-search]
+
 roles:
+  - org: Sabbatical
+    title: Independent work
+    dates: October 2025 – present
+    facets: [ai, data-search]
+    blocks:
+      - bullets:
+          - facets: [ai, tooling]
+            text: >-
+              **Immersive AI:** staying at the cutting edge of modern AI development tools:
+              Cursor, MCP, agentic development, multi-agent workflows, complex refactoring and
+              architecture.
+          - facets: [data-search]
+            text: >-
+              **Data curation:** data pipelines to transform data into usable, clean formats;
+              data augmentation using NLP and ML.
+
   - org: Ritchie Bros
     title: Senior Software Engineer
     dates: June 30, 2025 – October 20, 2025
@@ -60,6 +103,10 @@ roles:
         Built a greenfield asset management system using Java, Springboot, PostgreSQL, Kafka, and
         AWS OpenSearch. Took lead role in the design and implementation of a workflow framework
         to ensure data integrity in asset ingestion and sale.
+      - facets: [data-search]
+        text: >-
+          Built modern search capabilities: autocomplete, indexing pipelines, relevance tuning,
+          fuzzy matching, and vector-based retrieval concepts.
       - facets: [tooling]
         text: >-
           **Tooling:** Snyk, CircleCI, LaunchDarkly, Amazon Q (Copilot as well), Honeycomb,
@@ -75,6 +122,13 @@ roles:
         visually. Improved team process, including automation of infrastructure provisioning;
         focused on team velocity and sustainable delivery. Stack included Java, Python, Bash, and
         Oracle Cloud Infrastructure—SaaS, IaaS, and distributed cloud applications.
+      - bullets:
+          - Added high availability and disaster recovery capabilities to Oracle Cloud Visual
+            Builder, serving thousands of enterprise customers.
+          - Developed both control-plane and data-plane services using Java, Python, Bash,
+            OpenAPI, and Oracle Cloud Infrastructure.
+          - Diagnosed and resolved production issues using internal observability systems and
+            Grafana.
 
   - org: Broadcom
     title: Staff Solutions Architect
@@ -88,6 +142,15 @@ roles:
           - >-
             Continuation of the Pivotal / VMware platform and customer-facing solutions work
             below; engagement spanned the corporate transitions.
+          - facets: [cloud-platform, frontend, tooling]
+            text: >-
+              Developed an automated provisioning platform for educational environments using
+              Kotlin, Elm, and Netflix Conductor.
+          - facets: [frontend, backend, cloud-platform]
+            text: >-
+              Built bespoke software for clients, including a contact tracing mobile application
+              in Swift/iOS, video streaming chat systems in Go, and Kubernetes-based learning
+              infrastructure and developer tooling.
           - facets: [leadership-teaching]
             text: >-
               Authored an delivered in-person courses on Cloud Native Java applications. After
@@ -127,6 +190,10 @@ roles:
               of magnitude.
           - text: Created new modules for security and scalability, in Scala and Clojure, using Kafka.
             facets: [backend]
+          - facets: [backend]
+            text: >-
+              Refactored auth capabilities from a monolith into microservices using Clojure and
+              Datomic.
           - facets: [backend]
             text: >-
               Introduced Kafka, Hazelcast, and Datomic to drastically reduce latency between data
@@ -342,13 +409,21 @@ projects:
     facets: [data-search]
     detail: true
 
+certifications:
+  - text: Applied Data Science and Machine Learning — MIT Professional Education (2021)
+    facets: [ai, data-search]
+  - text: Certified Kubernetes Application Developer (CKAD) — Linux Foundation (2021)
+    facets: [cloud-platform]
+  - text: Functional Programming in Scala — Coursera (2016)
+    facets: [backend]
+
 education:
   - school: Tufts University
     dates: September 1987 – June 1991
     degree: B.A. in Mathematics and B.S. in Computer Science (2 degrees).
   - school: The Ohio State University — Columbus
     dates: August 1991 – March 1993
-    degree: M.S. in Computer and Information Science, concentration in Computational Linguistics.
+    degree: M.S. in Computer and Information Science, concentration in Artificial Intelligence and Computational Linguistics.
 
 languages:
   - text: "Fluent in English, Spanish, and French. I speak German, Russian, Hungarian, and Portuguese to varying degrees."

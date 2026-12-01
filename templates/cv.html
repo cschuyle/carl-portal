@@ -30,6 +30,8 @@
   <p class="cv-contact">
     <span><strong>Contact:</strong> {{ cv.email }}</span>
     <span><strong>Home page:</strong> <a href="{{ cv.homepage }}">{{ cv.homepage }}</a></span>
+    {% if cv.linkedin %}<span><strong>LinkedIn:</strong> <a href="{{ cv.linkedin }}">{{ cv.linkedin | replace('https://', '') }}</a></span>{% endif %}
+    {% if cv.github %}<span><strong>GitHub:</strong> <a href="{{ cv.github }}">{{ cv.github | replace('https://', '') }}</a></span>{% endif %}
     <span><strong>Updated:</strong> {{ updated }}</span>
   </p>
 
@@ -41,6 +43,16 @@
   {% for d in cv.directions %}
   <p{% if d.facets %} data-facets="{{ d.facets | join(' ') }}"{% endif %}><strong>{{ d.label }}:</strong> {{ d.text | mdi }}</p>
   {% endfor %}
+
+  {% if cv.skills %}
+  <section class="cv-section">
+    <h2 id="skills">Technical skills</h2>
+    <ul>
+      {% for g in cv.skills %}<li data-facets="{{ g.facets | join(' ') }}"><strong>{{ g.label }}:</strong> {{ g.text | mdi }}</li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
 
   <h2 id="experience">Experience</h2>
   {% for r in cv.roles %}{% call show(r) %}
@@ -67,6 +79,16 @@
     {% for p in cv.projects %}{% call show(p) %}<li data-facets="{{ p.facets | join(' ') }}">{{ text(p) }}</li>
     {% endcall %}{% endfor %}
   </ul>
+
+  {% if cv.certifications %}
+  <section class="cv-section">
+    <h2 id="certifications">Certifications</h2>
+    <ul>
+      {% for x in cv.certifications %}{% call show(x) %}<li data-facets="{{ x.facets | join(' ') }}">{{ text(x) }}</li>
+      {% endcall %}{% endfor %}
+    </ul>
+  </section>
+  {% endif %}
 
   <h2 id="education">Education</h2>
   {% for e in cv.education %}
