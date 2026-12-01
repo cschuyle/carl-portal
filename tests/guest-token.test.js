@@ -30,6 +30,11 @@ test("redirects with a fresh, uncached token", async () => {
   assert.ok(exp > now && exp <= now + 60);
 });
 
+test("tolerates whitespace and a trailing slash in the URL", async () => {
+  const r = await onRequestGet({ env: { SNOOZE_NEWS_GUEST_SECRET: "s", SNOOZE_NEWS_URL: " https://snooze.news/ " } });
+  assert.match(r.headers.get("Location"), /^https:\/\/snooze\.news\/login\/guest\?t=/);
+});
+
 test("refuses without configuration", async () => {
   const r = await onRequestGet({ env: {} });
   assert.equal(r.status, 503);
