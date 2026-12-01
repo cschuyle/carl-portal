@@ -3,6 +3,7 @@ import test from "node:test";
 
 import { guestToken, newNonce } from "../lib/guest-token.js";
 import { onRequestGet } from "../functions/go/snooze-news.js";
+import { onRequestGet as gnfj } from "../functions/go/gnfj.js";
 
 test("token matches the contract's test vector", async () => {
   assert.equal(
@@ -39,4 +40,12 @@ test("refuses without configuration", async () => {
   const r = await onRequestGet({ env: {} });
   assert.equal(r.status, 503);
   assert.equal(r.headers.get("Cache-Control"), "no-store");
+});
+
+test("gnfj route redirects to its own app", async () => {
+  const r = await gnfj({ env: { GNFJ_GUEST_SECRET: "s", GNFJ_URL: "https://gnfj.com" } });
+  assert.equal(r.status, 302);
+  assert.equal(r.headers.get("Cache-Control"), "no-store");
+  assert.match(r.headers.get("Location"), /^https:\/\/gnfj\.com\/login\/guest\?t=[\w-]+\.[\w-]+$/);
+  assert.equal((await gnfj({ env: {} })).status, 503);
 });

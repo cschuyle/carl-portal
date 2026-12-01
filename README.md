@@ -46,7 +46,12 @@ Function that redirects into the app with a short-lived signed token. No shared 
 page or a URL; a copied link expires in 60 seconds and works once. Anyone who can reach this site can
 still get in as a guest: the token proves the visit came through here, not who the visitor is.
 
-Currently: Snooze News (`functions/go/snooze-news.js`, card `guest: go/snooze-news`).
+Currently:
+
+| App         | Function                        | Variables                                      |
+|-------------|---------------------------------|------------------------------------------------|
+| Snooze News | `functions/go/snooze-news.js`   | `SNOOZE_NEWS_GUEST_SECRET`, `SNOOZE_NEWS_URL`  |
+| gnfj        | `functions/go/gnfj.js`          | `GNFJ_GUEST_SECRET`, `GNFJ_URL` (`https://gnfj.com`) |
 
 ### Setup (per app)
 

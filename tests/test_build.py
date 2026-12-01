@@ -93,3 +93,4 @@ def test_portfolio_page(tmp_path):
     assert (out / "img/projects/snooze-news.webp").exists()
     assert 'href="portfolio.html" aria-current="page"' in page
     assert 'href="go/snooze-news"' in page
+    assert 'href="go/gnfj"' in page
