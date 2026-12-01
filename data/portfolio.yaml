@@ -23,7 +23,6 @@ projects:
     stack: [Python, spaCy, GLiNER, PyTorch, Argos Translate, PostgreSQL, SQLite, TypeScript]
     facets: [data-search, backend, frontend]
     status: live
-    url: https://snooze.news
     guest: go/snooze-news
     image: img/projects/snooze-news.webp
     

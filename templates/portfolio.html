@@ -7,7 +7,7 @@
 <div class="cards">
   {% for p in projects %}
   <article class="card" id="{{ p.slug }}">
-    {% set primary = p.url or p.demo or p.repo %}
+    {% set primary = (root ~ p.guest if p.guest) or p.url or p.demo or p.repo %}
     {% if p.image %}
     {% if primary %}<a class="card-img" href="{{ primary }}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">{% else %}<div class="card-img">{% endif %}
       <img src="{{ root }}{{ p.image }}" alt="" width="1200" height="750" loading="lazy">
