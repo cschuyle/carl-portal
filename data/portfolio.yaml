@@ -53,3 +53,20 @@ projects:
     guest: go/gnfj
     image: img/projects/gnfj.webp
     
+
+  - slug: trippypix
+    name: Trippypix
+    tagline: My travel photos as diamond collages, stained glass and spinning globes.
+    summary: >-
+      A photo site with some fun experimental effects that started with pictures taken with the camera tilted 45 degrees. It shows them
+      as diamonds: in a grid, a slideshow, tiled patterns, world-map projections or a sphere you can
+      spin, with fading or stained-glass borders between photos. 
+      <br/><br/> 
+      I've populated it with interesting murals and graffiti from my travels. 
+      <br/><br/> 
+      Click any photo for where and when it was taken.
+    stack: [JavaScript, three.js, Python, Pillow, Cloudflare Pages Functions, AWS S3]
+    facets: [frontend, cloud-platform]
+    status: live
+    url: https://trippypix.pages.dev
+    image: img/projects/trippypix.webp

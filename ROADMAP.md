@@ -20,3 +20,9 @@
   (projects, references). Still faceted and printable; the abbreviated CV stays as it is.
   Some of this is new content (e.g. CEFR levels for each language): drafts marked DRAFT /
   TODO for review.
+- **More content on portfolio items**
+  - Architecture diagrams
+  - History, reasoning, decisions ...
+  - More screenshots
+  - Roadmap
+  - Github link, when appropriate
