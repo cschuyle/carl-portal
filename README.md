@@ -4,7 +4,8 @@ Static site built by `build.py` (Python, Jinja2, Markdown, YAML) into `public/`.
 
 ## Layout
 
-- `content/home.md` — home page prose (Markdown with front matter)
+- `content/home.md` — the About page's prose (`about.html`); the landing page (`index.html`) is the
+  portfolio (Markdown with front matter)
 - `data/cv.yaml` — CV; `detail: true` and `[[full: ...]]` mark full-CV-only content
 - `data/facets.yaml` — focus vocabulary shared by CV and portfolio
 - `data/map.yaml` — the project map (`map.html`): projects and how they relate; one without a

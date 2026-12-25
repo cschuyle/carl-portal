@@ -350,10 +350,10 @@ def build(out: Path, release: bool = False) -> None:
                            extension_configs={"toc": {"toc_depth": "1-2"}})
     home_html = md.convert(home_md)
     pages = {
-        "index.html": env.get_template("home.html").render(
-            **common, page="home", meta=home_meta, body=Markup(home_html),
+        "about.html": env.get_template("home.html").render(
+            **common, page="about", meta=home_meta, body=Markup(home_html),
             toc=md.toc_tokens),
-        "portfolio.html": env.get_template("portfolio.html").render(
+        "index.html": env.get_template("portfolio.html").render(
             **common, page="portfolio", themes=themes, facets=facets),
         "map.html": env.get_template("map.html").render(
             **common, page="map", project_map=project_map, map_data=map_json(project_map)),

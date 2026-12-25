@@ -1,0 +1,4 @@
+# Cloudflare Pages redirects. The portfolio used to be portfolio.html; it is now the landing page.
+# Browsers keep a #fragment across a redirect, so portfolio.html#gnfj still lands on gnfj.
+/portfolio.html  /  301
+/portfolio       /  301

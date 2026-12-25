@@ -231,7 +231,7 @@
         h += '<a class="btn' + (i === 0 ? " btn-primary" : "") + '" href="' + esc(l.href) +
           '" target="_blank" rel="noopener">' + esc(l.text) + "</a>";
       });
-      h += '<a class="btn" href="portfolio.html#' + esc(n.slug) + '">More in the portfolio</a></div>';
+      h += '<a class="btn" href="index.html#' + esc(n.slug) + '">More in the portfolio</a></div>';
     }
     var rel = relations(m);
     if (rel.length) {

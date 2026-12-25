@@ -78,7 +78,7 @@ def test_cv_focus_markup(tmp_path):
 def test_toc_entities_not_double_escaped(tmp_path):
     out = tmp_path / "public"
     build.build(out)
-    home = (out / "index.html").read_text()
+    home = (out / "about.html").read_text()
     assert "Languages &hellip; Created by Humans</a>" in home
     assert "&amp;hellip;" not in home
 
@@ -102,10 +102,12 @@ def test_portfolio_bad_status_and_missing_image_rejected():
 def test_portfolio_page(tmp_path):
     out = tmp_path / "public"
     build.build(out)
-    page = (out / "portfolio.html").read_text()
+    page = (out / "index.html").read_text()
     assert 'id="snooze-news"' in page and 'id="le-petit-prince"' in page
     assert (out / "img/projects/snooze-news.webp").exists()
-    assert 'href="portfolio.html" aria-current="page"' in page
+    assert 'href="index.html" aria-current="page">Portfolio' in page
+    assert not (out / "portfolio.html").exists()
+    assert "/portfolio.html  /  301" in (out / "_redirects").read_text()
     assert 'href="go/snooze-news"' in page
     assert 'href="go/gnfj"' in page
     assert '<section class="mag-theme" id="collector">' in page
