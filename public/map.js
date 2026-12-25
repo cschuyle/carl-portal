@@ -1,5 +1,6 @@
-// Project map: projects as tiles, the links between them as lines. The layout is worked out once,
-// before anything is drawn, and nothing moves by itself; a tile moves only while it's dragged.
+// Project map: projects as tiles, the links between them as lines. The layout is worked out before
+// anything is drawn, and again when the canvas changes size; otherwise a tile moves only while it's
+// dragged.
 // Hover or focus a project to light up its links; click (or Enter) to read about it in the panel.
 // The chosen project lives in the URL hash (map.html#moocho) and nowhere else.
 // Without this script the page shows the same content as a list.
@@ -122,7 +123,7 @@
     });
   }
 
-  // --- Layout: worked out once, off screen -------------------------------------------------
+  // --- Layout: worked out off screen, for each canvas size ---------------------------------
   // Tiles push apart and never overlap; links pull toward a length; everything drifts to the
   // middle. Run to rest from fixed starting points, so the same data always gives the same map.
   var W = 0, H = 0;
@@ -137,6 +138,7 @@
       m.vx = m.vy = 0;
     });
     var gapX = TW + 40, gapY = TH + 40;
+    var scale = Math.max(1, Math.min(W / 900, H / 600));     // a bigger canvas spreads things out
     for (var step = 0, alpha = 1; step < 400; step++, alpha *= 0.99) {
       var i, j, a, b, dx, dy, d, f;
       for (i = 0; i < nodes.length; i++) {
@@ -144,7 +146,7 @@
         for (j = i + 1; j < nodes.length; j++) {
           b = nodes[j];
           dx = b.x - a.x; dy = b.y - a.y; d = Math.sqrt(dx * dx + dy * dy) || 1;
-          f = 30000 / (d * d);
+          f = 30000 * scale * scale / (d * d);
           a.vx -= dx / d * f * alpha; a.vy -= dy / d * f * alpha;
           b.vx += dx / d * f * alpha; b.vy += dy / d * f * alpha;
           var ox = gapX - Math.abs(dx), oy = gapY - Math.abs(dy);
@@ -155,7 +157,7 @@
         }
       }
       links.forEach(function (l) {
-        var len = l.d.weak ? 300 : 220, k = l.d.weak ? 0.004 : 0.03;
+        var len = (l.d.weak ? 300 : 220) * scale, k = l.d.weak ? 0.004 : 0.03;
         dx = l.b.x - l.a.x; dy = l.b.y - l.a.y; d = Math.sqrt(dx * dx + dy * dy) || 1;
         f = (d - len) * k * alpha;
         l.a.vx += dx / d * f; l.a.vy += dy / d * f; l.b.vx -= dx / d * f; l.b.vy -= dy / d * f;
@@ -172,14 +174,14 @@
   function resize() {
     var w = stage.clientWidth, h = stage.clientHeight;
     if (!w || !h) return;
-    var first = !W;
-    if (!first) nodes.forEach(function (m) { m.x *= w / W; m.y *= h / H; });
+    if (w === W && h === H) return;
+    // A new size (a resized window, or zooming in or out) gets a fresh layout to fit it, so
+    // nobody has to drag tiles apart. Tiles dragged earlier go back into the layout.
     W = w; H = h;
     tileSize(W);
     sizeTiles();
     svg.setAttribute("viewBox", "0 0 " + W + " " + H);
-    if (first) layout();
-    else nodes.forEach(clamp);
+    layout();
     draw();
   }
 

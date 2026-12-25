@@ -120,10 +120,13 @@ kbd { font-family: var(--mono); font-size: .9em; }
 .badge-draft { color: #fbbf24; border-color: #fbbf24; }
 
 /* Map */
+/* The map takes the whole window, so zooming out (a wider, taller window in CSS pixels) gives
+   the tiles more room. */
+.page-map .main { max-width: none; }
 .map { display: grid; gap: 1.25rem; margin-top: 1.25rem; grid-template-columns: 1fr; }
 @media (min-width: 900px) { .map { grid-template-columns: minmax(0, 1fr) 21rem; } }
 .map[hidden] { display: none; }
-.map-stage { height: min(72vh, 40rem); min-height: 26rem; border: 1px solid var(--border); border-radius: .75rem;
+.map-stage { height: calc(100vh - var(--nav-h) - 12rem); min-height: 26rem; border: 1px solid var(--border); border-radius: .75rem;
   background: radial-gradient(ellipse at 50% 45%, #1a1430 0%, #0d0b14 55%, #000 100%); overflow: hidden;
   position: relative; }
 .map-tip { position: absolute; transform: translate(-50%, calc(-100% - 8px)); max-width: 16rem; padding: .35rem .6rem;
