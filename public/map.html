@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Block crawlers: noindex, nofollow, no search snippets/archives -->
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+  <meta name="googlebot" content="noindex, nofollow, noarchive">
+  <meta name="bingbot" content="noindex, nofollow">
+  <meta name="author" content="Carlton Schuyler">
+<meta name="description" content="My projects, and how they fit together.">  <title>Map · Carlton Schuyler</title>
+  <link rel="icon" href="favicon.ico?v=12c78b95ad" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="favicon-32.png?v=09c849c8a5" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=de8908de7e">
+  <link rel="stylesheet" href="site.css?v=b7a027e874">
+</head>
+<body class="page-map">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-nav">
+    <nav class="nav-inner" aria-label="Main">
+      <a class="brand" href="index.html">Carl Schuyler</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <ul id="nav-links" class="nav-links">
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="map.html" aria-current="page">Map</a></li>
+        <li><a href="cv.html">Resume/CV</a></li>
+        <li class="nav-more">
+          <details>
+            <summary>Elsewhere</summary>
+            <ul>
+              <li><a href="https://github.com/cschuyle" target="_blank" rel="noopener">GitHub</a></li>
+              <li><a href="https://linkedin.com/in/cschuyle" target="_blank" rel="noopener">LinkedIn</a></li>
+            </ul>
+          </details>
+        </li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main" class="main">
+<h1 class="page-title">Map</h1>
+<p class="lede">My projects, and how they fit together. Pick one to see what it does; drag them around if you like.</p>
+
+<div class="map" hidden>
+  <div class="map-stage">
+    <svg class="map-svg" role="group" aria-label="Projects and how they relate"></svg>
+  </div>
+  <aside class="map-panel" aria-live="polite">
+    <div class="map-panel-empty">
+      <p>Each tile is a project. The lines show how they depend on one another; dashed ones are still to come.</p>
+      <p>Pick a project to see what it does and what it's connected to.</p>
+    </div>
+  </aside>
+</div>
+
+<div class="map-list">
+  <section class="map-item" id="snooze-news">
+    <h2>Snooze News</h2>
+    <p class="card-tagline">A personal news browser, incorporating my own wishes: multilingual, and the concept of &ldquo;mood&rdquo;.</p>
+    <p>Gathers stories from news feeds around the world every hour, groups related stories into clusters, and filters them by language and source with saved &ldquo;moods&rdquo;. Stories are enriched with the people, places and organizations they mention, and can be translated.</p>
+    <ul>
+<li>Distilled into <a href="#distillations">Distillations</a></li>    </ul>
+<p><a href="portfolio.html#snooze-news">More in the portfolio</a></p>  </section>
+  <section class="map-item" id="le-petit-prince">
+    <h2>Le Petit Prince in Lots of Languages</h2>
+    <p class="card-tagline">My collection of <em>The Little Prince</em> in translation.</p>
+    <p>A searchable, sortable gallery of the more than 1,000 editions of <em>Le Petit Prince</em> I own, in languages and scripts from all over the world, with a summary view and export (in case you want to trade with me!).</p>
+    <ul>
+<li>Runs on <a href="#moocho">moocho</a></li>    </ul>
+<p><a href="portfolio.html#le-petit-prince">More in the portfolio</a></p>  </section>
+  <section class="map-item" id="gnfj">
+    <h2>gnfj<span style="color: #ec6a35">.</span></h2>
+    <p class="card-tagline">A better job search app.</p>
+    <p>A job search app that I built because I thought I could do better. Pulls jobs from public boards, ranks according to personal criteria, and lets you track applications and potential leads.</p>
+    <ul>
+<li>Distilled into <a href="#distillations">Distillations</a></li>    </ul>
+<p><a href="portfolio.html#gnfj">More in the portfolio</a></p>  </section>
+  <section class="map-item" id="trippypix">
+    <h2>TrippyPix</h2>
+    <p class="card-tagline">My travel photos as diamond collages, stained glass and spinning globes.</p>
+    <p>A photo site with some fun experimental effects that started with pictures taken with the camera tilted 45 degrees. It shows them as diamonds: in a grid, a slideshow, tiled patterns, world-map projections or a sphere you can spin, with fading or stained-glass borders between photos.  <br/><br/>  I&rsquo;ve populated it with interesting murals and graffiti from my travels.  <br/><br/>  Click any photo for where and when it was taken.</p>
+    <ul>
+<li>Distilled into <a href="#distillations">Distillations</a></li>    </ul>
+<p><a href="portfolio.html#trippypix">More in the portfolio</a></p>  </section>
+  <section class="map-item" id="moocho">
+    <h2>moocho</h2>
+    <p class="card-tagline">My lists of lists.</p>
+<p><span class="badge">Not quite ready; stay tuned!</span></p>    <p>I keep a few dozen lists: books, movies, music, languages and more. moocho lets me browse and search them all at once, and compare them: which of the movies I like can I stream for free, and which do I have to rent? It&rsquo;s the catalog behind several of the other projects.</p>
+    <ul>
+<li>Backend for <a href="#le-petit-prince">Le Petit Prince in Lots of Languages</a></li><li>Backend for <a href="#brdzai">brdzai</a></li><li>Will be backend for <a href="#rovester">Rovester</a></li><li>Distilled into <a href="#distillations">Distillations</a></li>    </ul>
+  </section>
+  <section class="map-item" id="rovester">
+    <h2>Rovester</h2>
+    <p class="card-tagline">A travel companion, styled like a retro terminal.</p>
+<p><span class="badge">Not quite ready; stay tuned!</span></p>    <p>Plans trips as itineraries beside a map, and keeps the places I&rsquo;ve been, from countries down to single sites, with dated trips. Family and friends can follow along as guests.</p>
+    <ul>
+<li>Will run on <a href="#moocho">moocho</a></li><li>Distilled into <a href="#distillations">Distillations</a></li>    </ul>
+  </section>
+  <section class="map-item" id="brdzai">
+    <h2>brdzai</h2>
+    <p class="card-tagline">A chat-style finder for things I own or want.</p>
+<p><span class="badge">Not quite ready; stay tuned!</span></p>    <p>Type or say what you&rsquo;re after. It looks in my own catalog first, then online, and offers to play it, download it or add it to a wish list. On the web, iPhone and Mac.</p>
+    <ul>
+<li>Runs on <a href="#moocho">moocho</a></li><li>Distilled into <a href="#distillations">Distillations</a></li>    </ul>
+  </section>
+  <section class="map-item" id="paydown-plan">
+    <h2>Paydown Plan</h2>
+    <p class="card-tagline">Personal finance planning.</p>
+<p><span class="badge">Not quite ready; stay tuned!</span></p>    <p>Tracks account balances, interest rates and recurring payments, and projects balances forward to plan paying down debt.</p>
+    <ul>
+<li>Distilled into <a href="#distillations">Distillations</a></li>    </ul>
+  </section>
+  <section class="map-item" id="distillations">
+    <h2>Distillations</h2>
+    <p class="card-tagline">How I build software, distilled from these projects.</p>
+<p><span class="badge">Not quite ready; stay tuned!</span></p>    <p>The principles, practices and decisions that keep coming up across my projects, each linked to the code that shows it. Written to be read by people and by AI coding tools alike.</p>
+    <ul>
+<li>Distilled from <a href="#snooze-news">Snooze News</a></li><li>Distilled from <a href="#gnfj">gnfj.</a></li><li>Distilled from <a href="#trippypix">TrippyPix</a></li><li>Distilled from <a href="#moocho">moocho</a></li><li>Distilled from <a href="#rovester">Rovester</a></li><li>Distilled from <a href="#brdzai">brdzai</a></li><li>Distilled from <a href="#paydown-plan">Paydown Plan</a></li>    </ul>
+  </section>
+</div>
+
+<script type="application/json" id="map-data">{"links": [{"from": "moocho", "inverse": "runs on", "label": "backend for", "planned": false, "to": "le-petit-prince", "weak": false}, {"from": "moocho", "inverse": "runs on", "label": "backend for", "planned": false, "to": "brdzai", "weak": false}, {"from": "moocho", "inverse": "will run on", "label": "will be backend for", "planned": true, "to": "rovester", "weak": false}, {"from": "distillations", "inverse": "distilled into", "label": "distilled from", "planned": false, "to": "snooze-news", "weak": true}, {"from": "distillations", "inverse": "distilled into", "label": "distilled from", "planned": false, "to": "gnfj", "weak": true}, {"from": "distillations", "inverse": "distilled into", "label": "distilled from", "planned": false, "to": "trippypix", "weak": true}, {"from": "distillations", "inverse": "distilled into", "label": "distilled from", "planned": false, "to": "moocho", "weak": true}, {"from": "distillations", "inverse": "distilled into", "label": "distilled from", "planned": false, "to": "rovester", "weak": true}, {"from": "distillations", "inverse": "distilled into", "label": "distilled from", "planned": false, "to": "brdzai", "weak": true}, {"from": "distillations", "inverse": "distilled into", "label": "distilled from", "planned": false, "to": "paydown-plan", "weak": true}], "nodes": [{"dot": null, "image": "img/projects/snooze-news.webp?v=e527f81514", "links": [{"href": "go/snooze-news", "text": "Try it as a guest"}], "name": "Snooze News", "ready": true, "slug": "snooze-news", "stack": ["Python", "spaCy", "GLiNER", "PyTorch", "Argos Translate", "PostgreSQL", "SQLite", "TypeScript"], "summary": "Gathers stories from news feeds around the world every hour, groups related stories into clusters, and filters them by language and source with saved \u0026ldquo;moods\u0026rdquo;. Stories are enriched with the people, places and organizations they mention, and can be translated.", "tagline": "A personal news browser, incorporating my own wishes: multilingual, and the concept of \u0026ldquo;mood\u0026rdquo;."}, {"dot": null, "image": "img/projects/le-petit-prince.webp?v=5ae0bf58f4", "links": [{"href": "https://lepetitprince.international", "text": "Visit lepetitprince.international"}, {"href": "https://github.com/cschuyle/polyglit", "text": "Source"}], "name": "Le Petit Prince in Lots of Languages", "ready": true, "slug": "le-petit-prince", "stack": ["React", "TypeScript", "Vite"], "summary": "A searchable, sortable gallery of the more than 1,000 editions of \u003cem\u003eLe Petit Prince\u003c/em\u003e I own, in languages and scripts from all over the world, with a summary view and export (in case you want to trade with me!).", "tagline": "My collection of \u003cem\u003eThe Little Prince\u003c/em\u003e in translation."}, {"dot": "#ec6a35", "image": "img/projects/gnfj.webp?v=0494ddc93a", "links": [{"href": "go/gnfj", "text": "Try it as a guest"}], "name": "gnfj.", "ready": true, "slug": "gnfj", "stack": ["Python", "FastAPI", "htmx", "TypeScript", "PostgreSQL", "SQLite"], "summary": "A job search app that I built because I thought I could do better. Pulls jobs from public boards, ranks according to personal criteria, and lets you track applications and potential leads.", "tagline": "A better job search app."}, {"dot": null, "image": "img/projects/trippypix.webp?v=190b646e62", "links": [{"href": "https://trippypix.pages.dev", "text": "Visit trippypix.pages.dev"}], "name": "TrippyPix", "ready": true, "slug": "trippypix", "stack": ["JavaScript", "three.js", "Python", "Pillow", "Cloudflare Pages Functions", "AWS S3"], "summary": "A photo site with some fun experimental effects that started with pictures taken with the camera tilted 45 degrees. It shows them as diamonds: in a grid, a slideshow, tiled patterns, world-map projections or a sphere you can spin, with fading or stained-glass borders between photos.  \u003cbr/\u003e\u003cbr/\u003e  I\u0026rsquo;ve populated it with interesting murals and graffiti from my travels.  \u003cbr/\u003e\u003cbr/\u003e  Click any photo for where and when it was taken.", "tagline": "My travel photos as diamond collages, stained glass and spinning globes."}, {"dot": null, "image": "img/map/moocho.svg?v=e5b1a66ced", "links": [], "name": "moocho", "ready": false, "slug": "moocho", "stack": ["Java", "Spring Boot", "React"], "summary": "I keep a few dozen lists: books, movies, music, languages and more. moocho lets me browse and search them all at once, and compare them: which of the movies I like can I stream for free, and which do I have to rent? It\u0026rsquo;s the catalog behind several of the other projects.", "tagline": "My lists of lists."}, {"dot": null, "image": "img/map/rovester.svg?v=0ba689eb8b", "links": [], "name": "Rovester", "ready": false, "slug": "rovester", "stack": ["Python", "FastAPI"], "summary": "Plans trips as itineraries beside a map, and keeps the places I\u0026rsquo;ve been, from countries down to single sites, with dated trips. Family and friends can follow along as guests.", "tagline": "A travel companion, styled like a retro terminal."}, {"dot": null, "image": "img/map/brdzai.svg?v=7864b4c1bb", "links": [], "name": "brdzai", "ready": false, "slug": "brdzai", "stack": ["Kotlin", "Ktor", "Swift", "TypeScript", "PostgreSQL", "Lucene"], "summary": "Type or say what you\u0026rsquo;re after. It looks in my own catalog first, then online, and offers to play it, download it or add it to a wish list. On the web, iPhone and Mac.", "tagline": "A chat-style finder for things I own or want."}, {"dot": null, "image": "img/map/paydown-plan.svg?v=78b57c7cdc", "links": [], "name": "Paydown Plan", "ready": false, "slug": "paydown-plan", "stack": ["Python", "Streamlit"], "summary": "Tracks account balances, interest rates and recurring payments, and projects balances forward to plan paying down debt.", "tagline": "Personal finance planning."}, {"dot": null, "image": "img/map/distillations.svg?v=d878459525", "links": [], "name": "Distillations", "ready": false, "slug": "distillations", "stack": ["Markdown", "Python"], "summary": "The principles, practices and decisions that keep coming up across my projects, each linked to the code that shows it. Written to be read by people and by AI coding tools alike.", "tagline": "How I build software, distilled from these projects."}]}</script>
+  </main>
+  <footer class="site-footer">
+    <p>Content licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">Creative Commons BY-SA 4.0</a>.
+    Source code licensed under <a href="https://opensource.org/license/mit" target="_blank" rel="noopener">MIT</a>.</p>
+    <p>Copyright &copy; 2026 by Carlton Schuyler</p>
+  </footer>
+  <script src="site.js?v=4db76bac90" defer></script>
+<script src="map.js?v=0b6bb6eb27" defer></script></body>
+</html>

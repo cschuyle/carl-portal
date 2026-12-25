@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block meta %}<meta name="description" content="My projects, and how they fit together.">{% endblock %}
+{% block title %}Map · Carlton Schuyler{% endblock %}
+{% macro name_of(n) %}{% if n.dot and n.name.endswith(".") %}{{ n.name[:-1] }}<span style="color: {{ n.dot }}">.</span>{% else %}{{ n.name }}{% endif %}{% endmacro %}
+{% block content %}
+<h1 class="page-title">Map</h1>
+<p class="lede">My projects, and how they fit together. Pick one to see what it does; drag them around if you like.</p>
+
+<div class="map" hidden>
+  <div class="map-stage">
+    <svg class="map-svg" role="group" aria-label="Projects and how they relate"></svg>
+  </div>
+  <aside class="map-panel" aria-live="polite">
+    <div class="map-panel-empty">
+      <p>Each tile is a project. The lines show how they depend on one another; dashed ones are still to come.</p>
+      <p>Pick a project to see what it does and what it's connected to.</p>
+    </div>
+  </aside>
+</div>
+
+{# Without the script: the same content as a list. #}
+<div class="map-list">
+  {% for n in project_map.nodes %}
+  <section class="map-item" id="{{ n.slug }}">
+    <h2>{{ name_of(n) }}</h2>
+    <p class="card-tagline">{{ n.tagline | mdi }}</p>
+    {% if not n.ready %}<p><span class="badge">Not quite ready; stay tuned!</span></p>{% endif %}
+    <p>{{ n.summary | mdi }}</p>
+    <ul>
+      {% for li in project_map.links %}
+      {% if li.from == n.slug %}<li>{{ li.label | capitalize }} <a href="#{{ li.to }}">{{ (project_map.nodes | selectattr("slug", "equalto", li.to) | first).name }}</a></li>{% endif %}
+      {% if li.to == n.slug %}<li>{{ li.inverse | capitalize }} <a href="#{{ li.from }}">{{ (project_map.nodes | selectattr("slug", "equalto", li.from) | first).name }}</a></li>{% endif %}
+      {% endfor %}
+    </ul>
+    {% if n.ready %}<p><a href="{{ root }}portfolio.html#{{ n.slug }}">More in the portfolio</a></p>{% endif %}
+  </section>
+  {% endfor %}
+</div>
+
+<script type="application/json" id="map-data">{{ map_data | tojson }}</script>
+{% endblock %}
+{% block scripts %}<script src="{{ root }}{{ "map.js" | asset }}" defer></script>{% endblock %}

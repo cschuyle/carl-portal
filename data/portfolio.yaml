@@ -1,18 +1,67 @@
-# Portfolio cards, in display order. Text fields are Markdown.
+# The portfolio page: themes, in display order, each with the cards on that theme. Text fields
+# are Markdown.
 #
-# slug     unique id; also the card's anchor (portfolio.html#<slug>)
-# status   live | demo | source-only | coming
-# url      the live site            (optional)
-# demo     a demo instance          (optional)
-# repo     public source repository (optional)
-# guest    site path that signs a visitor in as a guest (optional)
-# image    path under static/       (optional; 1200x750 WebP)
-# facets   keys from facets.yaml
-# dot      colour of a trailing . in the name, as on the app's logo (optional)
-# draft    true until reviewed; release builds refuse drafts
+# themes
+#   slug     unique id; also the section's anchor (portfolio.html#<slug>)
+#   title    the section's heading
+#   intro    a paragraph or two under the heading
+#
+# projects (cards), in display order within their theme
+#   theme    a theme's slug
+#   slug     unique id; also the card's anchor (portfolio.html#<slug>)
+#   status   live | demo | source-only | coming
+#   url      the live site            (optional)
+#   demo     a demo instance          (optional)
+#   repo     public source repository (optional)
+#   guest    site path that signs a visitor in as a guest (optional)
+#   image    path under static/       (optional; 1200x750 WebP)
+#   facets   keys from facets.yaml
+#   dot      colour of a trailing . in the name, as on the app's logo (optional)
+#   draft    true until reviewed; release builds refuse drafts
+
+themes:
+  - slug: collector
+    title: A collector of lists and information
+    intro: >-
+      I collect things: books in translation, lists of films and music, places I've been, the
+      news of the day. These projects keep my collections in order, and let me (and you) browse
+      them.
+
+
+      Coming: **moocho**, my lists of lists and the catalog behind several of these;
+      **brdzai**, a chat-style finder for things I own or want; and **Rovester**, a travel
+      companion.
+
+  - slug: development
+    title: My development toolkit
+    intro: >-
+      I work across several machines. My machine setup and shell configuration let me switch
+      between them and feel at home on each.
+
+
+      Coming: the setup itself, and **Distillations**: how I build software, distilled from the
+      projects on this page.
+
+  - slug: operations
+    title: My operational toolkit
+    intro: >-
+      Keeping it all running: backups, a picture of what's backed up where, and, before long,
+      finding duplicate files.
+
+
+      Coming soon.
+
+  - slug: practical
+    title: Practical matters
+    intro: >-
+      Software for the business of life: finding the next job, and keeping the finances on track.
+
+
+      Coming: **Paydown Plan**, for planning how to pay down debt.
 
 projects:
   - slug: snooze-news
+    theme: collector
     name: Snooze News
     tagline: >-
       A personal news browser, incorporating my own wishes: multilingual, and the concept of
@@ -29,6 +78,7 @@ projects:
     
 
   - slug: le-petit-prince
+    theme: collector
     name: Le Petit Prince in Lots of Languages
     tagline: My collection of *The Little Prince* in translation.
     summary: >-
@@ -42,6 +92,7 @@ projects:
     image: img/projects/le-petit-prince.webp
 
   - slug: gnfj
+    theme: practical
     name: gnfj.
     dot: "#ec6a35"
     tagline: A better job search app.
@@ -55,6 +106,7 @@ projects:
     
 
   - slug: trippypix
+    theme: collector
     name: TrippyPix
     tagline: My travel photos as diamond collages, stained glass and spinning globes.
     summary: >-

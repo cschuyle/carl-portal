@@ -7,6 +7,8 @@ Static site built by `build.py` (Python, Jinja2, Markdown, YAML) into `public/`.
 - `content/home.md` — home page prose (Markdown with front matter)
 - `data/cv.yaml` — CV; `detail: true` and `[[full: ...]]` mark full-CV-only content
 - `data/facets.yaml` — focus vocabulary shared by CV and portfolio
+- `data/map.yaml` — the project map (`map.html`): projects and how they relate; one without a
+  portfolio card shows as "not quite ready"
 - `templates/` — Jinja2 page templates
 - `static/` — copied verbatim into `public/` (CSS, JS, `_headers`, `robots.txt`)
 - `public/` — generated; committed; the deployed site

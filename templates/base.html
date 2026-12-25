@@ -23,6 +23,7 @@
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
       <ul id="nav-links" class="nav-links">
         <li><a href="{{ root }}portfolio.html"{% if page == 'portfolio' %} aria-current="page"{% endif %}>Portfolio</a></li>
+        <li><a href="{{ root }}map.html"{% if page == 'map' %} aria-current="page"{% endif %}>Map</a></li>
         <li><a href="{{ root }}cv.html"{% if page == 'cv' %} aria-current="page"{% endif %}>Resume/CV</a></li>
         <li class="nav-more">
           <details>
@@ -45,5 +46,6 @@
     <p>Copyright &copy; {{ year }} by Carlton Schuyler</p>
   </footer>
   <script src="{{ root }}{{ "site.js" | asset }}" defer></script>
+  {% block scripts %}{% endblock %}
 </body>
 </html>

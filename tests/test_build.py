@@ -108,6 +108,28 @@ def test_portfolio_page(tmp_path):
     assert 'href="portfolio.html" aria-current="page"' in page
     assert 'href="go/snooze-news"' in page
     assert 'href="go/gnfj"' in page
+    assert '<section class="mag-theme" id="collector">' in page
+    assert page.index('id="collector"') < page.index('id="le-petit-prince"') < page.index('id="practical"')
+    # Images alternate sides down the page.
+    sides = re.findall(r'<figure class="mag-img (left|right)">', page)
+    assert sides[:3] == ["left", "right", "left"]
+
+
+def test_themes_group_cards_in_order():
+    data = {"themes": [{"slug": "x", "title": "X", "intro": "i"}, {"slug": "y", "title": "Y", "intro": "i"}]}
+    projects = build.normalise_portfolio({"projects": [project(slug="a", theme="y"),
+                                                       project(slug="b", theme="y")]})
+    themes = build.normalise_themes(data, projects)
+    assert [t["slug"] for t in themes] == ["x", "y"]
+    assert themes[0]["projects"] == [] and [p["slug"] for p in themes[1]["projects"]] == ["a", "b"]
+
+
+def test_themes_rejects_unknown_theme_and_missing_fields():
+    data = {"themes": [{"slug": "x", "title": "X", "intro": "i"}]}
+    with pytest.raises(build.BuildError, match="'a' theme must be one of x"):
+        build.normalise_themes(data, build.normalise_portfolio({"projects": [project(theme="z")]}))
+    with pytest.raises(build.BuildError, match="theme 'x' missing 'intro'"):
+        build.normalise_themes({"themes": [{"slug": "x", "title": "X"}]}, [])
 
 
 def test_asset_urls_change_with_contents(tmp_path, monkeypatch):
@@ -117,3 +139,45 @@ def test_asset_urls_change_with_contents(tmp_path, monkeypatch):
     assert re.fullmatch(r"a\.css\?v=[0-9a-f]{10}", first)
     (tmp_path / "a.css").write_text("y")
     assert build.asset("a.css") != first
+
+
+def card(slug, **kw):
+    return build.normalise_portfolio({"projects": [project(slug=slug, **kw)]})[0]
+
+
+def test_map_ready_nodes_take_their_card():
+    m = build.normalise_map({"nodes": [{"slug": "a"}]}, [card("a", url="https://a.example")])
+    n = m["nodes"][0]
+    assert n["ready"] and n["name"] == "A" and n["tagline"] == "t"
+    assert n["links"] == [{"text": "Visit a.example", "href": "https://a.example"}]
+
+
+def test_map_node_without_card_needs_its_own_text():
+    with pytest.raises(build.BuildError, match="'b' has no portfolio card, so needs 'tagline'"):
+        build.normalise_map({"nodes": [{"slug": "b", "name": "B"}]}, [])
+    m = build.normalise_map({"nodes": [{"slug": "b", "name": "B", "tagline": "t", "summary": "s",
+                                        "image": "img/map/moocho.svg"}]}, [])
+    assert m["nodes"][0]["ready"] is False and m["nodes"][0]["links"] == []
+
+
+def test_map_rejects_missing_cards_and_bad_links():
+    with pytest.raises(build.BuildError, match="cards missing from the map: a"):
+        build.normalise_map({"nodes": []}, [card("a")])
+    with pytest.raises(build.BuildError, match=r"links\[0\] to: unknown node 'z'"):
+        build.normalise_map({"nodes": [{"slug": "a"}],
+                             "links": [{"from": "a", "to": "z", "label": "x", "inverse": "y"}]},
+                            [card("a")])
+    with pytest.raises(build.BuildError, match=r"links\[0\] missing 'inverse'"):
+        build.normalise_map({"nodes": [{"slug": "a"}],
+                             "links": [{"from": "a", "to": "a", "label": "x"}]}, [card("a")])
+
+
+def test_map_page(tmp_path):
+    out = tmp_path / "public"
+    build.build(out)
+    page = (out / "map.html").read_text()
+    assert 'href="map.html" aria-current="page"' in page
+    assert '<section class="map-item" id="moocho">' in page            # the list without JS
+    assert "Not quite ready; stay tuned!" in page
+    assert 'id="map-data">{' in page and "map.js?v=" in page
+    assert (out / "img/map/moocho.svg").exists()

@@ -1,0 +1,79 @@
+# The project map (map.html): every project, and how they relate. Text fields are Markdown.
+#
+# nodes
+#   slug     unique id; also the map's URL hash (map.html#<slug>)
+#   A slug that matches a card in portfolio.yaml is ready: its name, text, image and links come
+#   from the card. Any other node is "not quite ready" and needs its own:
+#   name, tagline, summary, image (path under static/), stack (optional)
+#
+# links
+#   from, to   node slugs
+#   label      how `from` relates to `to`, read from `from`'s side ("backend for")
+#   inverse    the same, read from `to`'s side ("runs on")
+#   planned    true for a link that doesn't exist yet (drawn dashed)
+#   weak       true for a background link (drawn faint until a project is picked)
+
+nodes:
+  - slug: snooze-news
+  - slug: le-petit-prince
+  - slug: gnfj
+  - slug: trippypix
+
+  - slug: moocho
+    name: moocho
+    tagline: My lists of lists.
+    summary: >-
+      I keep a few dozen lists: books, movies, music, languages and more. moocho lets me browse
+      and search them all at once, and compare them: which of the movies I like can I stream for
+      free, and which do I have to rent? It's the catalog behind several of the other projects.
+    stack: [Java, Spring Boot, React]
+    image: img/map/moocho.svg
+
+  - slug: rovester
+    name: Rovester
+    tagline: A travel companion, styled like a retro terminal.
+    summary: >-
+      Plans trips as itineraries beside a map, and keeps the places I've been, from countries
+      down to single sites, with dated trips. Family and friends can follow along as guests.
+    stack: [Python, FastAPI]
+    image: img/map/rovester.svg
+
+  - slug: brdzai
+    name: brdzai
+    tagline: A chat-style finder for things I own or want.
+    summary: >-
+      Type or say what you're after. It looks in my own catalog first, then online, and offers to
+      play it, download it or add it to a wish list. On the web, iPhone and Mac.
+    stack: [Kotlin, Ktor, Swift, TypeScript, PostgreSQL, Lucene]
+    image: img/map/brdzai.svg
+
+  - slug: paydown-plan
+    name: Paydown Plan
+    tagline: Personal finance planning.
+    summary: >-
+      Tracks account balances, interest rates and recurring payments, and projects balances
+      forward to plan paying down debt.
+    stack: [Python, Streamlit]
+    image: img/map/paydown-plan.svg
+
+  - slug: distillations
+    name: Distillations
+    tagline: How I build software, distilled from these projects.
+    summary: >-
+      The principles, practices and decisions that keep coming up across my projects, each linked
+      to the code that shows it. Written to be read by people and by AI coding tools alike.
+    stack: [Markdown, Python]
+    image: img/map/distillations.svg
+
+links:
+  - {from: moocho, to: le-petit-prince, label: backend for, inverse: runs on}
+  - {from: moocho, to: brdzai, label: backend for, inverse: runs on}
+  - {from: moocho, to: rovester, label: will be backend for, inverse: will run on, planned: true}
+
+  - {from: distillations, to: snooze-news, label: distilled from, inverse: distilled into, weak: true}
+  - {from: distillations, to: gnfj, label: distilled from, inverse: distilled into, weak: true}
+  - {from: distillations, to: trippypix, label: distilled from, inverse: distilled into, weak: true}
+  - {from: distillations, to: moocho, label: distilled from, inverse: distilled into, weak: true}
+  - {from: distillations, to: rovester, label: distilled from, inverse: distilled into, weak: true}
+  - {from: distillations, to: brdzai, label: distilled from, inverse: distilled into, weak: true}
+  - {from: distillations, to: paydown-plan, label: distilled from, inverse: distilled into, weak: true}

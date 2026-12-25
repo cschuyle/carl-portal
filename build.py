@@ -167,6 +167,89 @@ def normalise_portfolio(data: dict) -> list[dict]:
     return projects
 
 
+def normalise_themes(data: dict, projects: list[dict]) -> list[dict]:
+    """portfolio.yaml's themes, in order, each with its cards. Every card is on one theme."""
+    themes, seen = [], set()
+    for t in data.get("themes") or []:
+        for key in ("slug", "title", "intro"):
+            if not t.get(key):
+                raise BuildError(f"portfolio.yaml: theme {t.get('slug', '?')!r} missing '{key}'")
+        if t["slug"] in seen:
+            raise BuildError(f"portfolio.yaml: duplicate theme {t['slug']!r}")
+        seen.add(t["slug"])
+        themes.append({**t, "projects": []})
+    by_slug = {t["slug"]: t for t in themes}
+    for p in projects:
+        if p.get("theme") not in by_slug:
+            raise BuildError(f"portfolio.yaml: {p['slug']!r} theme must be one of "
+                             + ", ".join(by_slug))
+        by_slug[p["theme"]]["projects"].append(p)
+    return themes
+
+
+def card_links(p: dict) -> list[dict]:
+    """A card's outbound links, primary first, as on its portfolio card."""
+    links = []
+    if p["guest"]:
+        links.append({"text": "Try it as a guest", "href": p["guest"]})
+    if p["url"]:
+        links.append({"text": "Visit " + p["url"].replace("https://", ""), "href": p["url"]})
+    if p["demo"]:
+        links.append({"text": "Try the demo", "href": p["demo"]})
+    if p["repo"]:
+        links.append({"text": "Source", "href": p["repo"]})
+    return links
+
+
+def normalise_map(data: dict, projects: list[dict]) -> dict:
+    """map.yaml -> {nodes, links}. A node whose slug has a portfolio card is ready and takes its
+    text from the card; any other node carries its own. Every card must be on the map."""
+    cards = {p["slug"]: p for p in projects}
+    nodes, seen = [], set()
+    for n in data.get("nodes") or []:
+        slug = n.get("slug")
+        if not slug:
+            raise BuildError(f"map.yaml: node without a slug: {n!r}")
+        if slug in seen:
+            raise BuildError(f"map.yaml: duplicate slug {slug!r}")
+        seen.add(slug)
+        card = cards.get(slug)
+        src = card or n
+        if not card:
+            for key in ("name", "tagline", "summary", "image"):
+                if not n.get(key):
+                    raise BuildError(f"map.yaml: {slug!r} has no portfolio card, so needs '{key}'")
+        if src.get("image") and not (STATIC / src["image"]).is_file():
+            raise BuildError(f"map.yaml: {slug!r} image not found: static/{src['image']}")
+        nodes.append({"slug": slug, "name": src["name"], "dot": src.get("dot"),
+                      "tagline": src["tagline"], "summary": src["summary"],
+                      "stack": src.get("stack") or [], "image": src.get("image"),
+                      "ready": card is not None, "links": card_links(card) if card else []})
+    missing = [s for s in cards if s not in seen]
+    if missing:
+        raise BuildError("map.yaml: portfolio cards missing from the map: " + ", ".join(missing))
+    links = []
+    for i, li in enumerate(data.get("links") or []):
+        for key in ("from", "to", "label", "inverse"):
+            if not li.get(key):
+                raise BuildError(f"map.yaml: links[{i}] missing '{key}'")
+        for end in ("from", "to"):
+            if li[end] not in seen:
+                raise BuildError(f"map.yaml: links[{i}] {end}: unknown node {li[end]!r}")
+        links.append({"from": li["from"], "to": li["to"], "label": li["label"],
+                      "inverse": li["inverse"], "planned": bool(li.get("planned")),
+                      "weak": bool(li.get("weak"))})
+    return {"nodes": nodes, "links": links}
+
+
+def map_json(m: dict) -> dict:
+    """The map as the page's script reads it: Markdown rendered, image URLs versioned."""
+    return {"nodes": [{**n, "tagline": str(md_inline(n["tagline"])),
+                       "summary": str(md_inline(n["summary"])),
+                       "image": asset(n["image"]) if n["image"] else None} for n in m["nodes"]],
+            "links": m["links"]}
+
+
 def find_drafts(obj, path: str = "") -> list[str]:
     """Paths of draft: true entries and strings containing TODO."""
     found = []
@@ -236,9 +319,12 @@ def make_env() -> Environment:
 def build(out: Path, release: bool = False) -> None:
     facets = load_yaml(DATA / "facets.yaml")
     cv = normalise_cv(load_yaml(DATA / "cv.yaml"))
-    projects = normalise_portfolio(load_yaml(DATA / "portfolio.yaml"))
+    portfolio = load_yaml(DATA / "portfolio.yaml")
+    projects = normalise_portfolio(portfolio)
+    themes = normalise_themes(portfolio, projects)
     validate_facets(used_facets(cv) + [(f"portfolio {p['slug']}", f) for p in projects
                                        for f in p["facets"]], facets)
+    project_map = normalise_map(load_yaml(DATA / "map.yaml"), projects)
 
     home_meta, home_md = split_front_matter((CONTENT / "home.md").read_text(encoding="utf-8"))
 
@@ -268,7 +354,9 @@ def build(out: Path, release: bool = False) -> None:
             **common, page="home", meta=home_meta, body=Markup(home_html),
             toc=md.toc_tokens),
         "portfolio.html": env.get_template("portfolio.html").render(
-            **common, page="portfolio", projects=projects, facets=facets),
+            **common, page="portfolio", themes=themes, facets=facets),
+        "map.html": env.get_template("map.html").render(
+            **common, page="map", project_map=project_map, map_data=map_json(project_map)),
         "cv.html": env.get_template("cv.html").render(
             **common, page="cv", cv=cv, view="abbrev", cv_facets=cv_facets,
             updated=human_date(updated_date(DATA / "cv.yaml"))),

@@ -12,7 +12,7 @@
   <link rel="icon" href="favicon.ico?v=12c78b95ad" sizes="16x16 32x32 48x48">
   <link rel="icon" href="favicon-32.png?v=09c849c8a5" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=de8908de7e">
-  <link rel="stylesheet" href="site.css?v=f56a87bcbf">
+  <link rel="stylesheet" href="site.css?v=b7a027e874">
 </head>
 <body class="page-portfolio">
   <a class="skip" href="#main">Skip to content</a>
@@ -22,6 +22,7 @@
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
       <ul id="nav-links" class="nav-links">
         <li><a href="portfolio.html" aria-current="page">Portfolio</a></li>
+        <li><a href="map.html">Map</a></li>
         <li><a href="cv.html">Resume/CV</a></li>
         <li class="nav-more">
           <details>
@@ -37,57 +38,77 @@
   </header>
   <main id="main" class="main">
 <h1 class="page-title">Portfolio</h1>
-<p class="lede">Things I've built, with links to try them.</p>
-<div class="cards">
-  <article class="card" id="snooze-news">
-<a class="card-img" href="go/snooze-news" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">      <img src="img/projects/snooze-news.webp?v=e527f81514" alt="" width="1200" height="750" loading="lazy">
-</a>    <div class="card-body">
-      <h2 class="card-title">Snooze News</h2>
-      <p class="card-tagline">A personal news browser, incorporating my own wishes: multilingual, and the concept of &ldquo;mood&rdquo;.</p>
-      <p>Gathers stories from news feeds around the world every hour, groups related stories into clusters, and filters them by language and source with saved &ldquo;moods&rdquo;. Stories are enriched with the people, places and organizations they mention, and can be translated.</p>
-      <ul class="tags" aria-label="Built with">
-<li>Python</li><li>spaCy</li><li>GLiNER</li><li>PyTorch</li><li>Argos Translate</li><li>PostgreSQL</li><li>SQLite</li><li>TypeScript</li>      </ul>
-      <div class="card-links">
-<a class="btn btn-primary" href="go/snooze-news" target="_blank" rel="noopener">Try it as a guest</a>      </div>
-    </div>
+<p class="lede">Things I've built, with links to try them. <a href="map.html">See how they fit together.</a></p>
+<nav class="mag-toc" aria-label="Themes">
+<a href="#collector">A collector of lists and information</a><a href="#development">My development toolkit</a><a href="#operations">My operational toolkit</a><a href="#practical">Practical matters</a></nav>
+<section class="mag-theme" id="collector">
+  <h2 class="mag-theme-title">A collector of lists and information</h2>
+  <div class="mag-intro"><p>I collect things: books in translation, lists of films and music, places I&rsquo;ve been, the news of the day. These projects keep my collections in order, and let me (and you) browse them.</p>
+<p>Coming: <strong>moocho</strong>, my lists of lists and the catalog behind several of these; <strong>brdzai</strong>, a chat-style finder for things I own or want; and <strong>Rovester</strong>, a travel companion.</p></div>
+  <article class="mag-story" id="snooze-news">
+    <figure class="mag-img left">
+<a href="go/snooze-news" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">      <img src="img/projects/snooze-news.webp?v=e527f81514" alt="" width="1200" height="750" loading="lazy">
+</a>    </figure>
+    <h3 class="mag-title">Snooze News</h3>
+    <p class="mag-dek">A personal news browser, incorporating my own wishes: multilingual, and the concept of &ldquo;mood&rdquo;.</p>
+    <p>Gathers stories from news feeds around the world every hour, groups related stories into clusters, and filters them by language and source with saved &ldquo;moods&rdquo;. Stories are enriched with the people, places and organizations they mention, and can be translated.</p>
+    <ul class="tags" aria-label="Built with">
+<li>Python</li><li>spaCy</li><li>GLiNER</li><li>PyTorch</li><li>Argos Translate</li><li>PostgreSQL</li><li>SQLite</li><li>TypeScript</li>    </ul>
+    <div class="card-links">
+<a class="btn btn-primary" href="go/snooze-news" target="_blank" rel="noopener">Try it as a guest</a>    </div>
   </article>
-  <article class="card" id="le-petit-prince">
-<a class="card-img" href="https://lepetitprince.international" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">      <img src="img/projects/le-petit-prince.webp?v=5ae0bf58f4" alt="" width="1200" height="750" loading="lazy">
-</a>    <div class="card-body">
-      <h2 class="card-title">Le Petit Prince in Lots of Languages</h2>
-      <p class="card-tagline">My collection of <em>The Little Prince</em> in translation.</p>
-      <p>A searchable, sortable gallery of the more than 1,000 editions of <em>Le Petit Prince</em> I own, in languages and scripts from all over the world, with a summary view and export (in case you want to trade with me!).</p>
-      <ul class="tags" aria-label="Built with">
-<li>React</li><li>TypeScript</li><li>Vite</li>      </ul>
-      <div class="card-links">
-<a class="btn btn-primary" href="https://lepetitprince.international" target="_blank" rel="noopener">Visit lepetitprince.international</a><a class="btn" href="https://github.com/cschuyle/polyglit" target="_blank" rel="noopener">Source</a>      </div>
-    </div>
+  <article class="mag-story" id="le-petit-prince">
+    <figure class="mag-img right">
+<a href="https://lepetitprince.international" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">      <img src="img/projects/le-petit-prince.webp?v=5ae0bf58f4" alt="" width="1200" height="750" loading="lazy">
+</a>    </figure>
+    <h3 class="mag-title">Le Petit Prince in Lots of Languages</h3>
+    <p class="mag-dek">My collection of <em>The Little Prince</em> in translation.</p>
+    <p>A searchable, sortable gallery of the more than 1,000 editions of <em>Le Petit Prince</em> I own, in languages and scripts from all over the world, with a summary view and export (in case you want to trade with me!).</p>
+    <ul class="tags" aria-label="Built with">
+<li>React</li><li>TypeScript</li><li>Vite</li>    </ul>
+    <div class="card-links">
+<a class="btn btn-primary" href="https://lepetitprince.international" target="_blank" rel="noopener">Visit lepetitprince.international</a><a class="btn" href="https://github.com/cschuyle/polyglit" target="_blank" rel="noopener">Source</a>    </div>
   </article>
-  <article class="card" id="gnfj">
-<a class="card-img" href="go/gnfj" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">      <img src="img/projects/gnfj.webp?v=0494ddc93a" alt="" width="1200" height="750" loading="lazy">
-</a>    <div class="card-body">
-      <h2 class="card-title">gnfj<span style="color: #ec6a35">.</span></h2>
-      <p class="card-tagline">A better job search app.</p>
-      <p>A job search app that I built because I thought I could do better. Pulls jobs from public boards, ranks according to personal criteria, and lets you track applications and potential leads.</p>
-      <ul class="tags" aria-label="Built with">
-<li>Python</li><li>FastAPI</li><li>htmx</li><li>TypeScript</li><li>PostgreSQL</li><li>SQLite</li>      </ul>
-      <div class="card-links">
-<a class="btn btn-primary" href="go/gnfj" target="_blank" rel="noopener">Try it as a guest</a>      </div>
-    </div>
+  <article class="mag-story" id="trippypix">
+    <figure class="mag-img left">
+<a href="https://trippypix.pages.dev" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">      <img src="img/projects/trippypix.webp?v=190b646e62" alt="" width="1200" height="750" loading="lazy">
+</a>    </figure>
+    <h3 class="mag-title">TrippyPix</h3>
+    <p class="mag-dek">My travel photos as diamond collages, stained glass and spinning globes.</p>
+    <p>A photo site with some fun experimental effects that started with pictures taken with the camera tilted 45 degrees. It shows them as diamonds: in a grid, a slideshow, tiled patterns, world-map projections or a sphere you can spin, with fading or stained-glass borders between photos.  <br/><br/>  I&rsquo;ve populated it with interesting murals and graffiti from my travels.  <br/><br/>  Click any photo for where and when it was taken.</p>
+    <ul class="tags" aria-label="Built with">
+<li>JavaScript</li><li>three.js</li><li>Python</li><li>Pillow</li><li>Cloudflare Pages Functions</li><li>AWS S3</li>    </ul>
+    <div class="card-links">
+<a class="btn btn-primary" href="https://trippypix.pages.dev" target="_blank" rel="noopener">Visit trippypix.pages.dev</a>    </div>
   </article>
-  <article class="card" id="trippypix">
-<a class="card-img" href="https://trippypix.pages.dev" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">      <img src="img/projects/trippypix.webp?v=190b646e62" alt="" width="1200" height="750" loading="lazy">
-</a>    <div class="card-body">
-      <h2 class="card-title">TrippyPix</h2>
-      <p class="card-tagline">My travel photos as diamond collages, stained glass and spinning globes.</p>
-      <p>A photo site with some fun experimental effects that started with pictures taken with the camera tilted 45 degrees. It shows them as diamonds: in a grid, a slideshow, tiled patterns, world-map projections or a sphere you can spin, with fading or stained-glass borders between photos.  <br/><br/>  I&rsquo;ve populated it with interesting murals and graffiti from my travels.  <br/><br/>  Click any photo for where and when it was taken.</p>
-      <ul class="tags" aria-label="Built with">
-<li>JavaScript</li><li>three.js</li><li>Python</li><li>Pillow</li><li>Cloudflare Pages Functions</li><li>AWS S3</li>      </ul>
-      <div class="card-links">
-<a class="btn btn-primary" href="https://trippypix.pages.dev" target="_blank" rel="noopener">Visit trippypix.pages.dev</a>      </div>
-    </div>
+</section>
+<section class="mag-theme" id="development">
+  <h2 class="mag-theme-title">My development toolkit</h2>
+  <div class="mag-intro"><p>I work across several machines. My machine setup and shell configuration let me switch between them and feel at home on each.</p>
+<p>Coming: the setup itself, and <strong>Distillations</strong>: how I build software, distilled from the projects on this page.</p></div>
+</section>
+<section class="mag-theme" id="operations">
+  <h2 class="mag-theme-title">My operational toolkit</h2>
+  <div class="mag-intro"><p>Keeping it all running: backups, a picture of what&rsquo;s backed up where, and, before long, finding duplicate files.</p>
+<p>Coming soon.</p></div>
+</section>
+<section class="mag-theme" id="practical">
+  <h2 class="mag-theme-title">Practical matters</h2>
+  <div class="mag-intro"><p>Software for the business of life: finding the next job, and keeping the finances on track.</p>
+<p>Coming: <strong>Paydown Plan</strong>, for planning how to pay down debt.</p></div>
+  <article class="mag-story" id="gnfj">
+    <figure class="mag-img right">
+<a href="go/gnfj" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">      <img src="img/projects/gnfj.webp?v=0494ddc93a" alt="" width="1200" height="750" loading="lazy">
+</a>    </figure>
+    <h3 class="mag-title">gnfj<span style="color: #ec6a35">.</span></h3>
+    <p class="mag-dek">A better job search app.</p>
+    <p>A job search app that I built because I thought I could do better. Pulls jobs from public boards, ranks according to personal criteria, and lets you track applications and potential leads.</p>
+    <ul class="tags" aria-label="Built with">
+<li>Python</li><li>FastAPI</li><li>htmx</li><li>TypeScript</li><li>PostgreSQL</li><li>SQLite</li>    </ul>
+    <div class="card-links">
+<a class="btn btn-primary" href="go/gnfj" target="_blank" rel="noopener">Try it as a guest</a>    </div>
   </article>
-</div>
+</section>
   </main>
   <footer class="site-footer">
     <p>Content licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">Creative Commons BY-SA 4.0</a>.
