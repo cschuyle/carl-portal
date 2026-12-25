@@ -178,8 +178,8 @@ roles:
     blocks:
       - facets: [backend, frontend, leadership-teaching]
         text: >-
-          I worked on the **Rally Software** product (also known as CA Agile Central): an Agile
-          Lifecycle Project Management SaaS product. I developed in Java and Javascript, and
+          Worked on the **Rally Software** product (also known as CA Agile Central): an Agile
+          Lifecycle Project Management SaaS product. Developed in Java and Javascript, and
           performed various roles as needed: DevOps, deployment, support, technical leadership,
           mentoring, advocating for innovation, and presenting.
       - bullets:
@@ -203,7 +203,7 @@ roles:
               relevance); modularized the system and moved search stack toward **Elasticsearch**.
       - facets: [leadership-teaching]
         text: >-
-          We created an agile and lean process: Continuous Deployment, Scrum, pairing, TDD, and
+          With the team, created an agile and lean process: Continuous Deployment, Scrum, pairing, TDD, and
           Kanban/lean. The team helped introduce the SAFe enterprise agile-at-scale framework.
 
   - org: Overstock.com
