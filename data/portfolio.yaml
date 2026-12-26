@@ -29,22 +29,47 @@ themes:
 
   - slug: development
     title: My development toolkit
-    intro: >-
+    intro: |-
       I work across several machines. My machine setup and shell configuration let me switch
       between them and feel at home on each.
 
+      ### Platforms
+
+      I develop on a variety of hardware. I haul around a MacBook Air, and have a couple of ancient
+      Macs in a couple of locations. Remember the cylindrical Mac Pro, otherwise affectionately
+      known as the "trash can"? Yeah, I have one, but it's so old that I've given up on macOS and
+      run Linux on it instead (Mint at the moment). The other is an Intel Mac mini, but Homebrew
+      ditched Intel a while ago, so on that one I use MacPorts. I have an Intel NUC with a hefty
+      GPU, where I do some batch crunching for my production apps; I prefer to use WSL for that.
+      And finally, I use a Synology NAS to store digital media and orchestrate backups.
+
+      I use zsh and Oh My Zsh at the moment as my shell setup.
+
+      All the above means there is a BIT of synchronization that needs doing to keep everything up
+      to date and working well together. I've built a set of tools over the years to set up new
+      workstations and keep everything in sync.
+
+      ### Development practices for my pet projects
+
+      Head on over to [Distillations](map.html#distillations) if you're interested in how the
+      various pet projects I work on have dovetailed into a distillation of software
+      architectures, testing and deployment practices, and which languages and frameworks I
+      specialize in.
 
       Coming: the setup itself, and **Distillations**: how I build software, distilled from the
       projects on this page.
 
   - slug: operations
     title: My operational toolkit
-    intro: >-
-      Keeping it all running: backups, a picture of what's backed up where, and, before long,
-      finding duplicate files.
+    intro: |-
+      I've built a harness to keep my digital affairs in order over the years.
 
+      ### Backups
 
-      Coming soon.
+      I have a few tens of terabytes of data to back up. I use my Synology to do that. I have a
+      little script that I use to visualize and dedup my files. Here's a pretty little screenshot:
+
+      ![Disk usage of a folder of projects, as nested squares and as rings](img/projects/disk-usage.webp)
 
   - slug: practical
     title: Practical matters
