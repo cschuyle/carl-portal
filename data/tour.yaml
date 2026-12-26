@@ -36,7 +36,7 @@ steps:
   - app: moocho
     title: Find the homework
     body: >-
-      moocho.me searches all my lists at once: films on DVD, Blu-ray and bought online,
+      Morsor searches all my lists at once: films on DVD, Blu-ray and bought online,
       watchlists and favorites, books and audiobooks, and *The Little Prince* in many languages.
     try: >-
       Search for `subtitles:ita` to find the films I can watch with Italian subtitles. *Cinema
@@ -46,7 +46,7 @@ steps:
   - app: brdzai
     title: Ask in plain words
     body: >-
-      brdzai answers questions about the same lists in a chat. Its catalog comes from moocho.me,
+      brdzai answers questions about the same lists in a chat. Its catalog comes from Morsor,
       so it knows what the previous step found.
     try: >-
       Ask for *Cinema Paradiso*: it says where each copy is. Ask for *L'Avventura*, the third film

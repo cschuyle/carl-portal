@@ -20,10 +20,10 @@ nodes:
   - slug: trippypix
 
   - slug: moocho
-    name: moocho.me
+    name: Morsor
     tagline: My lists of lists.
     summary: >-
-      I keep a few dozen lists: books, movies, music, languages and more. moocho.me lets me browse
+      I keep a few dozen lists: books, movies, music, languages and more. Morsor lets me browse
       and search them all at once, and compare them: which of the movies I like can I stream for
       free, and which do I have to rent? It's the catalog behind several of the other projects.
     stack: [Java, Spring Boot, React]

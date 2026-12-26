@@ -117,11 +117,11 @@ projects:
 
   - slug: moocho
     theme: collector
-    name: moocho.me
+    name: Morsor
     tagline: My lists of lists, searched and compared all at once.
     summary: >-
       I keep a few dozen lists: films on disc and bought online, watchlists and favorites, books
-      read, wanted and heard, records, and *The Little Prince* in many languages. moocho.me searches
+      read, wanted and heard, records, and *The Little Prince* in many languages. Morsor searches
       them all at once and compares them: which films on my watchlist do I already own, which
       favorites don't I have yet, and which films can I watch with Italian subtitles? It's the
       catalog behind several of the other projects.
@@ -139,10 +139,10 @@ projects:
     summary: >-
       A chat-style finder for my films. Ask for a title or a series ("the James Bond movies") and brdzai answers with cards: whether I have it and where (which shelf, which
       store), whether it's on a wish list, and a poster. What it doesn't know it looks up online, and
-      offers to add to a wish list. Its catalog comes from moocho.me's lists, and you sign in with the
+      offers to add to a wish list. Its catalog comes from Morsor's lists, and you sign in with the
       same account.
       <br/><br/>
-      The demo runs on moocho.me's made-up lists, and can't change them.
+      The demo runs on Morsor's made-up lists, and can't change them.
     stack: [Kotlin, Ktor, Lucene, jOOQ, PostgreSQL, TypeScript]
     facets: [data-search, backend]
     status: demo
