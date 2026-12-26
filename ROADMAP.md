@@ -36,3 +36,8 @@
   morsor) work together.
 - **New theme: Natural language processing**, including old-school symbolic NLP without
   LLMs: rules, grammars, parsers, tokenizers and stemmers.
+- **Start the demo suite at any app:** a visitor can begin at morsor, brdzai or Rovester, not
+  only at morsor. Starting a session anywhere starts (wakes) and seeds the morsor demo for that
+  session, so its data is there for whichever app they use, and the apps share that one guest
+  session. brdzai already depends on the morsor demo; Rovester has no link to morsor yet, so it
+  stands alone for now.
