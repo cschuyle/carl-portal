@@ -3,7 +3,7 @@
 {% block title %}Portfolio · Carlton Schuyler{% endblock %}
 {% block content %}
 <h1 class="page-title">Portfolio</h1>
-<p class="lede">Things I've built, with links to try them. <a href="{{ root }}map.html">See how they fit together.</a></p>
+<p class="lede">Things I've built, with links to try them. <a href="{{ root }}map.html">See how they fit together and maybe take a deep dive</a>, or <a href="{{ root }}tour.html">go on a guided tour</a>.</p>
 {% if themes | length > 1 %}
 <nav class="mag-toc" aria-label="Themes">
   {% for t in themes %}<a href="#{{ t.slug }}">{{ t.title }}</a>{% endfor %}
