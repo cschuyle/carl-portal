@@ -242,6 +242,30 @@ def normalise_map(data: dict, projects: list[dict]) -> dict:
     return {"nodes": nodes, "links": links}
 
 
+def normalise_tour(data: dict, project_map: dict) -> dict:
+    """tour.yaml -> the tour, each step with its app's name and links. A step's app must be a
+    map node with a portfolio card, so it has something to open."""
+    for key in ("title", "intro", "steps"):
+        if not data.get(key):
+            raise BuildError(f"tour.yaml: missing '{key}'")
+    nodes = {n["slug"]: n for n in project_map["nodes"]}
+    steps = []
+    for i, st in enumerate(data["steps"]):
+        for key in ("app", "title", "body"):
+            if not st.get(key):
+                raise BuildError(f"tour.yaml: steps[{i}] missing '{key}'")
+        node = nodes.get(st["app"])
+        if not node:
+            raise BuildError(f"tour.yaml: steps[{i}] app: not on the map: {st['app']!r}")
+        if not node["ready"]:
+            raise BuildError(f"tour.yaml: steps[{i}] app: no portfolio card: {st['app']!r}")
+        steps.append({"app": st["app"], "name": node["name"], "dot": node["dot"],
+                      "title": st["title"], "body": st["body"], "try": st.get("try"),
+                      "links": node["links"]})
+    return {"title": data["title"], "intro": data["intro"], "steps": steps,
+            "outro": data.get("outro"), "draft": bool(data.get("draft"))}
+
+
 def map_json(m: dict) -> dict:
     """The map as the page's script reads it: Markdown rendered, image URLs versioned."""
     return {"nodes": [{**n, "tagline": str(md_inline(n["tagline"])),
@@ -325,11 +349,14 @@ def build(out: Path, release: bool = False) -> None:
     validate_facets(used_facets(cv) + [(f"portfolio {p['slug']}", f) for p in projects
                                        for f in p["facets"]], facets)
     project_map = normalise_map(load_yaml(DATA / "map.yaml"), projects)
+    tour_data = load_yaml(DATA / "tour.yaml")
+    tour = normalise_tour(tour_data, project_map)
 
     home_meta, home_md = split_front_matter((CONTENT / "home.md").read_text(encoding="utf-8"))
 
     if release:
         drafts = find_drafts(cv) + [f"portfolio{d}" for d in find_drafts(projects)]
+        drafts += [f"tour{d}" for d in find_drafts(tour_data)]
         drafts += [f"content/home.md: {line}" for line in home_md.splitlines()
                    if TODO_MARK.search(line)]
         if drafts:
@@ -357,6 +384,7 @@ def build(out: Path, release: bool = False) -> None:
             **common, page="portfolio", themes=themes, facets=facets),
         "map.html": env.get_template("map.html").render(
             **common, page="map", project_map=project_map, map_data=map_json(project_map)),
+        "tour.html": env.get_template("tour.html").render(**common, page="tour", tour=tour),
         "cv.html": env.get_template("cv.html").render(
             **common, page="cv", cv=cv, view="abbrev", cv_facets=cv_facets,
             updated=human_date(updated_date(DATA / "cv.yaml"))),

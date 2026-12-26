@@ -186,3 +186,34 @@ def test_map_page(tmp_path):
     assert "Not quite ready; stay tuned!" in page
     assert 'id="map-data">{' in page and "map.js?v=" in page
     assert (out / "img/map/moocho.svg").exists()
+
+
+def _tour_map():
+    return {"nodes": [{"slug": "a", "name": "A", "dot": None, "ready": True,
+                       "links": [{"text": "Try it as a guest", "href": "go/a"}]},
+                      {"slug": "b", "name": "B", "dot": None, "ready": False, "links": []}],
+            "links": []}
+
+
+def test_tour_step_takes_name_and_links_from_card():
+    tour = build.normalise_tour({"title": "t", "intro": "i",
+                                 "steps": [{"app": "a", "title": "s", "body": "b"}]}, _tour_map())
+    assert tour["steps"][0]["name"] == "A"
+    assert tour["steps"][0]["links"] == [{"text": "Try it as a guest", "href": "go/a"}]
+    assert tour["steps"][0]["try"] is None and tour["draft"] is False
+
+
+@pytest.mark.parametrize("app, match", [("zz", "not on the map"), ("b", "no portfolio card")])
+def test_tour_step_app_must_be_ready_node(app, match):
+    with pytest.raises(build.BuildError, match=match):
+        build.normalise_tour({"title": "t", "intro": "i",
+                              "steps": [{"app": app, "title": "s", "body": "b"}]}, _tour_map())
+
+
+def test_tour_page(tmp_path):
+    out = tmp_path / "public"
+    build.build(out)
+    tour = (out / "tour.html").read_text()
+    assert 'href="go/rovester"' in tour and 'href="map.html#rovester"' in tour
+    assert 'href="tour.html" aria-current="page">Guided Tour' in tour
+    assert 'href="tour.html">Guided Tour' in (out / "map.html").read_text()

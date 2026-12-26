@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block meta %}<meta name="description" content="A guided tour through my projects, following one story.">{% endblock %}
+{% block title %}Guided Tour · Carlton Schuyler{% endblock %}
+{% block content %}
+<h1 class="page-title">{{ tour.title }}{% if tour.draft %} <span class="badge badge-draft">Draft</span>{% endif %}</h1>
+<div class="lede tour-intro">{{ tour.intro | md }}</div>
+
+<ol class="tour-steps">
+  {% for st in tour.steps %}
+  <li class="tour-step" id="step-{{ loop.index }}">
+    <p class="tour-app">Step {{ loop.index }} of {{ tour.steps | length }} ·
+      <a href="{{ root }}map.html#{{ st.app }}">{% if st.dot and st.name.endswith(".") %}{{ st.name[:-1] }}<span style="color: {{ st.dot }}">.</span>{% else %}{{ st.name }}{% endif %}</a></p>
+    <h2>{{ st.title }}</h2>
+    <p>{{ st.body | mdi }}</p>
+    {% if st.try %}<p class="tour-try"><strong>Try this:</strong> {{ st.try | mdi }}</p>{% endif %}
+    <div class="card-links">
+      {% for li in st.links %}
+      <a class="btn{% if loop.first %} btn-primary{% endif %}" href="{{ li.href if li.href.startswith('https://') else root ~ li.href }}" target="_blank" rel="noopener">{{ li.text }}</a>
+      {% endfor %}
+      {% if not loop.last %}<a class="btn" href="#step-{{ loop.index + 1 }}">Next step</a>{% endif %}
+    </div>
+  </li>
+  {% endfor %}
+</ol>
+
+{% if tour.outro %}<div class="tour-outro">{{ tour.outro | md }}</div>{% endif %}
+{% endblock %}

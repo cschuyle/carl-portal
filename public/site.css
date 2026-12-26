@@ -177,6 +177,17 @@ kbd { font-family: var(--mono); font-size: .9em; }
   .map-link, .map-link-label, .map-node, .map-tile { transition: none; }
 }
 
+/* Guided tour */
+.tour-intro { max-width: 46rem; margin: 0; }
+.tour-intro p { margin: 0 0 .8rem; }
+.tour-steps { list-style: none; padding: 0; margin: 2rem 0 0; max-width: 46rem; }
+.tour-step { padding: 1.5rem 0; border-top: 1px solid var(--border); }
+.tour-step h2 { margin: 0 0 .5rem; }
+.tour-app { margin: 0 0 .25rem; font-size: .8rem; text-transform: uppercase; letter-spacing: .05em;
+  color: var(--muted); }
+.tour-try { border-left: 3px solid var(--accent); padding-left: .75rem; }
+.tour-outro { max-width: 46rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+
 .site-footer { border-top: 1px solid var(--border); color: var(--muted); font-size: .875rem;
   text-align: center; padding: 1.5rem 1rem; }
 

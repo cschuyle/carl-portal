@@ -10,6 +10,7 @@ Static site built by `build.py` (Python, Jinja2, Markdown, YAML) into `public/`.
 - `data/facets.yaml` — focus vocabulary shared by CV and portfolio
 - `data/map.yaml` — the project map (`map.html`): projects and how they relate; one without a
   portfolio card shows as "not quite ready"
+- `data/tour.yaml` — the guided tour (`tour.html`): one story told step by step through the apps
 - `templates/` — Jinja2 page templates
 - `static/` — copied verbatim into `public/` (CSS, JS, `_headers`, `robots.txt`)
 - `public/` — generated; committed; the deployed site
