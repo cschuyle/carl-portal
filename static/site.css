@@ -83,6 +83,8 @@ kbd { font-family: var(--mono); font-size: .9em; }
 .btn { display: inline-block; font: inherit; font-size: .875rem; color: var(--text); background: none;
   border: 1px solid var(--border); border-radius: .4rem; padding: .3rem .75rem; cursor: pointer; }
 .btn:hover { border-color: var(--accent); text-decoration: none; }
+.btn-repo { display: inline-flex; align-items: center; gap: .4rem; }
+.btn-icon { width: 1em; height: 1em; flex: none; }
 
 /* CV */
 .cv-actions { display: flex; gap: .5rem; flex-wrap: wrap; }

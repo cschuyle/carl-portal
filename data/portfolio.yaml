@@ -112,7 +112,7 @@ projects:
     facets: [frontend, data-search]
     status: live
     url: https://lepetitprince.international
-    repo: https://github.com/cschuyle/polyglit
+    repo: https://github.com/carlschuyler/polyglit
     image: img/projects/le-petit-prince.webp
 
   - slug: moocho
@@ -131,6 +131,7 @@ projects:
     facets: [data-search, backend, frontend]
     status: demo
     guest: go/morsor
+    repo: https://github.com/carlschuyler/morsor
 
   - slug: brdzai
     theme: collector
@@ -164,6 +165,7 @@ projects:
     facets: [backend, frontend]
     status: demo
     guest: go/rovester
+    repo: https://github.com/carlschuyler/rovester
 
   - slug: gnfj
     theme: practical
@@ -195,4 +197,5 @@ projects:
     facets: [frontend, cloud-platform]
     status: live
     url: https://trippypix.pages.dev
+    repo: https://github.com/carlschuyler/trippypix
     image: img/projects/trippypix.webp
