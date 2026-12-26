@@ -28,8 +28,7 @@ themes:
       them.
 
 
-      Coming: **brdzai**, a chat-style finder for things I own or want; and **Rovester**, a travel
-      companion.
+      Coming: **Rovester**, a travel companion.
 
   - slug: development
     title: My development toolkit
@@ -106,6 +105,22 @@ projects:
     facets: [data-search, backend, frontend]
     status: demo
     guest: go/morsor
+
+  - slug: brdzai
+    theme: collector
+    name: brdzai
+    tagline: Ask what I have, or what I want, in plain words.
+    summary: >-
+      A chat-style finder for my films. Ask for a title or a series ("the James Bond movies") and brdzai answers with cards: whether I have it and where (which shelf, which
+      store), whether it's on a wish list, and a poster. What it doesn't know it looks up online, and
+      offers to add to a wish list. Its catalog comes from moocho.me's lists, and you sign in with the
+      same account.
+      <br/><br/>
+      The demo runs on moocho.me's made-up lists, and can't change them.
+    stack: [Kotlin, Ktor, Lucene, jOOQ, PostgreSQL, TypeScript]
+    facets: [data-search, backend]
+    status: demo
+    guest: go/brdzai
 
   - slug: gnfj
     theme: practical

@@ -29,3 +29,10 @@
 - **New theme: Polyglot and amateur linguist** (after morsor, brdzai and Rovester are open to
   guests): *The Little Prince* in translation, with its languages and dialects. The
   le-petit-prince card may move here from "A collector of lists and information".
+- **Smoke test for the whole demo suite:** one command, run on demand, that checks every
+  guest demo end to end as a visitor would: each `/go/<app>` link opens the app signed in
+  as a guest (allowing for free demos waking up), the canned data is there, a guest edit
+  gets "Not available in the demo, sorry!", and apps that share a guest (brdzai through
+  morsor) work together.
+- **New theme: Natural language processing**, including old-school symbolic NLP without
+  LLMs: rules, grammars, parsers, tokenizers and stemmers.
