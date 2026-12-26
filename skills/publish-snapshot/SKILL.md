@@ -23,6 +23,14 @@ user agrees to.
 - `THIRD-PARTY-NOTICES.md` when the tree bundles others' code or data.
 - `.publish`: `remote git@github.com:carlschuyler/<repo>.git`, then one `exclude` per path
   that stays private (usually `AGENTS.md`, `CLAUDE.md`, `ROADMAP.md`).
+- My name and handles stay out of every published file: code, tests, examples, configs and
+  docs alike. That means `cschuyle` (my username, and so part of my bucket, account and host
+  names, e.g. `cschuyle-trippypix`), `carl`, `Carlton Schuyler`, `schuyler`, `dragnon` and my
+  email addresses. Use placeholders: `my-bucket`, a neutral region such as `eu-west-1`, users
+  `alice` and `bob`, `you@example.com`. Find them with
+  `git grep -n -i -E 'cschuyle|carl|schuyler|dragnon' -- ':!cschuyle-private'`.
+  Exceptions: the copyright line in `LICENSE`, and copyright, trademark or authorship notices
+  the project shows its users (e.g. "Photos © Carlton Schuyler").
 - `cschuyle-private/`: a folder for anything else that stays private (runbooks with real
   account names, hosts, policies). `publish-snapshot` never publishes it, in any repo. When such
   a document is needed publicly, move it there and write a generic version in `docs/`: how the
