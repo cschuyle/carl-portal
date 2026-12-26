@@ -23,6 +23,11 @@ user agrees to.
 - `THIRD-PARTY-NOTICES.md` when the tree bundles others' code or data.
 - `.publish`: `remote git@github.com:carlschuyler/<repo>.git`, then one `exclude` per path
   that stays private (usually `AGENTS.md`, `CLAUDE.md`, `ROADMAP.md`).
+- `cschuyle-private/`: a folder for anything else that stays private (runbooks with real
+  account names, hosts, policies). `publish-snapshot` never publishes it, in any repo. When such
+  a document is needed publicly, move it there and write a generic version in `docs/`: how the
+  project is designed to run and how to set it up, with placeholders instead of anything that
+  could be exploited.
 
 ## 2. README and docs
 
