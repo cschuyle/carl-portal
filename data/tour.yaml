@@ -61,6 +61,15 @@ steps:
     try: >-
       Search for *Italian* and sort by language.
 
+  - app: snooze-news
+    title: Italy in the news
+    body: >-
+      Head on over to my news browser: stories from news feeds around the world, gathered every
+      hour and grouped by story. Unlike the demos, this is the real news.
+    try: >-
+      Search for *Italy*. No guarantees it's been in the news recently... but I'd be surprised if
+      it weren't!
+
 outro: >-
   That's the tour. The [map](map.html) shows how these projects, and the others, fit together;
   the [portfolio](index.html) has more on each.

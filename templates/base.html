@@ -22,19 +22,27 @@
       <a class="brand" href="{{ root }}index.html">Carl Schuyler</a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
       <ul id="nav-links" class="nav-links">
-        <li><a href="{{ root }}index.html"{% if page == 'portfolio' %} aria-current="page"{% endif %}>Portfolio</a></li>
-        <li><a href="{{ root }}tour.html"{% if page == 'tour' %} aria-current="page"{% endif %}>Guided Tour</a></li>
-        <li><a href="{{ root }}map.html"{% if page == 'map' %} aria-current="page"{% endif %}>Map</a></li>
-        <li><a href="{{ root }}about.html"{% if page == 'about' %} aria-current="page"{% endif %}>About</a></li>
-        <li><a href="{{ root }}cv.html"{% if page == 'cv' %} aria-current="page"{% endif %}>Resume/CV</a></li>
-        <li class="nav-more">
-          <details>
-            <summary>Elsewhere</summary>
-            <ul>
-              <li><a href="https://github.com/cschuyle" target="_blank" rel="noopener">GitHub</a></li>
-              <li><a href="https://linkedin.com/in/cschuyle" target="_blank" rel="noopener">LinkedIn</a></li>
-            </ul>
-          </details>
+        <li class="nav-group">
+          <ul>
+            <li><a href="{{ root }}index.html"{% if page == 'portfolio' %} aria-current="page"{% endif %}>Portfolio</a></li>
+            <li><a href="{{ root }}tour.html"{% if page == 'tour' %} aria-current="page"{% endif %}>Guided Tour</a></li>
+            <li><a href="{{ root }}map.html"{% if page == 'map' %} aria-current="page"{% endif %}>Project Map</a></li>
+          </ul>
+        </li>
+        <li class="nav-group">
+          <ul>
+            <li><a href="{{ root }}about.html"{% if page == 'about' %} aria-current="page"{% endif %}>About Me</a></li>
+            <li><a href="{{ root }}cv.html"{% if page == 'cv' %} aria-current="page"{% endif %}>Resume/CV</a></li>
+            <li class="nav-more">
+              <details>
+                <summary>Elsewhere</summary>
+                <ul>
+                  <li><a href="https://github.com/cschuyle" target="_blank" rel="noopener">GitHub</a></li>
+                  <li><a href="https://linkedin.com/in/cschuyle" target="_blank" rel="noopener">LinkedIn</a></li>
+                </ul>
+              </details>
+            </li>
+          </ul>
         </li>
       </ul>
     </nav>
