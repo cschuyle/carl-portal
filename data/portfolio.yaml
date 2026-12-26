@@ -28,8 +28,7 @@ themes:
       them.
 
 
-      Coming: **moocho.me**, my lists of lists and the catalog behind several of these;
-      **brdzai**, a chat-style finder for things I own or want; and **Rovester**, a travel
+      Coming: **brdzai**, a chat-style finder for things I own or want; and **Rovester**, a travel
       companion.
 
   - slug: development
@@ -90,6 +89,23 @@ projects:
     url: https://lepetitprince.international
     repo: https://github.com/cschuyle/polyglit
     image: img/projects/le-petit-prince.webp
+
+  - slug: moocho
+    theme: collector
+    name: moocho.me
+    tagline: My lists of lists, searched and compared all at once.
+    summary: >-
+      I keep a few dozen lists: films on disc and bought online, watchlists and favorites, books
+      read, wanted and heard, records, and *The Little Prince* in many languages. moocho.me searches
+      them all at once and compares them: which films on my watchlist do I already own, which
+      favorites don't I have yet, and which films can I watch with Italian subtitles? It's the
+      catalog behind several of the other projects.
+      <br/><br/>
+      The demo has made-up lists shaped like mine.
+    stack: [Java, Spring Boot, Lucene, React, TypeScript, PostgreSQL]
+    facets: [data-search, backend, frontend]
+    status: demo
+    guest: go/morsor
 
   - slug: gnfj
     theme: practical

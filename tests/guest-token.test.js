@@ -4,6 +4,7 @@ import test from "node:test";
 import { guestToken, newNonce } from "../lib/guest-token.js";
 import { onRequestGet } from "../functions/go/snooze-news.js";
 import { onRequestGet as gnfj } from "../functions/go/gnfj.js";
+import { onRequestGet as morsor } from "../functions/go/morsor.js";
 
 test("token matches the contract's test vector", async () => {
   assert.equal(
@@ -48,4 +49,16 @@ test("gnfj route redirects to its own app", async () => {
   assert.equal(r.headers.get("Cache-Control"), "no-store");
   assert.match(r.headers.get("Location"), /^https:\/\/gnfj\.com\/login\/guest\?t=[\w-]+\.[\w-]+$/);
   assert.equal((await gnfj({ env: {} })).status, 503);
+});
+
+test("morsor route redirects to its demo, with time for it to wake up", async () => {
+  const r = await morsor({ env: { MORSOR_GUEST_KEY: "s", MORSOR_URL: " https://morsor-demo.onrender.com/ " } });
+  assert.equal(r.status, 302);
+  assert.equal(r.headers.get("Cache-Control"), "no-store");
+  const location = r.headers.get("Location");
+  assert.match(location, /^https:\/\/morsor-demo\.onrender\.com\/login\/guest\?t=[\w-]+\.[\w-]+$/);
+  const exp = JSON.parse(atob(location.split("t=")[1].split(".")[0].replace(/-/g, "+").replace(/_/g, "/"))).exp;
+  const now = Math.floor(Date.now() / 1000);
+  assert.ok(exp > now + 60 && exp <= now + 300);
+  assert.equal((await morsor({ env: {} })).status, 503);
 });

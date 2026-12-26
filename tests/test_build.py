@@ -110,6 +110,7 @@ def test_portfolio_page(tmp_path):
     assert "/portfolio.html  /  301" in (out / "_redirects").read_text()
     assert 'href="go/snooze-news"' in page
     assert 'href="go/gnfj"' in page
+    assert 'href="go/morsor"' in page
     assert '<section class="mag-theme" id="collector">' in page
     assert page.index('id="collector"') < page.index('id="le-petit-prince"') < page.index('id="practical"')
     # Images alternate sides down the page.

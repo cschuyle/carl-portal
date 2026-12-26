@@ -26,3 +26,6 @@
   - More screenshots
   - Roadmap
   - Github link, when appropriate
+- **New theme: Polyglot and amateur linguist** (after morsor, brdzai and Rovester are open to
+  guests): *The Little Prince* in translation, with its languages and dialects. The
+  le-petit-prince card may move here from "A collector of lists and information".
