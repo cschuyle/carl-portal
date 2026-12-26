@@ -35,13 +35,15 @@ themes:
 
       ### Platforms
 
-      I develop on a variety of hardware. I haul around a MacBook Air, and have a couple of ancient
-      Macs in a couple of locations. Remember the cylindrical Mac Pro, otherwise affectionately
+      I develop on a variety of hardware, and I travel between a few locations. 
+      - I haul around a MacBook Air, and have a couple of ancient
+      Macs. Remember the cylindrical Mac Pro, otherwise affectionately
       known as the "trash can"? Yeah, I have one, but it's so old that I've given up on macOS and
-      run Linux on it instead (Mint at the moment). The other is an Intel Mac mini, but Homebrew
-      ditched Intel a while ago, so on that one I use MacPorts. I have an Intel NUC with a hefty
-      GPU, where I do some batch crunching for my production apps; I prefer to use WSL for that.
-      And finally, I use a Synology NAS to store digital media and orchestrate backups.
+      run Linux on it instead (Mint at the moment). The other is an Intel Mac Mini, but Homebrew (my preferred package manager)
+      ditched Intel a while ago, so on that one I use MacPorts. 
+      - I have an Intel NUC with a hefty
+      GPU, where I do some batch crunching as scheduled jobs for my production apps; I prefer to use WSL for that.
+      - And finally, I use a Synology NAS to store digital media, host a Plex server, and orchestrate backups.
 
       I use zsh and Oh My Zsh at the moment as my shell setup.
 
@@ -90,6 +92,8 @@ projects:
       Gathers stories from news feeds around the world every hour, groups related stories into
       clusters, and filters them by language and source with saved "moods". Stories are enriched
       with the people, places and organizations they mention, and can be translated.
+      <br/><br/>
+      The guest access contains real, recent news.
     stack: [Python, spaCy, GLiNER, PyTorch, Argos Translate, PostgreSQL, SQLite, TypeScript]
     facets: [data-search, backend, frontend]
     status: live
@@ -103,7 +107,7 @@ projects:
     tagline: My collection of *The Little Prince* in translation.
     summary: >-
       A searchable, sortable gallery of the more than 1,000 editions of *Le Petit Prince* I own,
-      in languages and scripts from all over the world, with a summary view and export (in case you want to trade with me!).
+      in languages and scripts from all over the world, with a summary view and export. If you are a Little Prince collector, and are interested in trading copies, or taking a duplicate off my hands, drop me a line!
     stack: [React, TypeScript, Vite]
     facets: [frontend, data-search]
     status: live
@@ -181,10 +185,10 @@ projects:
     tagline: My travel photos as diamond collages, stained glass and spinning globes.
     summary: >-
       A photo site with some fun experimental effects that started with pictures taken with the camera tilted 45 degrees. It shows them
-      as diamonds: in a grid, a slideshow, tiled patterns, world-map projections or a sphere you can
+      as diamonds, and other shapes, depending on which geometry you're tiling them on: in a grid, a slideshow, a few fun patterns, world-map projections, or a sphere you can
       spin, with fading or stained-glass borders between photos. 
       <br/><br/> 
-      I've populated it with interesting murals and graffiti from my travels. 
+      I've populated the demo version with what I think are nifty murals and graffiti from my travels. 
       <br/><br/> 
       Click any photo for where and when it was taken.
     stack: [JavaScript, three.js, Python, Pillow, Cloudflare Pages Functions, AWS S3]

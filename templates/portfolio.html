@@ -2,13 +2,22 @@
 {% block meta %}<meta name="description" content="Things I've built, with links to try them.">{% endblock %}
 {% block title %}Portfolio · Carlton Schuyler{% endblock %}
 {% block content %}
+<div class="with-toc">
+<nav class="toc" aria-label="On this page">
+  <strong>On this page</strong>
+  <ul>
+  {% for t in themes %}
+    <li><a href="#{{ t.slug }}">{{ t.title }}</a>
+    {% if t.projects %}
+      <ul>{% for p in t.projects %}<li><a href="#{{ p.slug }}">{{ p.name }}</a></li>{% endfor %}</ul>
+    {% endif %}
+    </li>
+  {% endfor %}
+  </ul>
+</nav>
+<div>
 <h1 class="page-title">Portfolio</h1>
 <p class="lede">Things I've built, with links to try them. <a href="{{ root }}map.html">See how they fit together and maybe take a deep dive</a>, or <a href="{{ root }}tour.html">go on a guided tour</a>.</p>
-{% if themes | length > 1 %}
-<nav class="mag-toc" aria-label="Themes">
-  {% for t in themes %}<a href="#{{ t.slug }}">{{ t.title }}</a>{% endfor %}
-</nav>
-{% endif %}
 {# Images alternate sides down the whole page, not per section. #}
 {% set side = namespace(n=0) %}
 {% for t in themes %}
@@ -45,4 +54,6 @@
   {% endfor %}
 </section>
 {% endfor %}
+</div>
+</div>
 {% endblock %}
