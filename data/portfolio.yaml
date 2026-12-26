@@ -99,6 +99,7 @@ projects:
     status: live
     guest: go/snooze-news
     image: img/projects/snooze-news.webp
+    repo: https://github.com/carlschuyler/pnit
     
 
   - slug: le-petit-prince
