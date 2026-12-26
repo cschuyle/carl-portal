@@ -20,12 +20,17 @@
   (projects, references). Still faceted and printable; the abbreviated CV stays as it is.
   Some of this is new content (e.g. CEFR levels for each language): drafts marked DRAFT /
   TODO for review.
+- **SEO for carlschuyler.com**
+- **Release tags and notes for the repos published before publish-snapshot made them**
+  (polyglit, morsor, rovester, trippypix): tag each published commit `release-v<version>` (if it
+  has none) and `RELEASE-<version>`, write its `RELEASE_NOTES.md`, and rewrite the public copy's
+  history to match, then GitHub Releases. The rewrite needs a force-push of the public repo
+  (`--force-with-lease`, against the expected commit).
 - **More content on portfolio items**
   - Architecture diagrams
   - History, reasoning, decisions ...
   - More screenshots
   - Roadmap
-  - Github link, when appropriate
 - **New theme: Polyglot and amateur linguist** (after morsor, brdzai and Rovester are open to
   guests): *The Little Prince* in translation, with its languages and dialects. The
   le-petit-prince card may move here from "A collector of lists and information".

@@ -67,8 +67,14 @@ may appear (e.g. `MORSOR_GUEST_KEY`, the demo suite's shared key).
 ## 3. Publish
 
 1. The user commits (or asks you to commit) the changes in the private repo.
-2. `publish-snapshot --dry-run` in the project; show the user the file list and the commit.
-3. With the go-ahead, `publish-snapshot`.
+2. `publish-snapshot --dry-run` in the project; show the user the file list, the commit, the
+   version and the drafted release notes.
+3. With the go-ahead, `publish-snapshot`. It takes the version from the commit's
+   `release-v<version>` tag (or makes one), tags the commit `RELEASE-<version>`, opens the notes
+   drafted from the commit subjects in the user's editor, and puts them at the top of
+   `RELEASE_NOTES.md` (public copy, and a commit here) and in a GitHub Release. The user reviews
+   the notes: nothing private in them. It pushes nothing here; the user pushes the notes commit
+   and tags (`git push --follow-tags`).
 4. First publish only, each with the go-ahead: create `carlschuyler/<repo>` beforehand
    (`gh repo create carlschuyler/<repo> --private --disable-wiki --description "..."`); after
    reviewing it, make it public and turn on secret scanning, push protection, Dependabot alerts
