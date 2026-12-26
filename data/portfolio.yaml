@@ -148,6 +148,7 @@ projects:
     facets: [data-search, backend]
     status: demo
     guest: go/brdzai
+    repo: https://github.com/carlschuyler/brdzai
 
   - slug: rovester
     theme: collector
