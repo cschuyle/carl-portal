@@ -179,6 +179,7 @@ projects:
     facets: [data-search, backend, frontend]
     status: live
     guest: go/gnfj
+    repo: https://github.com/carlschuyler/gnfj
     image: img/projects/gnfj.webp
     
 
