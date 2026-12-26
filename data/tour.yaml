@@ -9,7 +9,6 @@
 #   outro          after the last step (optional)
 #   draft          true until reviewed; release builds refuse drafts
 
-draft: true
 title: "Guided tour: a month in Italy"
 intro: >-
   Several of my projects work together. This tour follows one made-up story through them: a month
