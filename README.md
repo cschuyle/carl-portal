@@ -57,6 +57,7 @@ Currently:
 | gnfj        | `functions/go/gnfj.js`          | `GNFJ_GUEST_SECRET`, `GNFJ_URL` (`https://gnfj.com`) |
 | moocho.me   | `functions/go/morsor.js`        | `MORSOR_GUEST_KEY`, `MORSOR_URL` (`https://morsor-demo.onrender.com`); its token lasts 5 minutes, as the demo may be waking up |
 | brdzai      | `functions/go/brdzai.js`        | `MORSOR_GUEST_KEY` (morsor's: brdzai signs guests in through the morsor demo), `BRDZAI_URL` (the brdzai demo's URL); 5 minutes, as for morsor |
+| Rovester    | `functions/go/rovester.js`      | `MORSOR_GUEST_KEY` (one key for the demo suite), `ROVESTER_URL` (`https://rovester-demo.onrender.com`); 5 minutes, as for morsor |
 
 ### Setup (per app)
 

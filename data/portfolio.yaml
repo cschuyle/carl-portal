@@ -27,9 +27,6 @@ themes:
       news of the day. These projects keep my collections in order, and let me (and you) browse
       them.
 
-
-      Coming: **Rovester**, a travel companion.
-
   - slug: development
     title: My development toolkit
     intro: >-
@@ -121,6 +118,23 @@ projects:
     facets: [data-search, backend]
     status: demo
     guest: go/brdzai
+
+  - slug: rovester
+    theme: collector
+    name: Rovester
+    tagline: A travel companion, styled like a retro terminal.
+    summary: >-
+      Plans trips as itineraries beside a map, with day trips and a note on each place, and keeps the
+      places I've been, from countries down to single sites, with dated trips, on a world map. Each
+      plan has a chat for brainstorming it: the app itself has no AI; an AI assistant writes the plan
+      into the chat and onto the map. Family and friends can follow along as guests.
+      <br/><br/>
+      The demo has a made-up plan, a month in Italy to learn Italian, and made-up places. Change
+      anything: your copy is yours alone, and is forgotten when the demo restarts.
+    stack: [Python, FastAPI, JavaScript, PostgreSQL, SQLite]
+    facets: [backend, frontend]
+    status: demo
+    guest: go/rovester
 
   - slug: gnfj
     theme: practical

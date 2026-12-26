@@ -112,6 +112,7 @@ def test_portfolio_page(tmp_path):
     assert 'href="go/gnfj"' in page
     assert 'href="go/morsor"' in page
     assert 'href="go/brdzai"' in page
+    assert 'href="go/rovester"' in page
     assert '<section class="mag-theme" id="collector">' in page
     assert page.index('id="collector"') < page.index('id="le-petit-prince"') < page.index('id="practical"')
     # Images alternate sides down the page.

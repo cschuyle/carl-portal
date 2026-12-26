@@ -6,6 +6,7 @@ import { onRequestGet } from "../functions/go/snooze-news.js";
 import { onRequestGet as gnfj } from "../functions/go/gnfj.js";
 import { onRequestGet as morsor } from "../functions/go/morsor.js";
 import { onRequestGet as brdzai } from "../functions/go/brdzai.js";
+import { onRequestGet as rovester } from "../functions/go/rovester.js";
 
 test("token matches the contract's test vector", async () => {
   assert.equal(
@@ -75,4 +76,17 @@ test("brdzai route redirects to its demo with a link signed by morsor's guest ke
   assert.ok(exp > now + 60 && exp <= now + 300);
   assert.equal((await brdzai({ env: { MORSOR_GUEST_KEY: "s" } })).status, 503);
   assert.equal((await brdzai({ env: { BRDZAI_URL: "https://x" } })).status, 503);
+});
+
+test("rovester route redirects to its demo with a link signed by the suite's key", async () => {
+  const r = await rovester({ env: { MORSOR_GUEST_KEY: "s", ROVESTER_URL: " https://rovester-demo.onrender.com/ " } });
+  assert.equal(r.status, 302);
+  assert.equal(r.headers.get("Cache-Control"), "no-store");
+  const location = r.headers.get("Location");
+  assert.match(location, /^https:\/\/rovester-demo\.onrender\.com\/login\/guest\?t=[\w-]+\.[\w-]+$/);
+  const exp = JSON.parse(atob(location.split("t=")[1].split(".")[0].replace(/-/g, "+").replace(/_/g, "/"))).exp;
+  const now = Math.floor(Date.now() / 1000);
+  assert.ok(exp > now + 60 && exp <= now + 300);
+  assert.equal((await rovester({ env: { MORSOR_GUEST_KEY: "s" } })).status, 503);
+  assert.equal((await rovester({ env: { ROVESTER_URL: "https://x" } })).status, 503);
 });
