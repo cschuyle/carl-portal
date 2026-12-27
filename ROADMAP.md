@@ -26,3 +26,7 @@
   session, so its data is there for whichever app they use, and the apps share that one guest
   session. brdzai already depends on the morsor demo; Rovester has no link to morsor yet, so it
   stands alone for now.
+- **Retire the `cschuyle/cschuyle` profile README** (shown on github.com/cschuyle): its
+  content clashes with this site. First peruse it for material worth absorbing into this site
+  and elsewhere (bio, work specialties, API and data outlook, collections, the tech-stack
+  journey, `TRAVELS.md`), then replace it with a pointer here.
