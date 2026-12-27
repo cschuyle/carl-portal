@@ -256,3 +256,9 @@ def test_publish_cv_versions_by_content(tmp_path):
     assert {p["ContentType"] for p in puts} == {"application/pdf", "text/html; charset=utf-8"}
     changed = {**files, "resume.html": b"<h1>new</h1>"}
     assert publish_cv.version(changed) != publish_cv.version(files)
+
+
+def test_guest_link_reads_try_the_demo_for_demos():
+    card = {"guest": "go/a", "url": None, "demo": None, "repo": None}
+    assert build.card_links({**card, "status": "demo"})[0]["text"] == "Try the Demo"
+    assert build.card_links({**card, "status": "live"})[0]["text"] == "Try it as a guest"

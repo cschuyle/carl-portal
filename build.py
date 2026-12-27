@@ -118,7 +118,8 @@ def card_links(p: dict) -> list[dict]:
     """A card's outbound links, primary first, as on its portfolio card."""
     links = []
     if p["guest"]:
-        links.append({"text": "Try it as a guest", "href": p["guest"]})
+        text = "Try the Demo" if p["status"] == "demo" else "Try it as a guest"
+        links.append({"text": text, "href": p["guest"]})
     if p["url"]:
         links.append({"text": "Visit " + p["url"].replace("https://", ""), "href": p["url"]})
     if p["demo"]:
