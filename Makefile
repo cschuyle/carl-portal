@@ -1,4 +1,4 @@
-.PHONY: dev hooks build check test lint
+.PHONY: dev hooks build check test lint fetch-cv publish-cv
 
 dev:
 	./run-dev.sh
@@ -18,4 +18,13 @@ test:
 	node --test tests/
 
 lint:
-	uvx ruff check build.py tests
+	uvx ruff check build.py tests scripts/fetch-cv.py scripts/publish-cv.py
+
+# The CV's versions (docs/cv-for-this-site.md), into data/cv/: from a published set (URL=<its URL>)
+# or a folder (FROM=<folder>)
+fetch-cv:
+	uv run scripts/fetch-cv.py $(if $(FROM),--from "$(FROM)","$(URL)")
+
+# Publish a CV set from a folder to S3: FROM=<folder> BUCKET=<bucket> [PREFIX=cv] [PROFILE=<aws profile>]
+publish-cv:
+	uv run --with boto3 scripts/publish-cv.py "$(FROM)" --bucket "$(BUCKET)" --prefix "$(or $(PREFIX),cv)" $(if $(PROFILE),--profile "$(PROFILE)")

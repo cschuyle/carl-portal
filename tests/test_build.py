@@ -10,12 +10,6 @@ build = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(build)
 
 
-def test_full_marks_by_view():
-    text = "A. [[full: B. ]]C."
-    assert build.full_marks(text, "abbrev") == "A. C."
-    assert build.full_marks(text, "full") == 'A. <span class="detail">B. </span>C.'
-
-
 def test_md_inline_strips_single_paragraph():
     assert build.md_inline("**x**") == "<strong>x</strong>"
 
@@ -23,23 +17,6 @@ def test_md_inline_strips_single_paragraph():
 def test_unknown_facet_rejected():
     with pytest.raises(build.BuildError, match="role X: nope"):
         build.validate_facets([("role X", "nope"), ("role X", "ai")], {"ai": "AI"})
-
-
-def test_role_missing_field_rejected():
-    cv = {"title": "t", "email": "e", "education": [], "roles": [{"org": "X", "title": "y"}]}
-    with pytest.raises(build.BuildError, match="missing 'dates'"):
-        build.normalise_cv(cv)
-
-
-def test_normalise_cv_items_and_blocks():
-    cv = {"title": "t", "email": "e", "education": [],
-          "roles": [{"org": "X", "title": "y", "dates": "d",
-                     "blocks": ["p", {"bullets": ["a", {"text": "b", "detail": True,
-                                                         "facets": ["ai"]}]}]}]}
-    role = build.normalise_cv(cv)["roles"][0]
-    assert role["blocks"][0] == {"text": "p", "detail": False, "facets": []}
-    assert role["blocks"][1]["bullets"][1] == {"text": "b", "detail": True, "facets": ["ai"]}
-    assert build.used_facets(cv) == [("role X", "ai")]
 
 
 def test_find_drafts():
@@ -62,17 +39,20 @@ def test_build_views(tmp_path):
     assert (out / "_headers").exists() and (out / "index.html").exists()
 
 
-def test_cv_focus_markup(tmp_path):
+def test_cv_pages_and_toggles(tmp_path):
     out = tmp_path / "public"
     build.build(out)
-    abbrev = (out / "cv.html").read_text()
+    for page in ("cv.html", "cv-languages.html", "cv-aspirations.html",
+                 "cv-languages-aspirations.html", "full-cv.html"):
+        assert '<article class="prose sheet">' in (out / page).read_text()
+    langs = (out / "cv-languages.html").read_text()
+    # each toggle links to the page with it switched
+    assert re.findall(r'<a class="chip" href="([^"]+)" role="switch" aria-checked="(\w+)"',
+                      langs) == [("cv.html", "true"), ("cv-languages-aspirations.html", "false")]
+    assert 'href="resume-languages.pdf"' in langs
     full = (out / "full-cv.html").read_text()
-    assert '<div class="cv-focus" hidden>' in abbrev  # shown by the script; without it, whole CV
-    assert 'data-facet="data-search"' in abbrev
-    assert 'class="cv-focus"' not in full  # the full CV is always whole
-    # An untagged item inherits its role's facets; a tagged one keeps its own.
-    assert '<li data-facets="data-search">Modernized and expanded full-text search' in full
-    assert '<p data-facets="data-search">Correlation, filtering' in full
+    assert 'href="full-cv.pdf"' in full and 'class="cv-focus"' not in full
+    assert (out / "resume-aspirations.pdf").read_bytes().startswith(b"%PDF")
 
 
 def test_toc_entities_not_double_escaped(tmp_path):
@@ -217,3 +197,62 @@ def test_tour_page(tmp_path):
     assert 'href="go/rovester"' in tour and 'href="map.html#rovester"' in tour
     assert 'href="tour.html" aria-current="page">Guided Tour' in tour
     assert 'href="tour.html">Guided Tour' in (out / "map.html").read_text()
+
+
+def cv_set(tmp_path):
+    """A small CV set: every file the site needs."""
+    src = tmp_path / "set"
+    src.mkdir()
+    for name in build.CV_FILES:
+        (src / name).write_bytes(b"%PDF-1.7 x" if name.endswith(".pdf")
+                                 else f"<h1>{name}</h1>".encode())
+    return src
+
+
+def test_cv_files_checked(tmp_path):
+    src = cv_set(tmp_path)
+    build.check_cv_files(src)
+    (src / "resume.pdf").write_bytes(b"<html>")
+    (src / "full-cv.html").write_text("<h1>F</h1><SCRIPT>x</SCRIPT>")
+    (src / "resume-languages.html").unlink()
+    with pytest.raises(build.BuildError) as e:
+        build.check_cv_files(src)
+    assert "resume-languages.html: missing" in str(e.value)
+    assert "resume.pdf: not a PDF" in str(e.value)
+    assert "full-cv.html: has a <script> or <style>" in str(e.value)
+
+
+def test_fetch_cv_from_a_folder_and_refuses_a_bad_file(tmp_path):
+    spec = importlib.util.spec_from_file_location("fetch_cv", ROOT / "scripts" / "fetch-cv.py")
+    fetch_cv = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(fetch_cv)
+    src, dest = cv_set(tmp_path), tmp_path / "data" / "cv"
+    dest.mkdir(parents=True)
+    (dest / "stale.pdf").write_bytes(b"old")
+    fetch_cv.fetch(lambda n: (src / n).read_bytes(), dest)
+    assert sorted(f.name for f in dest.iterdir()) == sorted(build.CV_FILES)
+    (src / "cv.html").write_bytes(b"x")  # not a file the site takes: ignored
+    (src / "resume.html").write_text("<p>no heading</p>")
+    with pytest.raises(SystemExit, match="resume.html: has no <h1>"):
+        fetch_cv.fetch(lambda n: (src / n).read_bytes(), dest)
+    assert (dest / "resume.html").read_text() == "<h1>resume.html</h1>"  # untouched
+
+
+def test_publish_cv_versions_by_content(tmp_path):
+    spec = importlib.util.spec_from_file_location("publish_cv",
+                                                  ROOT / "scripts" / "publish-cv.py")
+    publish_cv = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(publish_cv)
+    files = publish_cv.read_set(cv_set(tmp_path))
+    puts = []
+
+    class S3:
+        def put_object(self, **kw):
+            puts.append(kw)
+
+    base = publish_cv.upload(files, "b", "cv", S3())
+    assert base == f"cv/{publish_cv.version(files)}"
+    assert sorted(p["Key"] for p in puts) == sorted(f"{base}/{n}" for n in build.CV_FILES)
+    assert {p["ContentType"] for p in puts} == {"application/pdf", "text/html; charset=utf-8"}
+    changed = {**files, "resume.html": b"<h1>new</h1>"}
+    assert publish_cv.version(changed) != publish_cv.version(files)

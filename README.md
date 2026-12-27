@@ -6,8 +6,11 @@ Static site built by `build.py` (Python, Jinja2, Markdown, YAML) into `public/`.
 
 - `content/home.md` — the About page's prose (`about.html`); the landing page (`index.html`) is the
   portfolio (Markdown with front matter)
-- `data/cv.yaml` — CV; `detail: true` and `[[full: ...]]` mark full-CV-only content
-- `data/facets.yaml` — focus vocabulary shared by CV and portfolio
+- `data/cv/` — the CV's five versions (an HTML fragment and a PDF each), written elsewhere as
+  `docs/cv-for-this-site.md` asks; the CV pages (`cv.html`, `cv-languages.html`, ...,
+  `full-cv.html`) wrap them, and their PDFs are copied into `public/`. `make fetch-cv` replaces
+  them (`FROM=<folder>` or `URL=<published set>`); `make publish-cv` puts a set on S3
+- `data/facets.yaml` — the portfolio's focus vocabulary
 - `data/map.yaml` — the project map (`map.html`): projects and how they relate; one without a
   portfolio card shows as "not quite ready"
 - `data/tour.yaml` — the guided tour (`tour.html`): one story told step by step through the apps

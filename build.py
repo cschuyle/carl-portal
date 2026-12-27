@@ -4,6 +4,9 @@ Usage:
   uv run build.py            build into public/
   uv run build.py --check    exit 1 if public/ differs from a fresh build
   uv run build.py --release  build, but fail on DRAFT / TODO content
+
+The CV pages wrap the CV's versions vendored in data/cv/ (an HTML fragment and a PDF each, as
+docs/cv-for-this-site.md asks): `make fetch-cv` replaces them.
 """
 
 from __future__ import annotations
@@ -14,7 +17,6 @@ import filecmp
 import hashlib
 import re
 import shutil
-import subprocess
 import sys
 import tempfile
 from pathlib import Path
@@ -30,8 +32,8 @@ DATA = ROOT / "data"
 TEMPLATES = ROOT / "templates"
 STATIC = ROOT / "static"
 OUT = ROOT / "public"
+CV_SET = DATA / "cv"  # the published CV set, vendored (make fetch-cv)
 
-FULL_MARK = re.compile(r"\[\[full:\s?(.*?)\]\]", re.DOTALL)
 TODO_MARK = re.compile(r"\bTODO\b")
 
 
@@ -52,13 +54,6 @@ def md_inline(text: str) -> Markup:
     return Markup(html)
 
 
-def full_marks(text: str, view: str) -> str:
-    """Resolve [[full: ...]] inline markers for the given view."""
-    if view == "full":
-        return FULL_MARK.sub(r'<span class="detail">\1</span>', text)
-    return FULL_MARK.sub("", text)
-
-
 def split_front_matter(text: str) -> tuple[dict, str]:
     if text.startswith("---\n"):
         end = text.index("\n---\n", 4)
@@ -67,74 +62,6 @@ def split_front_matter(text: str) -> tuple[dict, str]:
 
 
 # --- Data normalisation and validation ----------------------------------------
-
-def as_item(x) -> dict:
-    """A string or {text, detail, facets} -> dict."""
-    if isinstance(x, str):
-        return {"text": x, "detail": False, "facets": []}
-    if not isinstance(x, dict) or "text" not in x:
-        raise BuildError(f"expected text or {{text: ...}}, got {x!r}")
-    return {"detail": False, "facets": [], **x}
-
-
-def normalise_cv(cv: dict) -> dict:
-    for key in ("title", "email", "roles", "education"):
-        if key not in cv:
-            raise BuildError(f"cv.yaml: missing '{key}'")
-    cv["about"] = [as_item(a) for a in cv.get("about", [])]
-    cv["projects"] = [as_item(p) for p in cv.get("projects", [])]
-    cv["fun_facts"] = [as_item(f) for f in cv.get("fun_facts", [])]
-    cv["languages"] = [as_item(x) for x in cv.get("languages", [])]
-    cv["certifications"] = [as_item(x) for x in cv.get("certifications", [])]
-    for g in cv.setdefault("skills", []):
-        g.setdefault("facets", [])
-    cv.setdefault("opt_in_facets", [])
-    for d in cv.setdefault("directions", []):
-        d.setdefault("facets", [])
-    for role in cv["roles"]:
-        for key in ("org", "title", "dates"):
-            if key not in role:
-                raise BuildError(f"cv.yaml: role {role.get('org', '?')!r} missing '{key}'")
-        for key, default in (("detail", False), ("facets", []), ("note", None),
-                             ("location", None)):
-            role.setdefault(key, default)
-        blocks = []
-        for b in role.get("blocks", []):
-            if isinstance(b, dict) and "bullets" in b:
-                blocks.append({"bullets": [as_item(x) for x in b["bullets"]],
-                               "detail": b.get("detail", False),
-                               "facets": b.get("facets", [])})
-            else:
-                blocks.append(as_item(b))
-        role["blocks"] = blocks
-    return cv
-
-
-def used_facets(cv: dict) -> list[tuple[str, str]]:
-    """(where, facet) pairs for every facet referenced in the CV."""
-    out = []
-    for i, a in enumerate(cv["about"]):
-        out += [(f"about[{i}]", f) for f in a["facets"]]
-    for role in cv["roles"]:
-        where = f"role {role['org']}"
-        out += [(where, f) for f in role["facets"]]
-        for b in role["blocks"]:
-            out += [(where, f) for f in b["facets"]]
-            for x in b.get("bullets", []):
-                out += [(where, f) for f in x["facets"]]
-    for d in cv["directions"]:
-        out += [(f"directions {d['label']}", f) for f in d["facets"]]
-    for x in cv["languages"]:
-        out += [("languages", f) for f in x["facets"]]
-    for x in cv["certifications"]:
-        out += [("certifications", f) for f in x["facets"]]
-    for g in cv["skills"]:
-        out += [(f"skills {g['label']}", f) for f in g["facets"]]
-    out += [("opt_in_facets", f) for f in cv["opt_in_facets"]]
-    for p in cv["projects"]:
-        out += [("projects", f) for f in p["facets"]]
-    return out
-
 
 def validate_facets(pairs: list[tuple[str, str]], facets: dict) -> None:
     unknown = [f"{where}: {f}" for where, f in pairs if f not in facets]
@@ -290,26 +217,65 @@ def find_drafts(obj, path: str = "") -> list[str]:
     return found
 
 
-# --- Dates ----------------------------------------------------------------------
+# --- The CV --------------------------------------------------------------------
 
-def human_date(d: dt.date) -> str:
-    return f"{d.strftime('%B')} {d.day}, {d.year}"
+CV_TITLE = "Carlton Schuyler"
+CV_DESCRIPTION = "Professional experience, education, and skills"
+# The resume page's toggles (labels from facets.yaml), and the versions: name -> (its page, the
+# toggles it has on; None for the full CV, which has none). Each version is <name>.html (an HTML
+# fragment) and <name>.pdf in data/cv/.
+CV_TOGGLES = ("languages", "aspirations")
+CV_VERSIONS = {
+    "resume": ("cv.html", ()),
+    "resume-languages": ("cv-languages.html", ("languages",)),
+    "resume-aspirations": ("cv-aspirations.html", ("aspirations",)),
+    "resume-languages-aspirations": ("cv-languages-aspirations.html",
+                                     ("languages", "aspirations")),
+    "full-cv": ("full-cv.html", None),
+}
+CV_FILES = [f"{name}.{ext}" for name in CV_VERSIONS for ext in ("html", "pdf")]
+FORBIDDEN_HTML = re.compile(r"<\s*(script|style)\b", re.IGNORECASE)
 
 
-def updated_date(path: Path) -> dt.date:
-    """Last commit date of path, or today if it has uncommitted changes or git is unavailable."""
-    rel = str(path.relative_to(ROOT))
+def cv_file_problem(name: str, data: bytes) -> str | None:
+    """What's wrong with one of the CV's files, if anything."""
+    if name.endswith(".pdf"):
+        return None if data.startswith(b"%PDF-") else "not a PDF"
     try:
-        dirty = subprocess.run(["git", "status", "--porcelain", "--", rel], cwd=ROOT,
-                               capture_output=True, text=True, check=True).stdout.strip()
-        if not dirty:
-            out = subprocess.run(["git", "log", "-1", "--format=%cs", "--", rel], cwd=ROOT,
-                                 capture_output=True, text=True, check=True).stdout.strip()
-            if out:
-                return dt.date.fromisoformat(out)
-    except (OSError, subprocess.CalledProcessError):
-        pass
-    return dt.date.today()
+        html = data.decode("utf-8")
+    except UnicodeDecodeError:
+        return "not UTF-8"
+    if FORBIDDEN_HTML.search(html):
+        return "has a <script> or <style>"
+    if "<h1" not in html:
+        return "has no <h1>"
+    return None
+
+
+def check_cv_files(src: Path) -> None:
+    problems = []
+    for name in CV_FILES:
+        f = src / name
+        problem = cv_file_problem(name, f.read_bytes()) if f.is_file() else "missing"
+        if problem:
+            problems.append(f"{name}: {problem}")
+    if problems:
+        raise BuildError(f"{src.name}/: " + "; ".join(problems)
+                         + " (see docs/cv-for-this-site.md; make fetch-cv)")
+
+
+def cv_pages(facets: dict) -> list[dict]:
+    """Each CV page: its file, fragment and PDF, and (the resume's) toggles, each linking to the
+    page with it switched."""
+    by_toggles = {frozenset(on): page for page, on in CV_VERSIONS.values() if on is not None}
+    pages = []
+    for name, (page, on) in CV_VERSIONS.items():
+        toggles = [] if on is None else [
+            {"label": facets[t], "on": t in on,
+             "href": by_toggles[frozenset(on) ^ {t}]} for t in CV_TOGGLES]
+        pages.append({"page": page, "fragment": f"{name}.html", "pdf": f"{name}.pdf",
+                      "full": on is None, "toggles": toggles})
+    return pages
 
 
 # --- Build -----------------------------------------------------------------------
@@ -335,19 +301,18 @@ def make_env() -> Environment:
                       keep_trailing_newline=True)
     env.filters["md"] = md_block
     env.filters["mdi"] = md_inline
-    env.filters["full_marks"] = full_marks
     env.filters["asset"] = asset
     return env
 
 
 def build(out: Path, release: bool = False) -> None:
     facets = load_yaml(DATA / "facets.yaml")
-    cv = normalise_cv(load_yaml(DATA / "cv.yaml"))
+    check_cv_files(CV_SET)
     portfolio = load_yaml(DATA / "portfolio.yaml")
     projects = normalise_portfolio(portfolio)
     themes = normalise_themes(portfolio, projects)
-    validate_facets(used_facets(cv) + [(f"portfolio {p['slug']}", f) for p in projects
-                                       for f in p["facets"]], facets)
+    validate_facets([(f"portfolio {p['slug']}", f) for p in projects for f in p["facets"]],
+                    facets)
     project_map = normalise_map(load_yaml(DATA / "map.yaml"), projects)
     tour_data = load_yaml(DATA / "tour.yaml")
     tour = normalise_tour(tour_data, project_map)
@@ -355,16 +320,12 @@ def build(out: Path, release: bool = False) -> None:
     home_meta, home_md = split_front_matter((CONTENT / "home.md").read_text(encoding="utf-8"))
 
     if release:
-        drafts = find_drafts(cv) + [f"portfolio{d}" for d in find_drafts(projects)]
+        drafts = [f"portfolio{d}" for d in find_drafts(projects)]
         drafts += [f"tour{d}" for d in find_drafts(tour_data)]
         drafts += [f"content/home.md: {line}" for line in home_md.splitlines()
                    if TODO_MARK.search(line)]
         if drafts:
             raise BuildError("release build has DRAFT/TODO content:\n  " + "\n  ".join(drafts))
-
-    # The CV's focus chips: facets the CV uses, in facets.yaml's order.
-    cv_used = {f for _, f in used_facets(cv)}
-    cv_facets = {k: v for k, v in facets.items() if k in cv_used}
 
     env = make_env()
     common = {"year": dt.date.today().year, "root": ""}
@@ -385,13 +346,12 @@ def build(out: Path, release: bool = False) -> None:
         "map.html": env.get_template("map.html").render(
             **common, page="map", project_map=project_map, map_data=map_json(project_map)),
         "tour.html": env.get_template("tour.html").render(**common, page="tour", tour=tour),
-        "cv.html": env.get_template("cv.html").render(
-            **common, page="cv", cv=cv, view="abbrev", cv_facets=cv_facets,
-            updated=human_date(updated_date(DATA / "cv.yaml"))),
-        "full-cv.html": env.get_template("cv.html").render(
-            **common, page="cv", cv=cv, view="full", cv_facets=cv_facets,
-            updated=human_date(updated_date(DATA / "cv.yaml"))),
     }
+    for cv in cv_pages(facets):
+        pages[cv["page"]] = env.get_template("cv.html").render(
+            **common, page="cv", cv=cv, title=CV_TITLE, description=CV_DESCRIPTION,
+            fragment=Markup((CV_SET / cv["fragment"]).read_text(encoding="utf-8")))
+        shutil.copyfile(CV_SET / cv["pdf"], out / cv["pdf"])
     for name, html in pages.items():
         (out / name).write_text(html, encoding="utf-8")
 

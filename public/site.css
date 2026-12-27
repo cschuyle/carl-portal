@@ -217,28 +217,18 @@ kbd { font-family: var(--mono); font-size: .9em; }
   gap: .6rem 1rem; background: #24222b; border: 1px solid #36333f; border-radius: .5rem;
   padding: .6rem .9rem; }
 .cv-focus { flex: 1 1 28rem; display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .6rem; }
-.cv-focus[hidden] { display: none; }
 .cv-focus-label { font-size: .85rem; color: var(--muted); }
 .chips { display: flex; flex-wrap: wrap; gap: .35rem; }
 .chip { font: inherit; font-size: .8rem; color: var(--text); background: var(--surface); cursor: pointer;
-  border: 1px solid var(--border); border-radius: 999px; padding: .2rem .7rem; }
-.chip:hover { border-color: var(--accent); }
-.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-.chip[hidden] { display: none; }
-.cv-focus-status { flex-basis: 100%; margin: 0; font-size: .85rem; color: var(--muted); }
-.cv-focus-status:empty { display: none; }
-.linklike { font: inherit; color: var(--link); background: none; border: 0; padding: 0;
-  cursor: pointer; text-decoration: underline; }
+  border: 1px solid var(--border); border-radius: 999px; padding: .2rem .7rem; text-decoration: none; }
+.chip:hover { border-color: var(--accent); text-decoration: none; }
+.chip[aria-checked="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .sheet { font-family: var(--serif); font-size: .9rem; max-width: 52rem; margin: 0 auto; padding: 3rem 3.5rem; background: var(--surface);
   border: 1px solid var(--border); border-radius: 2px; box-shadow: 0 1px 3px rgba(60, 50, 30, .12),
   0 8px 24px rgba(60, 50, 30, .10); }
 .cv.paged .sheet { position: relative; overflow: hidden; margin-bottom: 2rem; }
 .page-number { position: absolute; bottom: 1.25rem; left: 0; right: 0; margin: 0; text-align: center;
   font-size: .8rem; color: var(--muted); }
-.cv .focus-out { display: none; }
-.role.focus-collapsed > :not(h3):not(.role-meta) { display: none; }
-.role.focus-collapsed h3 { color: var(--muted); font-size: 1rem; }
-.role.focus-collapsed .role-meta { font-size: .85rem; }
 @media (max-width: 720px) {
   .cv-toolbar { position: static; margin-top: 0; }
   .sheet { padding: 1.5rem 1.25rem; }
