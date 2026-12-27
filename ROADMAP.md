@@ -30,3 +30,16 @@
   content clashes with this site. First peruse it for material worth absorbing into this site
   and elsewhere (bio, work specialties, API and data outlook, collections, the tech-stack
   journey, `TRAVELS.md`), then replace it with a pointer here.
+- **Walk through and polish the guided tour**, as a visitor would, step by step.
+- **Images for the apps that lack them:** Morsor, brdzai and Rovester have no card image.
+- **Demo server memory:** the `mem_limit`s in `demos/deploy/compose.yaml` (morsor 1200m,
+  brdzai 1000m, Rovester 512m) are starting guesses, not measurements. Check with
+  `docker stats` once guests have used each demo, and adjust.
+- **Move more from Render to UpCloud, to cut costs:** first list the Render services with
+  their plans and costs (production morsor, brdzai, Rovester, gnfj, pnit; gnfj's Postgres and
+  the shared one). Move stateless or nearly stateless services first, onto the demos VM if
+  memory allows, or a second VM; pnit (spaCy, GLiNER, PyTorch) likely needs its own. Postgres
+  last, self-hosted in compose or UpCloud's managed Postgres, and only once off-machine backups
+  (`pg_dump`) and a tested restore are in place; then `pg_dump` and restore per app, with a
+  short write freeze. Port Render-specific settings (e.g. gnfj's `FORWARDED_ALLOW_IPS`: behind
+  Caddy, each app must trust its forwarded headers, as morsor had to) and custom domains.

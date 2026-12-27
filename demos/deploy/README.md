@@ -83,18 +83,18 @@ the server holds no data worth backing up: these files and `.env` are all there 
 6. Check each hostname in a browser, then point the site's `MORSOR_URL`, `BRDZAI_URL` and
    `ROVESTER_URL` (Cloudflare Pages settings) at them.
 
-## Updating
+### Redeploying latest demo app images
 
 After an app's image script pushes a new image:
 
 ```sh
 ssh demos 'cd /opt/demos && docker compose pull && docker compose up -d'
 ```
+There's also a `demos/depli.redeploy-latest-images.sh` script which does the same.
+
+## Updating
 
 After changing `compose.yaml` or `Caddyfile` here, `scp` them over first. Logs:
 `ssh demos 'cd /opt/demos && docker compose logs -f --tail=100 <service>'`.
 
-## Memory
 
-The `mem_limit`s (morsor 1200m, brdzai 1000m, Rovester 512m) are starting guesses, not
-measurements. Check with `docker stats` once guests have used each demo, and adjust.
