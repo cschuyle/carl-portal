@@ -51,7 +51,7 @@ uv run --quiet build.py --check --release || {
 # Version: the deploy time in UTC and the commit, YYYY-MM-DD_hh.mm.ss_<short sha>.
 version="$(date -u +%Y-%m-%d_%H.%M.%S)_$(git rev-parse --short HEAD)"
 tag="release-v${version}"
-git tag -a "$tag" -m "Deploy carl-portal version ${version} to Cloudflare Pages"
+git tag -a "$tag" -m "Deploy carlschuyler-home version ${version} to Cloudflare Pages"
 git push origin "$tag"
 
 # Last, the branch: this is what Cloudflare Pages builds from.

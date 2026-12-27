@@ -1,5 +1,5 @@
 [project]
-name = "carl-portal"
+name = "carlschuyler-home"
 version = "0.1.0"
 description = "Static site generator for the personal portal"
 requires-python = ">=3.12"
