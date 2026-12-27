@@ -46,6 +46,13 @@ that rejects commits while `public/` is stale.
 
 Cloudflare URL: https://carl-portal.pages.dev/
 
+## GitHub org profile
+
+The `carlschuyler` GitHub org's profile page (https://github.com/carlschuyler) points visitors
+to this site. It comes from the public repo `carlschuyler/.github` (file `profile/README.md`),
+checked out alongside this one as `../carlschuyler-github`. Change it there if this site's URL
+changes.
+
 ## Guest links into other apps
 
 A portfolio card can offer "Try it as a guest": a link to `/go/<app>` on this site, served by a Pages

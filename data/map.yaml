@@ -57,13 +57,13 @@ nodes:
     image: img/map/paydown-plan.svg
 
   - slug: gomjobber
-    name: gomjobber
+    name: Gom Jobber
     tagline: gnfj's companion, for writing resumes and cover letters.
     summary: >-
-      gnfj finds and ranks the jobs; gomjobber helps write the application for one: a resume or
+      gnfj finds and ranks the jobs; Gom Jobber helps write the application for one: a resume or
       CV, and a cover letter, from my skills and history, fitted to the job's posting when there
       is one. It drafts, and I decide what goes out. They're separate programs, each usable
-      without the other: gomjobber will ask gnfj for postings, company details and saved
+      without the other: Gom Jobber will ask gnfj for postings, company details and saved
       applications, and gnfj needn't know it exists. The resume and CV on this site were made
       with it.
     stack: [Python, RenderCV]
