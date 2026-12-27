@@ -1,0 +1,55 @@
+# The guest demos (morsor, brdzai, Rovester) on one server, behind Caddy, which routes by
+# hostname and gets the HTTPS certificates. All three keep their data in memory: a restart
+# reseeds them. Settings and image references come from .env beside this file (see
+# env.example); it stays on the server and is never committed.
+#
+# Update: docker compose pull && docker compose up -d
+
+services:
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on: [morsor, brdzai, rovester]
+
+  morsor:
+    image: ${MORSOR_IMAGE:?set in .env}
+    restart: unless-stopped
+    environment:
+      MORSOR_DEMO: "true"
+      MORSOR_GUEST_KEY: ${MORSOR_GUEST_KEY:?set in .env}
+      # Trust Caddy's X-Forwarded-Proto (from a private address), so morsor knows it's served over
+      # https: otherwise the browser's https Origin looks cross-site and CORS refuses it (403).
+      SERVER_FORWARD_HEADERS_STRATEGY: native
+      JAVA_TOOL_OPTIONS: -XX:MaxRAMPercentage=75
+    mem_limit: 1200m
+
+  brdzai:
+    image: ${BRDZAI_IMAGE:?set in .env}
+    restart: unless-stopped
+    environment:
+      BRDZAI_DEMO: "true"
+      # Server to server only (guest sign-in, catalog import, wish list), so the internal name.
+      BRDZAI_MORSOR_URL: http://morsor:8080
+      BRDZAI_TMDB_KEY: ${BRDZAI_TMDB_KEY:-}
+    mem_limit: 1000m
+    depends_on: [morsor]
+
+  rovester:
+    image: ${ROVESTER_IMAGE:?set in .env}
+    restart: unless-stopped
+    environment:
+      ROVESTER_DEMO: "true"
+      MORSOR_GUEST_KEY: ${MORSOR_GUEST_KEY:?set in .env}
+    mem_limit: 512m
+
+volumes:
+  caddy_data:
+  caddy_config:

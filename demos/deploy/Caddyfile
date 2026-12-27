@@ -1,0 +1,14 @@
+morsor-demo.carlschuyler.com {
+	encode zstd gzip
+	reverse_proxy morsor:8080
+}
+
+brdzai-demo.carlschuyler.com {
+	encode zstd gzip
+	reverse_proxy brdzai:8080
+}
+
+rovester-demo.carlschuyler.com {
+	encode zstd gzip
+	reverse_proxy rovester:8000
+}
