@@ -56,6 +56,19 @@ nodes:
     stack: [Python, Streamlit]
     image: img/map/paydown-plan.svg
 
+  - slug: gomjobber
+    name: gomjobber
+    tagline: gnfj's companion, for writing resumes and cover letters.
+    summary: >-
+      gnfj finds and ranks the jobs; gomjobber helps write the application for one: a resume or
+      CV, and a cover letter, from my skills and history, fitted to the job's posting when there
+      is one. It drafts, and I decide what goes out. They're separate programs, each usable
+      without the other: gomjobber will ask gnfj for postings, company details and saved
+      applications, and gnfj needn't know it exists. The resume and CV on this site were made
+      with it.
+    stack: [Python, RenderCV]
+    image: img/map/gomjobber.svg
+
   - slug: distillations
     name: Distillations
     tagline: How I build software, distilled from these projects.
@@ -69,6 +82,7 @@ links:
   - {from: moocho, to: le-petit-prince, label: backend for, inverse: runs on}
   - {from: moocho, to: brdzai, label: backend for, inverse: runs on}
   - {from: moocho, to: rovester, label: will be backend for, inverse: will run on, planned: true}
+  - {from: gnfj, to: gomjobber, label: will supply jobs to, inverse: will write applications for jobs from, planned: true}
 
   - {from: distillations, to: snooze-news, label: distilled from, inverse: distilled into, weak: true}
   - {from: distillations, to: gnfj, label: distilled from, inverse: distilled into, weak: true}

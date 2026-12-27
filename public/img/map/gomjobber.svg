@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <defs>
+    <radialGradient id="bg" cx=".5" cy=".4" r=".8">
+      <stop offset="0" stop-color="#3a1d0e"/><stop offset="1" stop-color="#0a0503"/>
+    </radialGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fdf8ef"/><stop offset="1" stop-color="#eadfcb"/>
+    </linearGradient>
+    <linearGradient id="pen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbbf24"/><stop offset="1" stop-color="#ec6a35"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <!-- a resume: a name, a contact line, sections of lines -->
+  <g transform="rotate(-4 600 375)">
+    <rect x="400" y="90" width="400" height="540" rx="10" fill="url(#paper)"/>
+    <rect x="460" y="135" width="280" height="22" rx="6" fill="#3a2a1e"/>
+    <rect x="490" y="172" width="220" height="8" rx="4" fill="#9a8370"/>
+    <g fill="#c7b49c">
+      <rect x="450" y="215" width="120" height="12" rx="5" fill="#ec6a35"/>
+      <rect x="450" y="240" width="300" height="8" rx="4"/>
+      <rect x="450" y="258" width="270" height="8" rx="4"/>
+      <rect x="450" y="300" width="160" height="12" rx="5" fill="#ec6a35"/>
+      <rect x="450" y="325" width="300" height="8" rx="4"/>
+      <rect x="450" y="343" width="290" height="8" rx="4"/>
+      <rect x="450" y="361" width="240" height="8" rx="4"/>
+      <rect x="450" y="403" width="140" height="12" rx="5" fill="#ec6a35"/>
+      <rect x="450" y="428" width="300" height="8" rx="4"/>
+      <rect x="450" y="446" width="260" height="8" rx="4"/>
+      <rect x="450" y="464" width="280" height="8" rx="4"/>
+      <rect x="450" y="482" width="200" height="8" rx="4"/>
+    </g>
+  </g>
+  <!-- the pen, writing the last line -->
+  <g filter="url(#glow)" transform="rotate(35 760 560)">
+    <rect x="740" y="380" width="40" height="190" rx="10" fill="url(#pen)"/>
+    <path d="M740 570 h40 l-20 46z" fill="#fde68a"/>
+  </g>
+  <ellipse cx="600" cy="705" rx="200" ry="18" fill="#ec6a35" opacity=".18"/>
+</svg>

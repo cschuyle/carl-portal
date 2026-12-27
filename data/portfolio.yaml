@@ -79,7 +79,9 @@ themes:
       Software for the business of life: finding the next job, and keeping the finances on track.
 
 
-      Coming: **Paydown Plan**, for planning how to pay down debt.
+      Coming: **Paydown Plan**, for planning how to pay down debt; and **gomjobber**, gnfj's
+      companion for writing resumes and cover letters: gnfj finds the jobs, gomjobber helps write
+      the applications.
 
 projects:
   - slug: snooze-news
@@ -176,6 +178,9 @@ projects:
     tagline: A better job search app.
     summary: >-
       A job search app that I built because I thought I could do better. Pulls jobs from public boards, ranks according to personal criteria, and lets you track applications and potential leads.
+      Coming: an MCP server, so an AI assistant can work with it directly: find jobs, read their
+      postings and company details, and save applications. Its first user will be gomjobber, its
+      companion for writing resumes and cover letters.
     stack: [Python, FastAPI, htmx, TypeScript, PostgreSQL, SQLite]
     facets: [data-search, backend, frontend]
     status: live
