@@ -204,6 +204,6 @@ projects:
     stack: [JavaScript, three.js, Python, Pillow, Cloudflare Pages Functions, AWS S3]
     facets: [frontend, cloud-platform]
     status: live
-    url: https://trippypix.pages.dev
+    url: https://trippypix.com
     repo: https://github.com/carlschuyler/trippypix
     image: img/projects/trippypix.webp
