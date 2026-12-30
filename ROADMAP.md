@@ -30,6 +30,9 @@
   content clashes with this site. First peruse it for material worth absorbing into this site
   and elsewhere (bio, work specialties, API and data outlook, collections, the tech-stack
   journey, `TRAVELS.md`), then replace it with a pointer here.
+- **A new way to explain the Moocho family of apps** (Morsor, brdzai, Rovester; hence moocho.me): they tie together
+  the sources of information out there into one coherent story around me. Open Library, TMDB
+  and the rest are great, but moocho.me makes them personal.
 - **Walk through and polish the guided tour**, as a visitor would, step by step.
 - **Images for the apps that lack them:** Morsor, brdzai and Rovester have no card image.
 - **Demo server memory:** the `mem_limit`s in `demos/deploy/compose.yaml` (morsor 1200m,
