@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Local dev: build the site, serve public/ over HTTP, rebuild when sources change.
-# Refresh the browser to see changes.
+# Refresh the browser to see changes. A failed build stops it, with an error exit.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")" && pwd)"
@@ -23,23 +23,27 @@ done
 
 WATCH=(content data templates static build.py)
 
-build() { uv run --quiet build.py || true; }
+build() {
+  uv run --quiet build.py && return
+  echo "run-dev: build failed, so public/ is out of date. Stopping: fix the error above and rerun." >&2
+  exit 1
+}
 
-SERVER_PID=""
-cleanup() { [[ -n "$SERVER_PID" ]] && kill "$SERVER_PID" 2>/dev/null || true; }
+# The server, and fswatch if it's in use
+cleanup() { pkill -P $$ 2>/dev/null || true; }
 trap cleanup EXIT
 
 build
 # Serve from a stable directory: build.py replaces public/ on every run.
 python3 -m http.server "$PORT" --bind 127.0.0.1 --directory "$ROOT" >/dev/null 2>&1 &
-SERVER_PID=$!
 
 echo "Serving: http://127.0.0.1:${PORT}/public/index.html"
 echo "         http://127.0.0.1:${PORT}/public/cv.html"
 echo "Watching: ${WATCH[*]}  (Ctrl-C to stop)"
 
 if command -v fswatch &>/dev/null; then
-  fswatch -o -r "${WATCH[@]}" | while read -r _; do build; done
+  # Not a pipe: build's exit must end this script, not just a subshell.
+  while read -r _; do build; done < <(exec fswatch -o -r "${WATCH[@]}")
 else
   echo "Tip: install fswatch for instant rebuilds (brew install fswatch). Using 1s polling." >&2
   sig() { find "${WATCH[@]}" -type f -exec stat -f '%m %N' {} + 2>/dev/null | shasum; }
