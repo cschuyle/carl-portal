@@ -12,7 +12,7 @@
   <link rel="icon" href="favicon.ico?v=12c78b95ad" sizes="16x16 32x32 48x48">
   <link rel="icon" href="favicon-32.png?v=09c849c8a5" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=de8908de7e">
-  <link rel="stylesheet" href="site.css?v=cb0c9a527c">
+  <link rel="stylesheet" href="site.css?v=2a76a3fd30">
 </head>
 <body class="page-portfolio">
   <a class="skip" href="#main">Skip to content</a>
@@ -51,8 +51,11 @@
 <nav class="toc" aria-label="On this page">
   <strong>On this page</strong>
   <ul>
-    <li><a href="#collector">A collector of lists and information</a>
-      <ul><li><a href="#snooze-news">Snooze News</a></li><li><a href="#le-petit-prince">Le Petit Prince in Lots of Languages</a></li><li><a href="#moocho">Morsor</a></li><li><a href="#brdzai">brdzai</a></li><li><a href="#rovester">Rovester</a></li><li><a href="#trippypix">TrippyPix</a></li></ul>
+    <li><a href="#collector">Moocho.me: A Sovereign Data Heap</a>
+      <ul><li><a href="#morsor">Morsor</a></li><li><a href="#brdzai">brdzai</a></li><li><a href="#le-petit-prince">Le Petit Prince in Lots of Languages</a></li></ul>
+    </li>
+    <li><a href="#world-citizen">World Citizen</a>
+      <ul><li><a href="#snooze-news">Snooze News</a></li><li><a href="#rovester">Rovester</a></li><li><a href="#trippypix">TrippyPix</a></li></ul>
     </li>
     <li><a href="#development">My development toolkit</a>
     </li>
@@ -67,22 +70,28 @@
 <h1 class="page-title">Portfolio</h1>
 <p class="lede">Things I've built, with links to try them. <a href="map.html">See how they fit together and maybe take a deep dive</a>, or <a href="tour.html">go on a guided tour</a>.</p>
 <section class="mag-theme" id="collector">
-  <h2 class="mag-theme-title">A collector of lists and information</h2>
-  <div class="mag-intro"><p>I collect things: books in translation, lists of films and music, places I&rsquo;ve been, the news of the day. These projects keep my collections in order, and let me (and you) browse them.</p></div>
-  <article class="mag-story" id="snooze-news">
-    <figure class="mag-img left">
-<a href="go/snooze-news" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">      <img src="img/projects/snooze-news.webp?v=e527f81514" alt="" width="1200" height="750" loading="lazy">
-</a>    </figure>
-    <h3 class="mag-title">Snooze News</h3>
-    <p class="mag-dek">A personal news browser, incorporating my own wishes: multilingual, and the concept of &ldquo;mood&rdquo;.</p>
-    <p>Gathers stories from news feeds around the world every hour, groups related stories into clusters, and filters them by language and source with saved &ldquo;moods&rdquo;. Stories are enriched with the people, places and organizations they mention, and can be translated. <br/><br/> The guest access contains real, recent news.</p>
+  <h2 class="mag-theme-title">Moocho.me: A Sovereign Data Heap</h2>
+  <div class="mag-intro"><p>I collect things: books in translation, lists of films and music. It&rsquo;s fine to use apps that keep my data in the cloud, but I need a central  place to navigate and process it holistically. And, experiment on it! Moocho.me is the pool of data and the tools to manage it;  I&rsquo;ve built a number of apps which collaborate with Moocho.me. These apps are constantly in flux.</p></div>
+  <article class="mag-story" id="morsor">
+    <h3 class="mag-title">Morsor</h3>
+    <p class="mag-dek">Moocho lists, searched and compared all at once.</p>
+    <p>I keep a few dozen lists: films on disc and bought online, watchlists and favorites, books read, wanted and heard, records, and <em>The Little Prince</em> in many languages. Morsor searches them all at once and compares them: which films on my watchlist do I already own, which favorites don&rsquo;t I have yet, and which films can I watch with Italian subtitles? It&rsquo;s the catalog behind several of the other projects. <br/><br/> The demo has made-up lists shaped like mine.</p>
     <ul class="tags" aria-label="Built with">
-<li>Python</li><li>spaCy</li><li>GLiNER</li><li>PyTorch</li><li>Argos Translate</li><li>PostgreSQL</li><li>SQLite</li><li>TypeScript</li>    </ul>
+<li>Java</li><li>Spring Boot</li><li>Lucene</li><li>React</li><li>TypeScript</li><li>PostgreSQL</li>    </ul>
     <div class="card-links">
-<a class="btn btn-repo" href="https://github.com/carlschuyler/pnit" target="_blank" rel="noopener"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>Source</a><a class="btn btn-primary" href="go/snooze-news" target="_blank" rel="noopener">Try it as a guest</a>    </div>
+<a class="btn btn-repo" href="https://github.com/carlschuyler/morsor" target="_blank" rel="noopener"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>Source</a><a class="btn btn-primary" href="go/morsor" target="_blank" rel="noopener">Try the Demo</a>    </div>
+  </article>
+  <article class="mag-story" id="brdzai">
+    <h3 class="mag-title">brdzai</h3>
+    <p class="mag-dek">Ask what&rsquo;s in Moocho, in plain words.</p>
+    <p>A chat-style finder for my films, books, and whatever else I decide to throw in there. Ask for a title or a series (&ldquo;the James Bond movies&rdquo;) and brdzai answers with cards: whether I have it and where (which shelf, which store), whether it&rsquo;s on a wish list, and a poster. What it doesn&rsquo;t know it looks up online, and offers to add to a wish list. Its catalog comes from Morsor&rsquo;s lists, and you sign in with the same account. <br/><br/> One server, four ways to chat with it: a web app (TypeScript), a terminal app (Kotlin, compiled to a native binary with GraalVM), and native iPhone/iPad and Mac apps (SwiftUI). <br/><br/> The demo is the web app. It runs on Morsor&rsquo;s made-up lists, and can&rsquo;t change them.</p>
+    <ul class="tags" aria-label="Built with">
+<li>Kotlin</li><li>Ktor</li><li>Lucene</li><li>jOOQ</li><li>PostgreSQL</li><li>GraalVM Native Image</li><li>TypeScript</li><li>SwiftUI</li>    </ul>
+    <div class="card-links">
+<a class="btn btn-repo" href="https://github.com/carlschuyler/brdzai" target="_blank" rel="noopener"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>Source</a><a class="btn btn-primary" href="go/brdzai" target="_blank" rel="noopener">Try the Demo</a>    </div>
   </article>
   <article class="mag-story" id="le-petit-prince">
-    <figure class="mag-img right">
+    <figure class="mag-img left">
 <a href="https://lepetitprince.international" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">      <img src="img/projects/le-petit-prince.webp?v=5ae0bf58f4" alt="" width="1200" height="750" loading="lazy">
 </a>    </figure>
     <h3 class="mag-title">Le Petit Prince in Lots of Languages</h3>
@@ -93,23 +102,21 @@
     <div class="card-links">
 <a class="btn btn-repo" href="https://github.com/carlschuyler/polyglit" target="_blank" rel="noopener"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>Source</a><a class="btn btn-primary" href="https://lepetitprince.international" target="_blank" rel="noopener">Visit lepetitprince.international</a>    </div>
   </article>
-  <article class="mag-story" id="moocho">
-    <h3 class="mag-title">Morsor</h3>
-    <p class="mag-dek">My lists of lists, searched and compared all at once.</p>
-    <p>I keep a few dozen lists: films on disc and bought online, watchlists and favorites, books read, wanted and heard, records, and <em>The Little Prince</em> in many languages. Morsor searches them all at once and compares them: which films on my watchlist do I already own, which favorites don&rsquo;t I have yet, and which films can I watch with Italian subtitles? It&rsquo;s the catalog behind several of the other projects. <br/><br/> The demo has made-up lists shaped like mine.</p>
+</section>
+<section class="mag-theme" id="world-citizen">
+  <h2 class="mag-theme-title">World Citizen</h2>
+  <div class="mag-intro"><p>The news of the day from around the world, in many languages; and the places I&rsquo;ve been, and the ones I&rsquo;m planning to go to.</p></div>
+  <article class="mag-story" id="snooze-news">
+    <figure class="mag-img right">
+<a href="go/snooze-news" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">      <img src="img/projects/snooze-news.webp?v=e527f81514" alt="" width="1200" height="750" loading="lazy">
+</a>    </figure>
+    <h3 class="mag-title">Snooze News</h3>
+    <p class="mag-dek">A personal news browser, incorporating my own wishes: multilingual, and the concept of &ldquo;mood&rdquo;.</p>
+    <p>Gathers stories from news feeds around the world every hour, groups related stories into clusters, and filters them by language and source with saved &ldquo;moods&rdquo;. Stories are enriched with the people, places and organizations they mention, and can be translated. <br/><br/> The guest access contains real, recent news.</p>
     <ul class="tags" aria-label="Built with">
-<li>Java</li><li>Spring Boot</li><li>Lucene</li><li>React</li><li>TypeScript</li><li>PostgreSQL</li>    </ul>
+<li>Python</li><li>spaCy</li><li>GLiNER</li><li>PyTorch</li><li>Argos Translate</li><li>PostgreSQL</li><li>SQLite</li><li>TypeScript</li>    </ul>
     <div class="card-links">
-<a class="btn btn-repo" href="https://github.com/carlschuyler/morsor" target="_blank" rel="noopener"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>Source</a><a class="btn btn-primary" href="go/morsor" target="_blank" rel="noopener">Try the Demo</a>    </div>
-  </article>
-  <article class="mag-story" id="brdzai">
-    <h3 class="mag-title">brdzai</h3>
-    <p class="mag-dek">Ask what I have, or what I want, in plain words.</p>
-    <p>A chat-style finder for my films. Ask for a title or a series (&ldquo;the James Bond movies&rdquo;) and brdzai answers with cards: whether I have it and where (which shelf, which store), whether it&rsquo;s on a wish list, and a poster. What it doesn&rsquo;t know it looks up online, and offers to add to a wish list. Its catalog comes from Morsor&rsquo;s lists, and you sign in with the same account. <br/><br/> The demo runs on Morsor&rsquo;s made-up lists, and can&rsquo;t change them.</p>
-    <ul class="tags" aria-label="Built with">
-<li>Kotlin</li><li>Ktor</li><li>Lucene</li><li>jOOQ</li><li>PostgreSQL</li><li>TypeScript</li>    </ul>
-    <div class="card-links">
-<a class="btn btn-repo" href="https://github.com/carlschuyler/brdzai" target="_blank" rel="noopener"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>Source</a><a class="btn btn-primary" href="go/brdzai" target="_blank" rel="noopener">Try the Demo</a>    </div>
+<a class="btn btn-repo" href="https://github.com/carlschuyler/pnit" target="_blank" rel="noopener"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>Source</a><a class="btn btn-primary" href="go/snooze-news" target="_blank" rel="noopener">Try it as a guest</a>    </div>
   </article>
   <article class="mag-story" id="rovester">
     <h3 class="mag-title">Rovester</h3>
@@ -169,20 +176,20 @@ little script that I use to visualize and dedup my files. Here&rsquo;s a pretty 
 </section>
 <section class="mag-theme" id="practical">
   <h2 class="mag-theme-title">Practical matters</h2>
-  <div class="mag-intro"><p>Software for the business of life: finding the next job, and keeping the finances on track.</p>
-<p>Coming: <strong>Paydown Plan</strong>, for planning how to pay down debt; and <strong>Gom Jobber</strong>, gnfj&rsquo;s companion for writing resumes and cover letters: gnfj finds the jobs, Gom Jobber helps write the applications.</p></div>
+  <div class="mag-intro"><p>Software for the business of life: finding your next job, and keeping personal finances on track.</p></div>
   <article class="mag-story" id="gnfj">
     <figure class="mag-img right">
 <a href="go/gnfj" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">      <img src="img/projects/gnfj.webp?v=0494ddc93a" alt="" width="1200" height="750" loading="lazy">
 </a>    </figure>
     <h3 class="mag-title">gnfj<span style="color: #ec6a35">.</span></h3>
     <p class="mag-dek">A better job search app.</p>
-    <p>A job search app that I built because I thought I could do better. Pulls jobs from public boards, ranks according to personal criteria, and lets you track applications and potential leads. Coming: an MCP server, so an AI assistant can work with it directly: find jobs, read their postings and company details, and save applications. Its first user will be Gom Jobber, its companion for writing resumes and cover letters.</p>
+    <p>A job search app that I built because I thought I could do better than, or at least supplement, what&rsquo;s out there.  Pulls jobs from public boards, ranks according to personal criteria, and lets you track applications and potential leads. Coming: an MCP server, so an AI assistant can work with it directly: find jobs, read their postings and company details, and save applications. Its first user will be Gom Jobber.</p>
     <ul class="tags" aria-label="Built with">
 <li>Python</li><li>FastAPI</li><li>htmx</li><li>TypeScript</li><li>PostgreSQL</li><li>SQLite</li>    </ul>
     <div class="card-links">
 <a class="btn btn-repo" href="https://github.com/carlschuyler/gnfj" target="_blank" rel="noopener"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>Source</a><a class="btn btn-primary" href="go/gnfj" target="_blank" rel="noopener">Try it as a guest</a>    </div>
   </article>
+  <div class="mag-outro"><p>Coming: <br/><br/> <strong>Gom Jobber</strong>, gnfj&rsquo;s companion for writing resumes and cover letters: gnfj aggregates and rates the job postings;  Gom Jobber helps collate and navigate the postings, and compose tailored resumes and customize cover  letters using your own voice.<br/><br/>The name is a nod to one of my alltime favorite books: Dune.  <br/><br/> <strong>Paydown Plan</strong>, for monthly budgeting and long-term planning how to pay down debt (or grow your investments).</p></div>
 </section>
 </div>
 </div>

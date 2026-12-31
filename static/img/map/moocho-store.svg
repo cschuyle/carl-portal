@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1e1b4b"/><stop offset="1" stop-color="#0b1026"/>
+    </linearGradient>
+    <linearGradient id="drum" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#4c3d9e"/><stop offset=".35" stop-color="#8b74e8"/><stop offset="1" stop-color="#33286f"/>
+    </linearGradient>
+    <linearGradient id="page" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2e2a5c"/><stop offset="1" stop-color="#1c1940"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <!-- What joins the three -->
+  <g fill="none" stroke="#c4b5fd" stroke-width="7" stroke-dasharray="4 18" stroke-linecap="round" opacity=".7">
+    <path d="M345 375H430M770 375H850"/>
+  </g>
+  <!-- The graph -->
+  <g stroke="#7dd3fc" stroke-width="8" stroke-linecap="round" opacity=".75">
+    <path d="M205 375L110 235M205 375L290 215M205 375L85 480M205 375L215 565M205 375L320 375M110 235L290 215M85 480L215 565M320 375L215 565"/>
+  </g>
+  <g stroke="#0b1026" stroke-width="6">
+    <circle cx="205" cy="375" r="46" fill="#38bdf8"/>
+    <circle cx="110" cy="235" r="32" fill="#f472b6"/><circle cx="290" cy="215" r="36" fill="#34d399"/>
+    <circle cx="85" cy="480" r="30" fill="#fbbf24"/><circle cx="215" cy="565" r="36" fill="#a78bfa"/>
+    <circle cx="320" cy="375" r="28" fill="#fb7185"/>
+  </g>
+  <!-- The drum -->
+  <g stroke="#ddd6fe" stroke-width="6">
+    <path d="M440 195V555A160 56 0 0 0 760 555V195" fill="url(#drum)"/>
+    <path d="M440 315A160 56 0 0 0 760 315M440 435A160 56 0 0 0 760 435" fill="none"/>
+    <ellipse cx="600" cy="195" rx="160" ry="56" fill="#b7a5fa"/>
+  </g>
+  <g fill="#fbbf24"><circle cx="700" cy="292" r="11"/><circle cx="700" cy="412" r="11"/><circle cx="700" cy="532" r="11"/></g>
+  <!-- The documents -->
+  <g stroke-linejoin="round">
+    <path d="M930 175H1075L1130 230V505H930z" fill="url(#page)" stroke="#f472b6" stroke-width="6"/>
+    <path d="M895 210H1040L1095 265V540H895z" fill="url(#page)" stroke="#38bdf8" stroke-width="6"/>
+    <path d="M860 245H1005L1060 300V575H860z" fill="url(#page)" stroke="#fbbf24" stroke-width="6"/>
+    <path d="M1005 245V300H1060" fill="none" stroke="#fbbf24" stroke-width="6"/>
+  </g>
+  <g fill="none" stroke="#fde68a" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M930 335Q908 335 908 358V390Q908 410 890 410Q908 410 908 430V462Q908 485 930 485"/>
+    <path d="M990 335Q1012 335 1012 358V390Q1012 410 1030 410Q1012 410 1012 430V462Q1012 485 990 485"/>
+    <path d="M942 385H978M942 435H978M895 530H1025" stroke="#ddd6fe"/>
+  </g>
+</svg>

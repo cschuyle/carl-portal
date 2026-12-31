@@ -53,6 +53,9 @@
     </div>
   </article>
   {% endfor %}
+  {% if t.outro %}
+  <div class="mag-outro">{{ t.outro | md }}</div>
+  {% endif %}
 </section>
 {% endfor %}
 </div>

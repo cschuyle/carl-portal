@@ -5,6 +5,7 @@
 #   slug     unique id; also the section's anchor (portfolio.html#<slug>)
 #   title    the section's heading
 #   intro    a paragraph or two under the heading
+#   outro    text after the theme's cards (optional)
 #
 # projects (cards), in display order within their theme
 #   theme    a theme's slug
@@ -21,11 +22,17 @@
 
 themes:
   - slug: collector
-    title: A collector of lists and information
+    title: "Moocho.me: A Sovereign Data Heap"
     intro: >-
-      I collect things: books in translation, lists of films and music, places I've been, the
-      news of the day. These projects keep my collections in order, and let me (and you) browse
-      them.
+      I collect things: books in translation, lists of films and music. It's fine to use apps that keep my data in the cloud, but I need a central 
+      place to navigate and process it holistically. And, experiment on it! Moocho.me is the pool of data and the tools to manage it; 
+      I've built a number of apps which collaborate with Moocho.me. These apps are constantly in flux.
+
+  - slug: world-citizen
+    title: World Citizen
+    intro: >-
+      The news of the day from around the world, in many languages; and the places I've been, and
+      the ones I'm planning to go to.
 
   - slug: development
     title: My development toolkit
@@ -76,16 +83,20 @@ themes:
   - slug: practical
     title: Practical matters
     intro: >-
-      Software for the business of life: finding the next job, and keeping the finances on track.
-
-
-      Coming: **Paydown Plan**, for planning how to pay down debt; and **Gom Jobber**, gnfj's
-      companion for writing resumes and cover letters: gnfj finds the jobs, Gom Jobber helps write
-      the applications.
-
+      Software for the business of life: finding your next job, and keeping personal finances on track.
+    outro: >-
+      Coming:
+      <br/><br/>
+      **Gom Jobber**, gnfj's
+      companion for writing resumes and cover letters: gnfj aggregates and rates the job postings; 
+      Gom Jobber helps collate and navigate the postings, and compose tailored resumes and customize cover 
+      letters using your own voice.<br/><br/>The name is a nod to one of my alltime favorite books: Dune. 
+      <br/><br/>
+      **Paydown Plan**, for monthly budgeting and long-term planning how to pay down debt (or grow your investments).
+      
 projects:
   - slug: snooze-news
-    theme: collector
+    theme: world-citizen
     name: Snooze News
     tagline: >-
       A personal news browser, incorporating my own wishes: multilingual, and the concept of
@@ -104,24 +115,10 @@ projects:
     repo: https://github.com/carlschuyler/pnit
     
 
-  - slug: le-petit-prince
-    theme: collector
-    name: Le Petit Prince in Lots of Languages
-    tagline: My collection of *The Little Prince* in translation.
-    summary: >-
-      A searchable, sortable gallery of the more than 1,000 editions of *Le Petit Prince* I own,
-      in languages and scripts from all over the world, with a summary view and export. If you are a Little Prince collector, and are interested in trading copies, or taking a duplicate off my hands, drop me a line!
-    stack: [React, TypeScript, Vite]
-    facets: [frontend, data-search]
-    status: live
-    url: https://lepetitprince.international
-    repo: https://github.com/carlschuyler/polyglit
-    image: img/projects/le-petit-prince.webp
-
-  - slug: moocho
+  - slug: morsor
     theme: collector
     name: Morsor
-    tagline: My lists of lists, searched and compared all at once.
+    tagline: Moocho lists, searched and compared all at once.
     summary: >-
       I keep a few dozen lists: films on disc and bought online, watchlists and favorites, books
       read, wanted and heard, records, and *The Little Prince* in many languages. Morsor searches
@@ -139,22 +136,39 @@ projects:
   - slug: brdzai
     theme: collector
     name: brdzai
-    tagline: Ask what I have, or what I want, in plain words.
+    tagline: Ask what's in Moocho, in plain words.
     summary: >-
-      A chat-style finder for my films. Ask for a title or a series ("the James Bond movies") and brdzai answers with cards: whether I have it and where (which shelf, which
+      A chat-style finder for my films, books, and whatever else I decide to throw in there. Ask for a title or a series ("the James Bond movies") and brdzai answers with cards: whether I have it and where (which shelf, which
       store), whether it's on a wish list, and a poster. What it doesn't know it looks up online, and
       offers to add to a wish list. Its catalog comes from Morsor's lists, and you sign in with the
       same account.
       <br/><br/>
-      The demo runs on Morsor's made-up lists, and can't change them.
-    stack: [Kotlin, Ktor, Lucene, jOOQ, PostgreSQL, TypeScript]
+      One server, four ways to chat with it: a web app (TypeScript), a terminal app (Kotlin,
+      compiled to a native binary with GraalVM), and native iPhone/iPad and Mac apps (SwiftUI).
+      <br/><br/>
+      The demo is the web app. It runs on Morsor's made-up lists, and can't change them.
+    stack: [Kotlin, Ktor, Lucene, jOOQ, PostgreSQL, GraalVM Native Image, TypeScript, SwiftUI]
     facets: [data-search, backend]
     status: demo
     guest: go/brdzai
     repo: https://github.com/carlschuyler/brdzai
 
-  - slug: rovester
+  - slug: le-petit-prince
     theme: collector
+    name: Le Petit Prince in Lots of Languages
+    tagline: My collection of *The Little Prince* in translation.
+    summary: >-
+      A searchable, sortable gallery of the more than 1,000 editions of *Le Petit Prince* I own,
+      in languages and scripts from all over the world, with a summary view and export. If you are a Little Prince collector, and are interested in trading copies, or taking a duplicate off my hands, drop me a line!
+    stack: [React, TypeScript, Vite]
+    facets: [frontend, data-search]
+    status: live
+    url: https://lepetitprince.international
+    repo: https://github.com/carlschuyler/polyglit
+    image: img/projects/le-petit-prince.webp
+
+  - slug: rovester
+    theme: world-citizen
     name: Rovester
     tagline: A travel companion, styled like a retro terminal.
     summary: >-
@@ -177,10 +191,10 @@ projects:
     dot: "#ec6a35"
     tagline: A better job search app.
     summary: >-
-      A job search app that I built because I thought I could do better. Pulls jobs from public boards, ranks according to personal criteria, and lets you track applications and potential leads.
+      A job search app that I built because I thought I could do better than, or at least supplement, what's out there. 
+      Pulls jobs from public boards, ranks according to personal criteria, and lets you track applications and potential leads.
       Coming: an MCP server, so an AI assistant can work with it directly: find jobs, read their
-      postings and company details, and save applications. Its first user will be Gom Jobber, its
-      companion for writing resumes and cover letters.
+      postings and company details, and save applications. Its first user will be Gom Jobber.
     stack: [Python, FastAPI, htmx, TypeScript, PostgreSQL, SQLite]
     facets: [data-search, backend, frontend]
     status: live
@@ -190,7 +204,7 @@ projects:
     
 
   - slug: trippypix
-    theme: collector
+    theme: world-citizen
     name: TrippyPix
     tagline: My travel photos as diamond collages, stained glass and spinning globes.
     summary: >-

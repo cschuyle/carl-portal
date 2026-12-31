@@ -33,7 +33,7 @@ steps:
       the next steps look for them. The Places tab has earlier trips to Italy, down to single
       sites.
 
-  - app: moocho
+  - app: morsor
     title: Find the homework
     body: >-
       Morsor searches all my lists at once: films on DVD, Blu-ray and bought online,

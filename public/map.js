@@ -1,8 +1,8 @@
-// Project map: projects as tiles, the links between them as lines. The layout is worked out before
+// Project map: projects as tiles, the links between them as lines. The layout is settled before
 // anything is drawn, and again when the canvas changes size; otherwise a tile moves only while it's
 // dragged.
 // Hover or focus a project to light up its links; click (or Enter) to read about it in the panel.
-// The chosen project lives in the URL hash (map.html#moocho) and nowhere else.
+// The chosen project lives in the URL hash (map.html#morsor) and nowhere else.
 // Without this script the page shows the same content as a list.
 (function () {
   var root = document.querySelector(".map");
@@ -64,15 +64,15 @@
   // --- Drawing ------------------------------------------------------------------------------
   // A tile: the project's image (1200x750, so 8:5) with its name beneath. TW, TH: the whole tile.
   var TW, TH, PAD = 5, LABEL = 28;
-  function tileSize(width) {
-    TW = width < 560 ? 112 : 160;
+  function tileSize(w) {
+    TW = w;
     TH = PAD + TW / 1.6 + LABEL;
   }
-  tileSize(800);
+  tileSize(160);
 
   var gLinks = el("g", { class: "map-links" }, svg);
-  var gLabels = el("g", { class: "map-labels", "aria-hidden": "true" }, svg);
   var gNodes = el("g", { class: "map-nodes" }, svg);
+  var gLabels = el("g", { class: "map-labels", "aria-hidden": "true" }, svg);   // over the tiles, to stay readable
 
   links.forEach(function (l) {
     l.path = el("path", { class: "map-link" + (l.d.planned ? " planned" : "") + (l.d.weak ? " weak" : "") }, gLinks);
@@ -83,6 +83,7 @@
     var n = m.d;
     var g = el("g", { class: "map-node" + (n.ready ? "" : " soon"), tabindex: "0", role: "button",
       "aria-label": n.name + (n.ready ? "" : " (not quite ready)") }, gNodes);
+    if (n.color) { g.classList.add("tinted"); g.style.setProperty("--tile", n.color); }
     m.tile = el("rect", { class: "map-tile", rx: 8 }, g);
     m.img = n.image ? el("image", { href: n.image, preserveAspectRatio: "xMinYMin slice" }, g) : null;
     m.label = el("text", { class: "map-name", "text-anchor": "middle" }, g);
@@ -123,7 +124,53 @@
     });
   }
 
-  // --- Layout: worked out off screen, for each canvas size ---------------------------------
+  // --- Layout: map.yaml's positions, when they fit -----------------------------------------
+  // Each tile's `at` is a fraction of the way across and down the canvas. The tiles shrink a little
+  // if that's what it takes to keep them apart; if even that isn't enough (a phone), they start
+  // from there and get nudged apart.
+  var placed = nodes.every(function (m) { return m.d.at; });
+  function place() {
+    nodes.forEach(function (m) {
+      m.x = TW / 2 + 8 + m.d.at[0] * (W - TW - 16);
+      m.y = TH / 2 + 18 + m.d.at[1] * (H - TH - 26);
+    });
+    return nodes.every(function (a, i) {
+      return nodes.slice(i + 1).every(function (b) {
+        return Math.abs(a.x - b.x) >= TW + 12 || Math.abs(a.y - b.y) >= TH + 16;
+      });
+    });
+  }
+  function placeToFit() {
+    if (!placed) return false;
+    for (var w = 160; w >= 104; w -= 4) {
+      tileSize(w);
+      if (place()) return true;
+    }
+    tileSize(W < 560 ? 96 : 104);
+    place();
+    spread();
+    return true;
+  }
+  function spread() {
+    var gapX = TW + 6, gapY = TH + 14;
+    for (var step = 0, moved = true; moved && step < 2000; step++) {
+      moved = false;
+      nodes.forEach(function (a, i) {
+        nodes.slice(i + 1).forEach(function (b) {
+          var dx = b.x - a.x, dy = b.y - a.y;
+          var ox = gapX - Math.abs(dx), oy = gapY - Math.abs(dy);
+          if (ox < 0.5 || oy < 0.5) return;
+          moved = true;
+          // Part along the shorter way; now and then the other, so a tile at the edge isn't stuck.
+          if ((ox < oy) !== (step % 7 === 6)) { ox *= dx < 0 ? -0.25 : 0.25; a.x -= ox; b.x += ox; }
+          else { oy *= dy < 0 ? -0.25 : 0.25; a.y -= oy; b.y += oy; }
+          clamp(a); clamp(b);
+        });
+      });
+    }
+  }
+
+  // --- Layout: otherwise, worked out off screen, for each canvas size ----------------------
   // Tiles push apart and never overlap; links pull toward a length; everything drifts to the
   // middle. Run to rest from fixed starting points, so the same data always gives the same map.
   var W = 0, H = 0;
@@ -178,10 +225,12 @@
     // A new size (a resized window, or zooming in or out) gets a fresh layout to fit it, so
     // nobody has to drag tiles apart. Tiles dragged earlier go back into the layout.
     W = w; H = h;
-    tileSize(W);
+    if (!placeToFit()) {
+      tileSize(W < 560 ? 112 : 160);
+      layout();
+    }
     sizeTiles();
     svg.setAttribute("viewBox", "0 0 " + W + " " + H);
-    layout();
     draw();
   }
 
@@ -211,6 +260,9 @@
     return out;
   }
 
+  // GitHub mark: Simple Icons (CC0)
+  var GITHUB = '<svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>Source';
+
   function showPanel(m) {
     if (!m) { panel.innerHTML = emptyPanel; return; }
     var n = m.d, h = "";
@@ -228,10 +280,11 @@
     if (n.ready) {
       h += '<div class="card-links">';
       n.links.forEach(function (l, i) {
-        h += '<a class="btn' + (i === 0 ? " btn-primary" : "") + '" href="' + esc(l.href) +
-          '" target="_blank" rel="noopener">' + esc(l.text) + "</a>";
+        var gh = l.href.indexOf("https://github.com/") === 0;
+        h += '<a class="btn' + (gh ? " btn-repo" : "") + (i === 0 ? " btn-primary" : "") + '" href="' + esc(l.href) +
+          '" target="_blank" rel="noopener">' + (gh ? GITHUB : esc(l.text)) + "</a>";
       });
-      h += '<a class="btn" href="index.html#' + esc(n.slug) + '">More in the portfolio</a></div>';
+      h += '<a class="btn" href="index.html#' + esc(n.anchor) + '">More in the portfolio</a></div>';
     }
     var rel = relations(m);
     if (rel.length) {

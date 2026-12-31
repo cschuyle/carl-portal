@@ -95,6 +95,8 @@ def test_portfolio_page(tmp_path):
     assert 'href="go/rovester"' in page
     assert '<section class="mag-theme" id="collector">' in page
     assert page.index('id="collector"') < page.index('id="le-petit-prince"') < page.index('id="practical"')
+    # A theme's outro comes after its cards.
+    assert page.index('id="gnfj"') < page.index('class="mag-outro"') < page.index('<strong>Gom Jobber')
     # Images alternate sides down the page.
     sides = re.findall(r'<figure class="mag-img (left|right)">', page)
     assert sides[:3] == ["left", "right", "left"]
@@ -137,6 +139,14 @@ def test_map_ready_nodes_take_their_card():
     assert n["links"] == [{"text": "Visit a.example", "href": "https://a.example"}]
 
 
+def test_map_node_image_replaces_the_cards():
+    m = build.normalise_map({"nodes": [{"slug": "a", "image": "img/map/moocho.svg"}]}, 
+                            [card("a", image="img/projects/gnfj.webp")])
+    assert m["nodes"][0]["image"] == "img/map/moocho.svg"
+    m = build.normalise_map({"nodes": [{"slug": "a"}]}, [card("a", image="img/projects/gnfj.webp")])
+    assert m["nodes"][0]["image"] == "img/projects/gnfj.webp"
+
+
 def test_map_node_without_card_needs_its_own_text():
     with pytest.raises(build.BuildError, match="'b' has no portfolio card, so needs 'tagline'"):
         build.normalise_map({"nodes": [{"slug": "b", "name": "B"}]}, [])
@@ -157,13 +167,40 @@ def test_map_rejects_missing_cards_and_bad_links():
                              "links": [{"from": "a", "to": "a", "label": "x"}]}, [card("a")])
 
 
+def test_map_node_positions():
+    cards = [card("a"), card("b")]
+    m = build.normalise_map({"nodes": [{"slug": "a", "at": [0, 0.5]}, {"slug": "b", "at": [1, 1]}]}, cards)
+    assert m["nodes"][0]["at"] == [0, 0.5]
+    with pytest.raises(build.BuildError, match="nodes without 'at'.*: b"):
+        build.normalise_map({"nodes": [{"slug": "a", "at": [0, 0]}, {"slug": "b"}]}, cards)
+    with pytest.raises(build.BuildError, match="'a' at must be"):
+        build.normalise_map({"nodes": [{"slug": "a", "at": [0, 2]}]}, cards)
+
+
+def test_map_node_color():
+    m = build.normalise_map({"nodes": [{"slug": "a", "color": "#22c55e"}]}, [card("a")])
+    assert m["nodes"][0]["color"] == "#22c55e"
+    with pytest.raises(build.BuildError, match="'a' color must be #rrggbb"):
+        build.normalise_map({"nodes": [{"slug": "a", "color": "green"}]}, [card("a")])
+
+
+def test_map_node_described_by_a_theme():
+    node = {"slug": "b", "theme": "x", "name": "B", "tagline": "t", "summary": "s",
+            "image": "img/map/moocho.svg"}
+    n = build.normalise_map({"nodes": [node]}, [], [{"slug": "x"}])["nodes"][0]
+    assert n["ready"] and n["anchor"] == "x" and n["links"] == []
+    with pytest.raises(build.BuildError, match="'b' theme: not in portfolio.yaml: 'x'"):
+        build.normalise_map({"nodes": [node]}, [])
+
+
 def test_map_page(tmp_path):
     out = tmp_path / "public"
     build.build(out)
     page = (out / "map.html").read_text()
     assert 'href="map.html" aria-current="page"' in page
-    assert '<section class="map-item" id="moocho">' in page            # the list without JS
+    assert '<section class="map-item" id="morsor">' in page            # the list without JS
     assert "Not quite ready; stay tuned!" in page
+    assert '<a href="https://github.com/carlschuyler/morsor" target="_blank" rel="noopener">Source</a>' in page
     assert 'id="map-data">{' in page and "map.js?v=" in page
     assert (out / "img/map/moocho.svg").exists()
 
@@ -183,7 +220,7 @@ def test_tour_step_takes_name_and_links_from_card():
     assert tour["steps"][0]["try"] is None and tour["draft"] is False
 
 
-@pytest.mark.parametrize("app, match", [("zz", "not on the map"), ("b", "no portfolio card")])
+@pytest.mark.parametrize("app, match", [("zz", "not on the map"), ("b", "nothing to open")])
 def test_tour_step_app_must_be_ready_node(app, match):
     with pytest.raises(build.BuildError, match=match):
         build.normalise_tour({"title": "t", "intro": "i",

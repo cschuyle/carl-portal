@@ -104,7 +104,7 @@ def normalise_themes(data: dict, projects: list[dict]) -> list[dict]:
         if t["slug"] in seen:
             raise BuildError(f"portfolio.yaml: duplicate theme {t['slug']!r}")
         seen.add(t["slug"])
-        themes.append({**t, "projects": []})
+        themes.append({"outro": None, **t, "projects": []})
     by_slug = {t["slug"]: t for t in themes}
     for p in projects:
         if p.get("theme") not in by_slug:
@@ -129,9 +129,10 @@ def card_links(p: dict) -> list[dict]:
     return links
 
 
-def normalise_map(data: dict, projects: list[dict]) -> dict:
+def normalise_map(data: dict, projects: list[dict], themes: list[dict] = ()) -> dict:
     """map.yaml -> {nodes, links}. A node whose slug has a portfolio card is ready and takes its
-    text from the card; any other node carries its own. Every card must be on the map."""
+    text from the card; any other node carries its own, and is ready only if it names the portfolio
+    theme that describes it. Every card must be on the map."""
     cards = {p["slug"]: p for p in projects}
     nodes, seen = [], set()
     for n in data.get("nodes") or []:
@@ -143,16 +144,33 @@ def normalise_map(data: dict, projects: list[dict]) -> dict:
         seen.add(slug)
         card = cards.get(slug)
         src = card or n
+        theme = None if card else n.get("theme")
+        if theme and theme not in {t["slug"] for t in themes}:
+            raise BuildError(f"map.yaml: {slug!r} theme: not in portfolio.yaml: {theme!r}")
         if not card:
             for key in ("name", "tagline", "summary", "image"):
                 if not n.get(key):
                     raise BuildError(f"map.yaml: {slug!r} has no portfolio card, so needs '{key}'")
-        if src.get("image") and not (STATIC / src["image"]).is_file():
-            raise BuildError(f"map.yaml: {slug!r} image not found: static/{src['image']}")
-        nodes.append({"slug": slug, "name": src["name"], "dot": src.get("dot"),
+        image = n.get("image") or src.get("image")
+        if image and not (STATIC / image).is_file():
+            raise BuildError(f"map.yaml: {slug!r} image not found: static/{image}")
+        at = n.get("at")
+        if at is not None and not (isinstance(at, list) and len(at) == 2 and all(
+                isinstance(v, (int, float)) and 0 <= v <= 1 for v in at)):
+            raise BuildError(f"map.yaml: {slug!r} at must be [x, y], each from 0 to 1: {at!r}")
+        color = n.get("color")
+        if color and not re.fullmatch(r"#[0-9a-fA-F]{6}", str(color)):
+            raise BuildError(f"map.yaml: {slug!r} color must be #rrggbb, in quotes: {color!r}")
+        nodes.append({"slug": slug, "name": src["name"], "dot": src.get("dot"), "color": color,
+                      "at": n.get("at"),
                       "tagline": src["tagline"], "summary": src["summary"],
-                      "stack": src.get("stack") or [], "image": src.get("image"),
-                      "ready": card is not None, "links": card_links(card) if card else []})
+                      "stack": src.get("stack") or [], "image": image,
+                      "ready": bool(card or theme), "anchor": theme or slug,
+                      "links": card_links(card) if card else []})
+    unplaced = [n["slug"] for n in nodes if n["at"] is None]
+    if unplaced and len(unplaced) < len(nodes):
+        raise BuildError("map.yaml: nodes without 'at' (set it for all or none): "
+                         + ", ".join(unplaced))
     missing = [s for s in cards if s not in seen]
     if missing:
         raise BuildError("map.yaml: portfolio cards missing from the map: " + ", ".join(missing))
@@ -172,7 +190,7 @@ def normalise_map(data: dict, projects: list[dict]) -> dict:
 
 def normalise_tour(data: dict, project_map: dict) -> dict:
     """tour.yaml -> the tour, each step with its app's name and links. A step's app must be a
-    map node with a portfolio card, so it has something to open."""
+    map node with links, so it has something to open."""
     for key in ("title", "intro", "steps"):
         if not data.get(key):
             raise BuildError(f"tour.yaml: missing '{key}'")
@@ -185,8 +203,8 @@ def normalise_tour(data: dict, project_map: dict) -> dict:
         node = nodes.get(st["app"])
         if not node:
             raise BuildError(f"tour.yaml: steps[{i}] app: not on the map: {st['app']!r}")
-        if not node["ready"]:
-            raise BuildError(f"tour.yaml: steps[{i}] app: no portfolio card: {st['app']!r}")
+        if not node["links"]:
+            raise BuildError(f"tour.yaml: steps[{i}] app: nothing to open: {st['app']!r}")
         steps.append({"app": st["app"], "name": node["name"], "dot": node["dot"],
                       "title": st["title"], "body": st["body"], "try": st.get("try"),
                       "links": node["links"]})
@@ -314,7 +332,7 @@ def build(out: Path, release: bool = False) -> None:
     themes = normalise_themes(portfolio, projects)
     validate_facets([(f"portfolio {p['slug']}", f) for p in projects for f in p["facets"]],
                     facets)
-    project_map = normalise_map(load_yaml(DATA / "map.yaml"), projects)
+    project_map = normalise_map(load_yaml(DATA / "map.yaml"), projects, themes)
     tour_data = load_yaml(DATA / "tour.yaml")
     tour = normalise_tour(tour_data, project_map)
 

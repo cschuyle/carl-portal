@@ -3,8 +3,13 @@
 # nodes
 #   slug     unique id; also the map's URL hash (map.html#<slug>)
 #   A slug that matches a card in portfolio.yaml is ready: its name, text, image and links come
-#   from the card. Any other node is "not quite ready" and needs its own:
+#   from the card, except that a node's own `image` replaces the card's. Any other node is "not quite ready" and needs its own:
 #   name, tagline, summary, image (path under static/), stack (optional)
+#   at       [x, y], where the tile starts on the map: 0, 0 is the top left and 1, 1 the bottom
+#            right. Set it for every node or for none (then the page works out a layout)
+#   color    the tile's color, #rrggbb, to set it apart from the rest (optional, for any node)
+#   theme    a portfolio theme's slug, for a node described by that whole section, not by a card:
+#            it's ready, with its own text, and links to the section
 #
 # links
 #   from, to   node slugs
@@ -15,11 +20,30 @@
 
 nodes:
   - slug: snooze-news
+    at: [0.55, 0.65]
   - slug: le-petit-prince
+    at: [0.69, 0]
   - slug: gnfj
+    at: [0.76, 0.305]
   - slug: trippypix
+    at: [0.53, 0.96]
+    image: img/map/trippypix.webp
 
   - slug: moocho
+    at: [0.05, 0]
+    color: "#3b82f6"
+    theme: collector
+    name: Moocho.me
+    tagline: Stores the data behind Morsor and its companions. Painstakingly and often manually curated over many years from many sources. These days, I use AI to supercharge the curation.
+    summary: >-
+      The pool of data itself: my lists of films, books, music, human languages and more, kept in one central place
+      that's mine. Morsor is the primary way in: it's the API that the other apps use to reach the
+      data, as well as an app of its own for browsing and searching it.
+    image: img/map/moocho-store.svg
+
+  - slug: morsor
+    at: [0.5, 0.385]
+    color: "#f97316"
     name: Morsor
     tagline: My lists of lists.
     summary: >-
@@ -27,9 +51,10 @@ nodes:
       and search them all at once, and compare them: which of the movies I like can I stream for
       free, and which do I have to rent? It's the catalog behind several of the other projects.
     stack: [Java, Spring Boot, React]
-    image: img/map/moocho.svg
+    image: img/map/morsor.svg
 
   - slug: rovester
+    at: [0.13, 0.675]
     name: Rovester
     tagline: A travel companion, styled like a retro terminal.
     summary: >-
@@ -39,6 +64,7 @@ nodes:
     image: img/map/rovester.svg
 
   - slug: brdzai
+    at: [0.12, 0.315]
     name: brdzai
     tagline: A chat-style finder for things I own or want.
     summary: >-
@@ -48,6 +74,7 @@ nodes:
     image: img/map/brdzai.svg
 
   - slug: paydown-plan
+    at: [1, 0.485]
     name: Paydown Plan
     tagline: Personal finance planning.
     summary: >-
@@ -57,6 +84,7 @@ nodes:
     image: img/map/paydown-plan.svg
 
   - slug: gomjobber
+    at: [0.76, 0.615]
     name: Gom Jobber
     tagline: gnfj's companion, for writing resumes and cover letters.
     summary: >-
@@ -70,8 +98,10 @@ nodes:
     image: img/map/gomjobber.svg
 
   - slug: distillations
+    at: [0.92, 0.95]
+    color: "#22c55e"
     name: Distillations
-    tagline: How I build software, distilled from these projects.
+    tagline: How I build software, distilled from these projects, and decades of building software.
     summary: >-
       The principles, practices and decisions that keep coming up across my projects, each linked
       to the code that shows it. Written to be read by people and by AI coding tools alike.
@@ -79,15 +109,18 @@ nodes:
     image: img/map/distillations.svg
 
 links:
-  - {from: moocho, to: le-petit-prince, label: backend for, inverse: runs on}
-  - {from: moocho, to: brdzai, label: backend for, inverse: runs on}
-  - {from: moocho, to: rovester, label: will be backend for, inverse: will run on, planned: true}
+  - {from: morsor, to: moocho, label: primary API to, inverse: reached through}
+  - {from: morsor, to: le-petit-prince, label: backend and human-language data for, inverse: runs on and gets my curated human-language data via}
+  - {from: morsor, to: snooze-news, label: human-language data for, inverse: gets my curated human-language data via}
+  - {from: morsor, to: brdzai, label: backend for, inverse: runs on}
+  - {from: morsor, to: rovester, label: will be backend for, inverse: will run on, planned: true}
+  - {from: rovester, to: trippypix, label: will have travelogs in, inverse: will hold photo-essay travelogs for, planned: true}
   - {from: gnfj, to: gomjobber, label: will supply jobs to, inverse: will write applications for jobs from, planned: true}
 
   - {from: distillations, to: snooze-news, label: distilled from, inverse: distilled into, weak: true}
   - {from: distillations, to: gnfj, label: distilled from, inverse: distilled into, weak: true}
   - {from: distillations, to: trippypix, label: distilled from, inverse: distilled into, weak: true}
-  - {from: distillations, to: moocho, label: distilled from, inverse: distilled into, weak: true}
+  - {from: distillations, to: morsor, label: distilled from, inverse: distilled into, weak: true}
   - {from: distillations, to: rovester, label: distilled from, inverse: distilled into, weak: true}
   - {from: distillations, to: brdzai, label: distilled from, inverse: distilled into, weak: true}
   - {from: distillations, to: paydown-plan, label: distilled from, inverse: distilled into, weak: true}

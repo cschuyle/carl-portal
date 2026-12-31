@@ -32,7 +32,10 @@
       {% if li.to == n.slug %}<li>{{ li.inverse | capitalize }} <a href="#{{ li.from }}">{{ (project_map.nodes | selectattr("slug", "equalto", li.from) | first).name }}</a></li>{% endif %}
       {% endfor %}
     </ul>
-    {% if n.ready %}<p><a href="{{ root }}index.html#{{ n.slug }}">More in the portfolio</a></p>{% endif %}
+    {% for l in n.links if l.href.startswith("https://github.com/") %}
+    <p><a href="{{ l.href }}" target="_blank" rel="noopener">Source</a></p>
+    {% endfor %}
+    {% if n.ready %}<p><a href="{{ root }}index.html#{{ n.anchor }}">More in the portfolio</a></p>{% endif %}
   </section>
   {% endfor %}
 </div>

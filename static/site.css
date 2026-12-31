@@ -96,13 +96,14 @@ kbd { font-family: var(--mono); font-size: .9em; }
 .mag-theme { margin-top: 2.75rem; }
 .mag-theme-title { font: 600 clamp(1.6rem, 3.5vw, 2.3rem)/1.15 var(--serif); margin: 0 0 .75rem;
   padding-bottom: .4rem; border-bottom: 3px double var(--border); }
-.mag-intro { font: 1.12rem/1.6 var(--serif); color: var(--text); max-width: 46rem; }
-.mag-intro p { margin: 0 0 .8rem; }
+.mag-intro, .mag-outro { font: 1.12rem/1.6 var(--serif); color: var(--text); max-width: 46rem; }
+.mag-intro p, .mag-outro p { margin: 0 0 .8rem; }
 .mag-intro h3 { font: 600 1.2rem/1.3 var(--sans); color: var(--h2); margin: 1.4rem 0 .5rem; }
 .mag-intro img { display: block; max-width: 100%; height: auto; border-radius: .5rem;
   border: 1px solid var(--border); }
 .mag-intro > p:first-child::first-letter { float: left; font-size: 3.4em; line-height: .85; margin: .08em .1em 0 0;
   color: var(--h2); font-weight: 600; }
+.mag-outro { padding-top: 1.5rem; border-top: 1px solid var(--border); }
 .mag-story { display: flow-root; padding: 1.5rem 0; border-top: 1px solid var(--border); font: 1rem/1.65 var(--serif); }
 .mag-story:first-of-type { border-top: 0; }
 .mag-story p { margin: 0 0 .7rem; }
@@ -137,6 +138,7 @@ kbd { font-family: var(--mono); font-size: .9em; }
 .map-stage { height: calc(100vh - var(--nav-h) - 12rem); min-height: 26rem; border: 1px solid var(--border); border-radius: .75rem;
   background: radial-gradient(ellipse at 50% 45%, #1a1430 0%, #0d0b14 55%, #000 100%); overflow: hidden;
   position: relative; }
+@media (min-width: 900px) { .map-stage { min-height: 32rem; } }  /* room for map.yaml's positions */
 .map-tip { position: absolute; transform: translate(-50%, calc(-100% - 8px)); max-width: 16rem; padding: .35rem .6rem;
   background: #1a1430; border: 1px solid var(--accent); border-radius: .4rem; color: var(--h1);
   font-size: .8rem; line-height: 1.35; text-align: center; pointer-events: none; z-index: 1; }
@@ -154,10 +156,11 @@ kbd { font-family: var(--mono); font-size: .9em; }
 .map-node { cursor: pointer; outline: none; transition: opacity .2s; }
 .dragging .map-node { cursor: grabbing; }
 .has-focus .map-node:not(.lit) { opacity: .35; }
-.map-tile { fill: var(--surface); stroke: var(--accent); stroke-width: 2; transition: stroke-width .2s, stroke .2s; }
-.map-node.soon .map-tile { stroke: #a49fb5; stroke-dasharray: 5 4; }
-.map-node.lit .map-tile { stroke: #c4b5fd; }
-.map-node.selected .map-tile { stroke: #f0abfc; stroke-width: 3.5; stroke-dasharray: none; }
+.map-tile { fill: var(--surface); stroke: var(--tile, var(--accent)); stroke-width: 2; transition: stroke-width .2s, stroke .2s; }
+.map-node.tinted .map-tile { fill: color-mix(in srgb, var(--tile) 28%, var(--surface)); stroke-width: 3; }
+.map-node.soon .map-tile { stroke: var(--tile, #a49fb5); stroke-dasharray: 5 4; }
+.map-node.lit .map-tile { stroke: var(--tile, #c4b5fd); }
+.map-node.selected .map-tile { stroke: var(--tile, #f0abfc); stroke-width: 4.5; stroke-dasharray: none; }
 .map-node:focus-visible .map-tile { stroke: #fff; stroke-width: 3.5; }
 .map-name { font: 600 .85rem var(--sans); fill: var(--text); }
 .map-pill { font: .62rem var(--mono); text-transform: uppercase; letter-spacing: .08em; fill: #fbbf24;
