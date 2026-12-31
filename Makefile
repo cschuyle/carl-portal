@@ -15,7 +15,7 @@ check:
 
 test:
 	uv run pytest -q tests
-	node --test tests/
+	node --test tests/*.test.js
 
 lint:
 	uvx ruff check build.py tests scripts/fetch-cv.py scripts/publish-cv.py
