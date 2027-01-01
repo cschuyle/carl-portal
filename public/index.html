@@ -12,7 +12,7 @@
   <link rel="icon" href="favicon.ico?v=12c78b95ad" sizes="16x16 32x32 48x48">
   <link rel="icon" href="favicon-32.png?v=09c849c8a5" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=de8908de7e">
-  <link rel="stylesheet" href="site.css?v=2a76a3fd30">
+  <link rel="stylesheet" href="site.css?v=4edd042551">
 </head>
 <body class="page-portfolio">
   <a class="skip" href="#main">Skip to content</a>
@@ -69,7 +69,10 @@
 <div>
 <h1 class="page-title">Portfolio</h1>
 <p class="lede">Things I've built, with links to try them. <a href="map.html">See how they fit together and maybe take a deep dive</a>, or <a href="tour.html">go on a guided tour</a>.</p>
-<section class="mag-theme" id="collector">
+<nav class="tabs" aria-label="Sections" data-tabs hidden>
+  <ul><li><a href="#collector">Moocho.me: A Sovereign Data Heap</a></li><li><a href="#world-citizen">World Citizen</a></li><li><a href="#development">My development toolkit</a></li><li><a href="#operations">My operational toolkit</a></li><li><a href="#practical">Practical matters</a></li></ul>
+</nav>
+<section class="mag-theme" id="collector" data-tab-panel>
   <h2 class="mag-theme-title">Moocho.me: A Sovereign Data Heap</h2>
   <div class="mag-intro"><p>I collect things: books in translation, lists of films and music. It&rsquo;s fine to use apps that keep my data in the cloud, but I need a central  place to navigate and process it holistically. And, experiment on it! Moocho.me is the pool of data and the tools to manage it;  I&rsquo;ve built a number of apps which collaborate with Moocho.me. These apps are constantly in flux.</p></div>
   <article class="mag-story" id="morsor">
@@ -103,7 +106,7 @@
 <a class="btn btn-repo" href="https://github.com/carlschuyler/polyglit" target="_blank" rel="noopener"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>Source</a><a class="btn btn-primary" href="https://lepetitprince.international" target="_blank" rel="noopener">Visit lepetitprince.international</a>    </div>
   </article>
 </section>
-<section class="mag-theme" id="world-citizen">
+<section class="mag-theme" id="world-citizen" data-tab-panel>
   <h2 class="mag-theme-title">World Citizen</h2>
   <div class="mag-intro"><p>The news of the day from around the world, in many languages; and the places I&rsquo;ve been, and the ones I&rsquo;m planning to go to.</p></div>
   <article class="mag-story" id="snooze-news">
@@ -140,7 +143,7 @@
 <a class="btn btn-repo" href="https://github.com/carlschuyler/trippypix" target="_blank" rel="noopener"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>Source</a><a class="btn btn-primary" href="https://trippypix.com" target="_blank" rel="noopener">Visit trippypix.com</a>    </div>
   </article>
 </section>
-<section class="mag-theme" id="development">
+<section class="mag-theme" id="development" data-tab-panel>
   <h2 class="mag-theme-title">My development toolkit</h2>
   <div class="mag-intro"><p>I work across several machines. My machine setup and shell configuration let me switch
 between them and feel at home on each.</p>
@@ -166,7 +169,7 @@ specialize in.</p>
 <p>Coming: the setup itself, and <strong>Distillations</strong>: how I build software, distilled from the
 projects on this page.</p></div>
 </section>
-<section class="mag-theme" id="operations">
+<section class="mag-theme" id="operations" data-tab-panel>
   <h2 class="mag-theme-title">My operational toolkit</h2>
   <div class="mag-intro"><p>I&rsquo;ve built a harness to keep my digital affairs in order over the years.</p>
 <h3>Backups</h3>
@@ -224,7 +227,7 @@ pattern matched on which page.</li>
 <li>A handful of small line filters, for splitting, unshuffling and trimming text.</li>
 </ul></div>
 </section>
-<section class="mag-theme" id="practical">
+<section class="mag-theme" id="practical" data-tab-panel>
   <h2 class="mag-theme-title">Practical matters</h2>
   <div class="mag-intro"><p>Software for the business of life: finding your next job, and keeping personal finances on track.</p></div>
   <article class="mag-story" id="gnfj">
@@ -249,6 +252,6 @@ pattern matched on which page.</li>
     Source code licensed under <a href="https://opensource.org/license/mit" target="_blank" rel="noopener">MIT</a>.</p>
     <p>Copyright &copy; 2027 by Carlton Schuyler</p>
   </footer>
-  <script src="site.js?v=ce05a79705" defer></script>
+  <script src="site.js?v=c522d4581c" defer></script>
 </body>
 </html>

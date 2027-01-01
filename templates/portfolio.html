@@ -18,10 +18,14 @@
 <div>
 <h1 class="page-title">Portfolio</h1>
 <p class="lede">Things I've built, with links to try them. <a href="{{ root }}map.html">See how they fit together and maybe take a deep dive</a>, or <a href="{{ root }}tour.html">go on a guided tour</a>.</p>
+{# One tab per section. Without JS the tabs stay hidden and every section shows. #}
+<nav class="tabs" aria-label="Sections" data-tabs hidden>
+  <ul>{% for t in themes %}<li><a href="#{{ t.slug }}">{{ t.title }}</a></li>{% endfor %}</ul>
+</nav>
 {# Images alternate sides down the whole page, not per section. #}
 {% set side = namespace(n=0) %}
 {% for t in themes %}
-<section class="mag-theme" id="{{ t.slug }}">
+<section class="mag-theme" id="{{ t.slug }}" data-tab-panel>
   <h2 class="mag-theme-title">{{ t.title }}</h2>
   <div class="mag-intro">{{ t.intro | md }}</div>
   {% for p in t.projects %}

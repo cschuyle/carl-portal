@@ -96,3 +96,39 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(paginate);
   paginate();
 })();
+
+// Portfolio tabs: one section shows at a time. The open tab lives in the URL hash: a section's
+// slug, or a project's, which opens its section. No hash opens the first.
+(function () {
+  var nav = document.querySelector("[data-tabs]");
+  if (!nav) return;
+  var panels = Array.prototype.slice.call(document.querySelectorAll("[data-tab-panel]"));
+  var tabs = Array.prototype.slice.call(nav.querySelectorAll("a"));
+  nav.hidden = false;
+  nav.parentNode.classList.add("tabbed");
+
+  function show(scroll) {
+    var id = decodeURIComponent(location.hash.slice(1));
+    var target = id && document.getElementById(id);
+    var panel = (target && target.closest("[data-tab-panel]")) || panels[0];
+    panels.forEach(function (p) { p.hidden = p !== panel; });
+    tabs.forEach(function (a) {
+      if (a.getAttribute("href") === "#" + panel.id) a.setAttribute("aria-current", "true");
+      else a.removeAttribute("aria-current");
+    });
+    // A project's link scrolls to it; a section's keeps the tabs in view.
+    if (scroll && target && target !== panel) target.scrollIntoView();
+    else if (scroll && target) nav.scrollIntoView();
+  }
+
+  tabs.forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      if (location.hash !== a.getAttribute("href")) history.pushState(null, "", a.getAttribute("href"));
+      show(false);
+    });
+  });
+  window.addEventListener("hashchange", function () { show(true); });
+  window.addEventListener("popstate", function () { show(false); });
+  show(true);
+})();

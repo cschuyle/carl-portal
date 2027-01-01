@@ -93,7 +93,10 @@ def test_portfolio_page(tmp_path):
     assert 'href="go/morsor"' in page
     assert 'href="go/brdzai"' in page
     assert 'href="go/rovester"' in page
-    assert '<section class="mag-theme" id="collector">' in page
+    assert '<section class="mag-theme" id="collector" data-tab-panel>' in page
+    # One tab per section, in order.
+    tabs = re.search(r'<nav class="tabs"[^>]*>(.*?)</nav>', page, re.S).group(1)
+    assert re.findall(r'href="#([^"]+)"', tabs) == re.findall(r'<section class="mag-theme" id="([^"]+)"', page)
     assert page.index('id="collector"') < page.index('id="le-petit-prince"') < page.index('id="practical"')
     # A theme's outro comes after its cards.
     assert page.index('id="gnfj"') < page.index('class="mag-outro"') < page.index('<strong>Gom Jobber')

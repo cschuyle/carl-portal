@@ -94,6 +94,14 @@ kbd { font-family: var(--mono); font-size: .9em; }
 /* Portfolio */
 .lede { color: var(--muted); font-size: 1.05rem; margin: -.5rem 0 0; }
 .mag-theme { margin-top: 2.75rem; }
+.tabs { margin-top: 1.75rem; border-bottom: 1px solid var(--border); }
+.tabs ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
+.tabs a { display: block; padding: .5rem 0; color: var(--muted); border-bottom: 2px solid transparent;
+  margin-bottom: -1px; }
+.tabs a:hover { color: var(--text); text-decoration: none; }
+.tabs a[aria-current="true"] { color: var(--text); border-bottom-color: var(--accent); }
+.tabbed .mag-theme { margin-top: 1.5rem; }
+.mag-theme[hidden] { display: none; }
 .mag-theme-title { font: 600 clamp(1.6rem, 3.5vw, 2.3rem)/1.15 var(--serif); margin: 0 0 .75rem;
   padding-bottom: .4rem; border-bottom: 3px double var(--border); }
 .mag-intro, .mag-outro { font: 1.12rem/1.6 var(--serif); color: var(--text); max-width: 46rem; }
@@ -240,6 +248,8 @@ kbd { font-family: var(--mono); font-size: .9em; }
 @media print {
   :root { --bg: #fff; --text: #000; --muted: #333; --h1: #000; --h2: #000; --link: #000; }
   .site-nav, .site-footer, .cv-toolbar, .toc, .skip { display: none !important; }
+  .tabs { display: none !important; }
+  .mag-theme[hidden] { display: block; }
   .sheet { max-width: none; padding: 0; border: 0; box-shadow: none; background: none; }
   .main { padding: 0; max-width: none; }
   .prose { max-width: none; }
