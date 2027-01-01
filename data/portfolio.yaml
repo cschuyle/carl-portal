@@ -6,6 +6,7 @@
 #   title    the section's heading
 #   intro    a paragraph or two under the heading
 #   outro    text after the theme's cards (optional)
+#   keywords extra search terms (optional; names in **bold** in the intro count already)
 #
 # projects (cards), in display order within their theme
 #   theme    a theme's slug
@@ -16,6 +17,7 @@
 #   repo     public source repository (optional)
 #   guest    site path that signs a visitor in as a guest (optional)
 #   image    path under static/       (optional; 1200x750 WebP)
+#   keywords extra search terms       (optional; name, repo, stack and facets count already)
 #   facets   keys from facets.yaml
 #   dot      colour of a trailing . in the name, as on the app's logo (optional)
 #   draft    true until reviewed; release builds refuse drafts
@@ -58,6 +60,14 @@ themes:
       to date and working well together. I've built a set of tools over the years to set up new
       workstations and keep everything in sync.
 
+      ### Code quality
+
+      - **code-quality**: a report on a source tree: size per language, complexity and
+      maintainability, function length, duplicated blocks, lint and tests. It saves the
+      numbers, so I can compare before and after a refactor.
+      - **bash-cc**: cyclomatic complexity for bash scripts, by McCabe's method, since no
+      mature tool does it for shell.
+
       ### Development practices for my pet projects
 
       Head on over to [Distillations](map.html#distillations) if you're interested in how the
@@ -89,11 +99,6 @@ themes:
       - **publish-snapshot**: publishes a commit of a private repo to its public copy as one
       new commit, minus excluded files and none of the private history. It scans for secrets
       first and never force-pushes.
-      - **code-quality**: a report on a source tree: size per language, complexity and
-      maintainability, function length, duplicated blocks, lint and tests. It saves the
-      numbers, so I can compare before and after a refactor.
-      - **bash-cc**: cyclomatic complexity for bash scripts, by McCabe's method, since no
-      mature tool does it for shell.
 
       ### Machine configuration
 

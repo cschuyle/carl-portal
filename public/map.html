@@ -12,7 +12,7 @@
   <link rel="icon" href="favicon.ico?v=12c78b95ad" sizes="16x16 32x32 48x48">
   <link rel="icon" href="favicon-32.png?v=09c849c8a5" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=de8908de7e">
-  <link rel="stylesheet" href="site.css?v=4edd042551">
+  <link rel="stylesheet" href="site.css?v=053d250829">
 </head>
 <body class="page-map">
   <a class="skip" href="#main">Skip to content</a>
@@ -21,6 +21,10 @@
       <a class="brand" href="index.html">Carl Schuyler</a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
       <ul id="nav-links" class="nav-links">
+        <li class="nav-search" data-search data-index="search-index.json" data-lib="vendor/minisearch.js?v=5011ca34b8" hidden>
+          <input type="search" placeholder="Search apps, repos, tools" aria-label="Search this site" autocomplete="off" aria-controls="search-results" aria-expanded="false">
+          <ul id="search-results" class="search-results" hidden></ul>
+        </li>
         <li class="nav-group">
           <ul>
             <li><a href="index.html">Portfolio</a></li>
@@ -156,6 +160,6 @@
     Source code licensed under <a href="https://opensource.org/license/mit" target="_blank" rel="noopener">MIT</a>.</p>
     <p>Copyright &copy; 2027 by Carlton Schuyler</p>
   </footer>
-  <script src="site.js?v=c522d4581c" defer></script>
+  <script src="site.js?v=c4206b72f0" defer></script>
 <script src="map.js?v=67e2382253" defer></script></body>
 </html>

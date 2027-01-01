@@ -15,10 +15,12 @@ import argparse
 import datetime as dt
 import filecmp
 import hashlib
+import json
 import re
 import shutil
 import sys
 import tempfile
+from html import unescape
 from pathlib import Path
 
 import markdown
@@ -89,7 +91,7 @@ def normalise_portfolio(data: dict) -> list[dict]:
             raise BuildError(f"portfolio.yaml: {p['slug']!r} image not found: static/{p['image']}")
         for key, default in (("stack", []), ("facets", []), ("url", None), ("demo", None),
                              ("repo", None), ("guest", None), ("image", None), ("dot", None),
-                             ("draft", False)):
+                             ("draft", False), ("keywords", [])):
             p.setdefault(key, default)
     return projects
 
@@ -104,7 +106,7 @@ def normalise_themes(data: dict, projects: list[dict]) -> list[dict]:
         if t["slug"] in seen:
             raise BuildError(f"portfolio.yaml: duplicate theme {t['slug']!r}")
         seen.add(t["slug"])
-        themes.append({"outro": None, **t, "projects": []})
+        themes.append({"keywords": [], "outro": None, **t, "projects": []})
     by_slug = {t["slug"]: t for t in themes}
     for p in projects:
         if p.get("theme") not in by_slug:
@@ -210,6 +212,37 @@ def normalise_tour(data: dict, project_map: dict) -> dict:
                       "links": node["links"]})
     return {"title": data["title"], "intro": data["intro"], "steps": steps,
             "outro": data.get("outro"), "draft": bool(data.get("draft"))}
+
+
+def plain(html_text: str) -> str:
+    """Rendered Markdown as plain text, for the search index."""
+    return " ".join(unescape(re.sub(r"<[^>]+>", " ", html_text)).split())
+
+
+def search_index(themes: list[dict], project_map: dict, facets: dict) -> list[dict]:
+    """What the site's search box searches: each section (its bold names, e.g. the tools it
+    lists, count as keywords), each card, and each map node without a card."""
+    docs = []
+    for t in themes:
+        docs.append({"id": f"section:{t['slug']}", "title": t["title"], "kind": "Section",
+                     "url": f"index.html#{t['slug']}", "repo": "",
+                     "keywords": " ".join(t["keywords"] + re.findall(r"\*\*([^*]+)\*\*", t["intro"])),
+                     "dek": "", "text": plain(md_block(t["intro"]))})
+        for p in t["projects"]:
+            repo = p["repo"].rstrip("/").rsplit("/", 1)[-1] if p["repo"] else ""
+            docs.append({"id": f"app:{p['slug']}", "title": p["name"], "kind": "App",
+                         "url": f"index.html#{p['slug']}", "repo": repo,
+                         "keywords": " ".join(p["stack"] + [facets[f] for f in p["facets"]]
+                                              + p["keywords"]),
+                         "dek": plain(md_inline(p["tagline"])),
+                         "text": plain(md_inline(p["summary"]))})
+    for n in project_map["nodes"]:
+        if not n["ready"]:
+            docs.append({"id": f"map:{n['slug']}", "title": n["name"], "kind": "On the map",
+                         "url": f"map.html#{n['slug']}", "repo": "", "keywords": " ".join(n["stack"]),
+                         "dek": plain(md_inline(n["tagline"])),
+                         "text": plain(md_inline(n["summary"]))})
+    return docs
 
 
 def map_json(m: dict) -> dict:
@@ -371,8 +404,11 @@ def build(out: Path, release: bool = False) -> None:
             **common, page="cv", cv=cv, title=CV_TITLE, description=CV_DESCRIPTION,
             fragment=Markup((CV_SET / cv["fragment"]).read_text(encoding="utf-8")))
         shutil.copyfile(CV_SET / cv["pdf"], out / cv["pdf"])
-    for name, html in pages.items():
-        (out / name).write_text(html, encoding="utf-8")
+    for name, page_html in pages.items():
+        (out / name).write_text(page_html, encoding="utf-8")
+    (out / "search-index.json").write_text(
+        json.dumps(search_index(themes, project_map, facets), ensure_ascii=False),
+        encoding="utf-8")
 
 
 def same_tree(a: Path, b: Path) -> bool:

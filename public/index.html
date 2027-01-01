@@ -12,7 +12,7 @@
   <link rel="icon" href="favicon.ico?v=12c78b95ad" sizes="16x16 32x32 48x48">
   <link rel="icon" href="favicon-32.png?v=09c849c8a5" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=de8908de7e">
-  <link rel="stylesheet" href="site.css?v=4edd042551">
+  <link rel="stylesheet" href="site.css?v=053d250829">
 </head>
 <body class="page-portfolio">
   <a class="skip" href="#main">Skip to content</a>
@@ -21,6 +21,10 @@
       <a class="brand" href="index.html">Carl Schuyler</a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
       <ul id="nav-links" class="nav-links">
+        <li class="nav-search" data-search data-index="search-index.json" data-lib="vendor/minisearch.js?v=5011ca34b8" hidden>
+          <input type="search" placeholder="Search apps, repos, tools" aria-label="Search this site" autocomplete="off" aria-controls="search-results" aria-expanded="false">
+          <ul id="search-results" class="search-results" hidden></ul>
+        </li>
         <li class="nav-group">
           <ul>
             <li><a href="index.html" aria-current="page">Portfolio</a></li>
@@ -161,6 +165,14 @@ GPU, where I do some batch crunching as scheduled jobs for my production apps; I
 <p>All the above means there is a BIT of synchronization that needs doing to keep everything up
 to date and working well together. I&rsquo;ve built a set of tools over the years to set up new
 workstations and keep everything in sync.</p>
+<h3>Code quality</h3>
+<ul>
+<li><strong>code-quality</strong>: a report on a source tree: size per language, complexity and
+maintainability, function length, duplicated blocks, lint and tests. It saves the
+numbers, so I can compare before and after a refactor.</li>
+<li><strong>bash-cc</strong>: cyclomatic complexity for bash scripts, by McCabe&rsquo;s method, since no
+mature tool does it for shell.</li>
+</ul>
 <h3>Development practices for my pet projects</h3>
 <p>Head on over to <a href="map.html#distillations">Distillations</a> if you&rsquo;re interested in how the
 various pet projects I work on have dovetailed into a distillation of software
@@ -185,11 +197,6 @@ line and a desktop notification.</li>
 <li><strong>publish-snapshot</strong>: publishes a commit of a private repo to its public copy as one
 new commit, minus excluded files and none of the private history. It scans for secrets
 first and never force-pushes.</li>
-<li><strong>code-quality</strong>: a report on a source tree: size per language, complexity and
-maintainability, function length, duplicated blocks, lint and tests. It saves the
-numbers, so I can compare before and after a refactor.</li>
-<li><strong>bash-cc</strong>: cyclomatic complexity for bash scripts, by McCabe&rsquo;s method, since no
-mature tool does it for shell.</li>
 </ul>
 <h3>Machine configuration</h3>
 <ul>
@@ -252,6 +259,6 @@ pattern matched on which page.</li>
     Source code licensed under <a href="https://opensource.org/license/mit" target="_blank" rel="noopener">MIT</a>.</p>
     <p>Copyright &copy; 2027 by Carlton Schuyler</p>
   </footer>
-  <script src="site.js?v=c522d4581c" defer></script>
+  <script src="site.js?v=c4206b72f0" defer></script>
 </body>
 </html>

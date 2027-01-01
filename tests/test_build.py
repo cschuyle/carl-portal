@@ -1,4 +1,5 @@
 import importlib.util
+import json
 import re
 from pathlib import Path
 
@@ -95,7 +96,7 @@ def test_portfolio_page(tmp_path):
     assert 'href="go/rovester"' in page
     assert '<section class="mag-theme" id="collector" data-tab-panel>' in page
     # One tab per section, in order.
-    tabs = re.search(r'<nav class="tabs"[^>]*>(.*?)</nav>', page, re.S).group(1)
+    tabs = re.search(r'<nav class="tabs"[^>]*>(.*?)</nav>', page, re.DOTALL).group(1)
     assert re.findall(r'href="#([^"]+)"', tabs) == re.findall(r'<section class="mag-theme" id="([^"]+)"', page)
     assert page.index('id="collector"') < page.index('id="le-petit-prince"') < page.index('id="practical"')
     # A theme's outro comes after its cards.
@@ -302,3 +303,16 @@ def test_guest_link_reads_try_the_demo_for_demos():
     card = {"guest": "go/a", "url": None, "demo": None, "repo": None}
     assert build.card_links({**card, "status": "demo"})[0]["text"] == "Try the Demo"
     assert build.card_links({**card, "status": "live"})[0]["text"] == "Try it as a guest"
+
+
+def test_search_index(tmp_path):
+    out = tmp_path / "public"
+    build.build(out)
+    docs = {d["id"]: d for d in json.loads((out / "search-index.json").read_text())}
+    snooze = docs["app:snooze-news"]
+    assert snooze["url"] == "index.html#snooze-news"
+    assert snooze["repo"] == "pnit" and "spaCy" in snooze["keywords"]
+    assert "<" not in snooze["text"]
+    # A section's bold names are keywords: the tools listed in the operational toolkit.
+    assert "ici" in docs["section:operations"]["keywords"].split()
+    assert all(d["url"].startswith(("index.html#", "map.html#")) for d in docs.values())
