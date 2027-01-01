@@ -26,9 +26,16 @@ themes:
   - slug: collector
     title: "Moocho.me: A Sovereign Data Heap"
     intro: >-
-      I collect things: books in translation, lists of films and music. It's fine to use apps that keep my data in the cloud, but I need a central 
-      place to navigate and process it holistically. And, experiment on it! Moocho.me is the pool of data and the tools to manage it; 
-      I've built a number of apps which collaborate with Moocho.me. These apps are constantly in flux.
+      Moocho.me was born because I collect things: books in translation, lists of films and
+      music, places I've been, the news of the day, recipes. It's fine to use apps that keep my
+      data in the cloud, but I need a central place to navigate and process it holistically. And
+      experiment on it! Moocho.me is the pool of data and the tools to manage it. It keeps my
+      collections in order, storing the data in a hybrid document/graph structure. I've built a
+      number of apps that work with Moocho.me, letting me (and you) browse, slice and dice the
+      data in sundry nifty ways. These apps tend to have a lifecycle in which they're born into
+      chaos, spend their childhood in constant flux, have a very active adolescence, and then
+      settle into adulthood as heavily used tools and toys. Some have passed away, alas, and are
+      mentioned only in historical notes.
 
   - slug: world-citizen
     title: World Citizen
@@ -204,7 +211,7 @@ projects:
     name: brdzai
     tagline: Ask what's in Moocho, in plain words.
     summary: >-
-      A chat-style finder for my films, books, and whatever else I decide to throw in there. Ask for a title or a series ("the James Bond movies") and brdzai answers with cards: whether I have it and where (which shelf, which
+      A chat-style finder for my films, books, and whatever else I decide to throw in there (recipes, for instance: yum!). Ask for a title or a series ("the James Bond movies") and brdzai answers with cards: whether I have it and where (which shelf, which
       store), whether it's on a wish list, and a poster. What it doesn't know it looks up online, and
       offers to add to a wish list. Its catalog comes from Morsor's lists, and you sign in with the
       same account.
