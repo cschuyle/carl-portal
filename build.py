@@ -20,6 +20,7 @@ import re
 import shutil
 import sys
 import tempfile
+import unicodedata
 from html import unescape
 from pathlib import Path
 
@@ -216,7 +217,50 @@ def normalise_tour(data: dict, project_map: dict) -> dict:
 
 def plain(html_text: str) -> str:
     """Rendered Markdown as plain text, for the search index."""
-    return " ".join(unescape(re.sub(r"<[^>]+>", " ", html_text)).split())
+    text = " ".join(unescape(re.sub(r"<[^>]+>", " ", html_text)).split())
+    return re.sub(r" ([,.;:!?)])", r"\1", text)  # no space where a closing tag was
+
+
+HEADING = re.compile(r"<h([1-6])([^>]*)>(.*?)</h\1>", re.DOTALL)
+
+
+def add_heading_ids(html_text: str) -> str:
+    """Give each h2 and h3 without an id one made from its text, so it can be linked to."""
+    seen: set[str] = set(re.findall(r'\bid="([^"]+)"', html_text))
+
+    def one(m: re.Match) -> str:
+        level, attrs, inner = m.groups()
+        if level not in "23" or "id=" in attrs:
+            return m.group(0)
+        ascii_text = unicodedata.normalize("NFKD", plain(inner)).encode("ascii", "ignore").decode()
+        base = re.sub(r"[^a-z0-9]+", "-", ascii_text.lower()).strip("-") or "section"
+        slug, n = base, 2
+        while slug in seen:
+            slug, n = f"{base}-{n}", n + 1
+        seen.add(slug)
+        return f'<h{level}{attrs} id="{slug}">{inner}</h{level}>'
+
+    return HEADING.sub(one, html_text)
+
+
+def page_sections(html_text: str, page: str, kind: str, levels: str) -> list[dict]:
+    """Search entries for a page of prose: one per heading at `levels` that has an id, holding
+    the text up to the next such heading. Each names the heading above it as its context."""
+    heads = [m for m in HEADING.finditer(html_text)
+             if m.group(1) in levels and re.search(r'\bid="', m.group(2))]
+    docs, parent = [], ""
+    for i, m in enumerate(heads):
+        level, attrs, inner = m.groups()
+        slug = re.search(r'\bid="([^"]+)"', attrs).group(1)
+        title = plain(inner)
+        if level == levels[0]:
+            parent = title
+        end = heads[i + 1].start() if i + 1 < len(heads) else len(html_text)
+        docs.append({"id": f"{page}#{slug}", "title": title, "kind": kind,
+                     "url": f"{page}#{slug}", "repo": "", "keywords": "",
+                     "dek": parent if parent != title else "",
+                     "text": plain(html_text[m.end():end])})
+    return docs
 
 
 def search_index(themes: list[dict], project_map: dict, facets: dict) -> list[dict]:
@@ -226,8 +270,9 @@ def search_index(themes: list[dict], project_map: dict, facets: dict) -> list[di
     for t in themes:
         docs.append({"id": f"section:{t['slug']}", "title": t["title"], "kind": "Section",
                      "url": f"index.html#{t['slug']}", "repo": "",
-                     "keywords": " ".join(t["keywords"] + re.findall(r"\*\*([^*]+)\*\*", t["intro"])),
-                     "dek": "", "text": plain(md_block(t["intro"]))})
+                     "keywords": " ".join(t["keywords"] + re.findall(
+                         r"\*\*([^*]+)\*\*", t["intro"] + (t["outro"] or ""))),
+                     "dek": "", "text": plain(md_block(t["intro"] + "\n\n" + (t["outro"] or "")))})
         for p in t["projects"]:
             repo = p["repo"].rstrip("/").rsplit("/", 1)[-1] if p["repo"] else ""
             docs.append({"id": f"app:{p['slug']}", "title": p["name"], "kind": "App",
@@ -285,6 +330,7 @@ CV_VERSIONS = {
                                      ("languages", "aspirations")),
     "full-cv": ("full-cv.html", None),
 }
+CV_FULL = "full-cv"  # the version the site search indexes: it has everything
 CV_FILES = [f"{name}.{ext}" for name in CV_VERSIONS for ext in ("html", "pdf")]
 FORBIDDEN_HTML = re.compile(r"<\s*(script|style)\b", re.IGNORECASE)
 
@@ -402,12 +448,17 @@ def build(out: Path, release: bool = False) -> None:
     for cv in cv_pages(facets):
         pages[cv["page"]] = env.get_template("cv.html").render(
             **common, page="cv", cv=cv, title=CV_TITLE, description=CV_DESCRIPTION,
-            fragment=Markup((CV_SET / cv["fragment"]).read_text(encoding="utf-8")))
+            fragment=Markup(add_heading_ids((CV_SET / cv["fragment"]).read_text(encoding="utf-8"))))
         shutil.copyfile(CV_SET / cv["pdf"], out / cv["pdf"])
     for name, page_html in pages.items():
         (out / name).write_text(page_html, encoding="utf-8")
     (out / "search-index.json").write_text(
-        json.dumps(search_index(themes, project_map, facets), ensure_ascii=False),
+        json.dumps(search_index(themes, project_map, facets)
+                   + page_sections(home_html, "about.html", "About me", "12")
+                   + page_sections(add_heading_ids(
+                       (CV_SET / f"{CV_FULL}.html").read_text(encoding="utf-8")),
+                       CV_VERSIONS[CV_FULL][0], "Resume", "23"),
+                   ensure_ascii=False),
         encoding="utf-8")
 
 

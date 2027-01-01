@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Local dev: build the site, serve public/ over HTTP, rebuild when sources change.
-# Refresh the browser to see changes. A failed build stops it, with an error exit.
+# Open pages reload themselves after each rebuild. A failed build stops it, with an error exit.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")" && pwd)"
@@ -35,7 +35,7 @@ trap cleanup EXIT
 
 build
 # Serve from a stable directory: build.py replaces public/ on every run.
-python3 -m http.server "$PORT" --bind 127.0.0.1 --directory "$ROOT" >/dev/null 2>&1 &
+python3 scripts/dev-server.py --port "$PORT" >/dev/null 2>&1 &
 
 echo "Serving: http://127.0.0.1:${PORT}/public/index.html"
 echo "         http://127.0.0.1:${PORT}/public/cv.html"

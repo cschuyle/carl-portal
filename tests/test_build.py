@@ -315,4 +315,24 @@ def test_search_index(tmp_path):
     assert "<" not in snooze["text"]
     # A section's bold names are keywords: the tools listed in the operational toolkit.
     assert "ici" in docs["section:operations"]["keywords"].split()
-    assert all(d["url"].startswith(("index.html#", "map.html#")) for d in docs.values())
+    pages = ("index.html#", "map.html#", "about.html#", "full-cv.html#")
+    assert all(d["url"].startswith(pages) for d in docs.values())
+
+
+def test_search_index_has_about_and_resume_sections(tmp_path):
+    out = tmp_path / "public"
+    build.build(out)
+    docs = json.loads((out / "search-index.json").read_text())
+    about = [d for d in docs if d["kind"] == "About me"]
+    resume = [d for d in docs if d["kind"] == "Resume"]
+    assert about and resume
+    # Each resume entry links to a heading that exists on the page.
+    cv = (out / "full-cv.html").read_text()
+    for d in resume:
+        assert d["url"].startswith("full-cv.html#") and f'id="{d["url"].split("#")[1]}"' in cv
+
+
+def test_add_heading_ids_unique_and_keeps_existing():
+    html = '<h2>Skills</h2><h3><strong>Dev</strong>, Acme</h3><h2>Skills</h2><h2 id="x">X</h2>'
+    assert re.findall(r'id="([^"]+)"', build.add_heading_ids(html)) == [
+        "skills", "dev-acme", "skills-2", "x"]

@@ -18,7 +18,7 @@ test:
 	node --test tests/*.test.js
 
 lint:
-	uvx ruff check build.py tests scripts/fetch-cv.py scripts/publish-cv.py
+	uvx ruff check build.py tests scripts/fetch-cv.py scripts/publish-cv.py scripts/dev-server.py
 
 # The CV's versions (docs/cv-for-this-site.md), into data/cv/: from a published set (URL=<its URL>)
 # or a folder (FROM=<folder>)

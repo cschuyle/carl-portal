@@ -23,6 +23,7 @@
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
       <ul id="nav-links" class="nav-links">
         <li class="nav-search" data-search data-index="{{ root }}search-index.json" data-lib="{{ root }}{{ "vendor/minisearch.js" | asset }}" hidden>
+          <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
           <input type="search" placeholder="Search apps, repos, tools" aria-label="Search this site" autocomplete="off" aria-controls="search-results" aria-expanded="false">
           <ul id="search-results" class="search-results" hidden></ul>
         </li>

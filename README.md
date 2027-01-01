@@ -23,7 +23,7 @@ Static site built by `build.py` (Python, Jinja2, Markdown, YAML) into `public/`.
 ## Development
 
 ```
-make dev       # ./run-dev.sh: build, serve http://127.0.0.1:8765/public/, rebuild on change
+make dev       # ./run-dev.sh: build, serve http://127.0.0.1:8765/public/, rebuild and reload on change
 make build     # uv run build.py
 make check     # fail if public/ is stale
 make test      # unit tests (pytest, and Node for functions/ and lib/)

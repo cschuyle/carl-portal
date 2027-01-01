@@ -45,27 +45,33 @@ themes:
       ### Platforms
 
       I develop on a variety of hardware, and I travel between a few locations. 
+
       - I haul around a MacBook Air, and have a couple of ancient
       Macs. Remember the cylindrical Mac Pro, otherwise affectionately
       known as the "trash can"? Yeah, I have one, but it's so old that I've given up on macOS and
       run Linux on it instead (Mint at the moment). The other is an Intel Mac Mini, but Homebrew (my preferred package manager)
       ditched Intel a while ago, so on that one I use MacPorts. 
+
       - I have an Intel NUC with a hefty
-      GPU, where I do some batch crunching as scheduled jobs for my production apps; I prefer to use WSL for that.
+      GPU, where I do image and photo stuff, and some batch crunching which does ML, as scheduled jobs for my production apps; 
+      I use WSL for that at the moment but will probably switch to booting it into Linux, as I don't really have a need for Windows.
+
       - And finally, I use a Synology NAS to store digital media, host a Plex server, and orchestrate backups.
 
       I use zsh and Oh My Zsh at the moment as my shell setup.
 
-      All the above means there is a BIT of synchronization that needs doing to keep everything up
+      All the above means there is a _bit_ of synchronization that needs doing to keep everything up
       to date and working well together. I've built a set of tools over the years to set up new
-      workstations and keep everything in sync.
+      workstations and keep everything in sync (the two *machine-setup* repos).
 
       ### Code quality
 
-      - **code-quality**: a report on a source tree: size per language, complexity and
+      I've built a couple scripts that I use to keep me honest regarding code quality. I like to test my LLM companions' code quality, too.
+
+      - **code-quality** <span class="badge badge-soon">soon</span>: a report on a source tree: size per language, complexity and
       maintainability, function length, duplicated blocks, lint and tests. It saves the
       numbers, so I can compare before and after a refactor.
-      - **bash-cc**: cyclomatic complexity for bash scripts, by McCabe's method, since no
+      - **bash-cc** <span class="badge badge-soon">soon</span>: cyclomatic complexity for bash scripts, by McCabe's method, since no
       mature tool does it for shell.
 
       ### Development practices for my pet projects
@@ -92,47 +98,52 @@ themes:
 
       ### Software management
 
-      - **ici**: builds and deploys a project from my own machine, as the project's config
+      - **ici** <span class="badge badge-soon">soon</span>: builds and deploys a project from my own machine, as the project's config
       says: git checks, tests, image build and push, a release tag, and optionally a Render
       deploy, waiting until it's live. Each step is timed, and the run ends with one summary
       line and a desktop notification.
-      - **publish-snapshot**: publishes a commit of a private repo to its public copy as one
+      - **publish-snapshot** <span class="badge badge-soon">soon</span>: publishes a commit of a private repo to its public copy as one
       new commit, minus excluded files and none of the private history. It scans for secrets
       first and never force-pushes.
 
       ### Machine configuration
 
-      - **machine-setup**: installs the command-line tools I want on a machine, by profile,
+      - **machine-setup** <span class="badge badge-soon">soon</span>: installs the command-line tools I want on a machine, by profile,
       and shows what's missing. It works with Homebrew, MacPorts, apt and Synology's Entware,
       logs every install, and never uninstalls anything.
-      - **gar**: audits a machine against its desired state: packages, secrets, environment,
+      - **gar** <span class="badge badge-soon">soon</span>: audits a machine against its desired state: packages, secrets, environment,
       apps, settings and repos. It offers to fix what it can, and asks first.
-      - **machine-rc**: my shell config, one set for Mac, Linux, WSL and Synology.
+      - **machine-rc** <span class="badge badge-soon">soon</span>: my shell config, one set for Mac, Linux, WSL and Synology. It loads
+      secrets into the environment from each platform's own store: the Keychain on a Mac,
+      `pass` on Linux.
+      - **config-get** <span class="badge badge-soon">soon</span>: how my scripts read a setting or secret, the same way on every
+      machine: from an environment variable if one is set (so secrets stay in the platform's
+      store), otherwise from a YAML or JSON file beside the script or in `~/.config`.
 
       ### File utilities
 
-      - **dus** / **space**: disk usage as a tree, siblings sorted by size, with scans cached
+      - **dus** / **space** <span class="badge badge-soon">soon</span>: disk usage as a tree, siblings sorted by size, with scans cached
       in SQLite.
-      - **ddf**: free space on each of my data directories, or on the machine's physical
+      - **ddf** <span class="badge badge-soon">soon</span>: free space on each of my data directories, or on the machine's physical
       volumes when none are configured.
-      - **tarsync**: file sync with `tar` over a pipe, local or remote. I wrote it in 2006
-      and still use it.
-      - **verify-exfat-filenames**: checks that every name under a folder can be stored on
+      - **tarsync** <span class="badge badge-soon">soon</span>: file sync with `tar` over a pipe, local or remote. I wrote it
+      because of Mac's unreliable SMB driver.
+      - **verify-exfat-filenames** <span class="badge badge-soon">soon</span>: checks that every name under a folder can be stored on
       exFAT before I copy it there, and fixes what it can.
-      - **spread-dir**: spreads a folder's entries across several disks by weight. Each name
+      - **spread-dir** <span class="badge badge-soon">soon</span>: spreads a folder's entries across several disks by weight. Each name
       is hashed, so the same name always lands on the same disk.
 
       ### Document and language utilities
 
-      - **pdfmultigrep**: searches PDFs for many patterns in one pass, reporting which
+      - **pdfmultigrep** <span class="badge badge-soon">soon</span>: searches PDFs for many patterns in one pass, reporting which
       pattern matched on which page.
-      - **flight-itinerary-formatter**: reformats flight itineraries.
-      - **stressian**: adds stress marks to Russian text.
+      - **flight-itinerary-formatter** <span class="badge badge-soon">soon</span>: reformats flight itineraries.
+      - **stressian** <span class="badge badge-soon">soon</span>: adds stress marks to Russian text.
 
       ### Text and utilities
 
-      - **mkpass**: generates passwords and passphrases.
-      - **brief-whois**: domain lookups via RDAP, one line per domain.
+      - **mkpass** <span class="badge badge-soon">soon</span>: generates passwords and passphrases.
+      - **brief-whois** <span class="badge badge-soon">soon</span>: domain lookups via RDAP, one line per domain.
       - A handful of small line filters, for splitting, unshuffling and trimming text.
 
   - slug: practical
@@ -142,12 +153,12 @@ themes:
     outro: >-
       Coming:
       <br/><br/>
-      **Gom Jobber**, gnfj's
+      **Gom Jobber** <span class="badge badge-soon">soon</span>, gnfj's
       companion for writing resumes and cover letters: gnfj aggregates and rates the job postings; 
       Gom Jobber helps collate and navigate the postings, and compose tailored resumes and customize cover 
       letters using your own voice.<br/><br/>The name is a nod to one of my alltime favorite books: Dune. 
       <br/><br/>
-      **Paydown Plan**, for monthly budgeting and long-term planning how to pay down debt (or grow your investments).
+      **Paydown Plan** <span class="badge badge-soon">soon</span>, for monthly budgeting and long-term planning how to pay down debt (or grow your investments).
       
 projects:
   - slug: snooze-news

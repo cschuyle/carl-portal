@@ -12,7 +12,7 @@
   <link rel="icon" href="favicon.ico?v=12c78b95ad" sizes="16x16 32x32 48x48">
   <link rel="icon" href="favicon-32.png?v=09c849c8a5" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=de8908de7e">
-  <link rel="stylesheet" href="site.css?v=053d250829">
+  <link rel="stylesheet" href="site.css?v=b9e29f40ec">
 </head>
 <body class="page-portfolio">
   <a class="skip" href="#main">Skip to content</a>
@@ -22,6 +22,7 @@
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
       <ul id="nav-links" class="nav-links">
         <li class="nav-search" data-search data-index="search-index.json" data-lib="vendor/minisearch.js?v=5011ca34b8" hidden>
+          <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
           <input type="search" placeholder="Search apps, repos, tools" aria-label="Search this site" autocomplete="off" aria-controls="search-results" aria-expanded="false">
           <ul id="search-results" class="search-results" hidden></ul>
         </li>
@@ -152,25 +153,35 @@
   <div class="mag-intro"><p>I work across several machines. My machine setup and shell configuration let me switch
 between them and feel at home on each.</p>
 <h3>Platforms</h3>
-<p>I develop on a variety of hardware, and I travel between a few locations. 
-- I haul around a MacBook Air, and have a couple of ancient
+<p>I develop on a variety of hardware, and I travel between a few locations. </p>
+<ul>
+<li>
+<p>I haul around a MacBook Air, and have a couple of ancient
 Macs. Remember the cylindrical Mac Pro, otherwise affectionately
 known as the &ldquo;trash can&rdquo;? Yeah, I have one, but it&rsquo;s so old that I&rsquo;ve given up on macOS and
 run Linux on it instead (Mint at the moment). The other is an Intel Mac Mini, but Homebrew (my preferred package manager)
-ditched Intel a while ago, so on that one I use MacPorts. 
-- I have an Intel NUC with a hefty
-GPU, where I do some batch crunching as scheduled jobs for my production apps; I prefer to use WSL for that.
-- And finally, I use a Synology NAS to store digital media, host a Plex server, and orchestrate backups.</p>
+ditched Intel a while ago, so on that one I use MacPorts. </p>
+</li>
+<li>
+<p>I have an Intel NUC with a hefty
+GPU, where I do image and photo stuff, and some batch crunching which does ML, as scheduled jobs for my production apps; 
+I use WSL for that at the moment but will probably switch to booting it into Linux, as I don&rsquo;t really have a need for Windows.</p>
+</li>
+<li>
+<p>And finally, I use a Synology NAS to store digital media, host a Plex server, and orchestrate backups.</p>
+</li>
+</ul>
 <p>I use zsh and Oh My Zsh at the moment as my shell setup.</p>
-<p>All the above means there is a BIT of synchronization that needs doing to keep everything up
+<p>All the above means there is a <em>bit</em> of synchronization that needs doing to keep everything up
 to date and working well together. I&rsquo;ve built a set of tools over the years to set up new
-workstations and keep everything in sync.</p>
+workstations and keep everything in sync (the two <em>machine-setup</em> repos).</p>
 <h3>Code quality</h3>
+<p>I&rsquo;ve built a couple scripts that I use to keep me honest regarding code quality. I like to test my LLM companions&rsquo; code quality, too.</p>
 <ul>
-<li><strong>code-quality</strong>: a report on a source tree: size per language, complexity and
+<li><strong>code-quality</strong> <span class="badge badge-soon">soon</span>: a report on a source tree: size per language, complexity and
 maintainability, function length, duplicated blocks, lint and tests. It saves the
 numbers, so I can compare before and after a refactor.</li>
-<li><strong>bash-cc</strong>: cyclomatic complexity for bash scripts, by McCabe&rsquo;s method, since no
+<li><strong>bash-cc</strong> <span class="badge badge-soon">soon</span>: cyclomatic complexity for bash scripts, by McCabe&rsquo;s method, since no
 mature tool does it for shell.</li>
 </ul>
 <h3>Development practices for my pet projects</h3>
@@ -190,47 +201,52 @@ little script that I use to visualize and dedup my files. Here&rsquo;s a pretty 
 <p><img alt="Disk usage of a folder of projects, as nested squares and as rings" src="img/projects/disk-usage.webp" /></p>
 <h3>Software management</h3>
 <ul>
-<li><strong>ici</strong>: builds and deploys a project from my own machine, as the project&rsquo;s config
+<li><strong>ici</strong> <span class="badge badge-soon">soon</span>: builds and deploys a project from my own machine, as the project&rsquo;s config
 says: git checks, tests, image build and push, a release tag, and optionally a Render
 deploy, waiting until it&rsquo;s live. Each step is timed, and the run ends with one summary
 line and a desktop notification.</li>
-<li><strong>publish-snapshot</strong>: publishes a commit of a private repo to its public copy as one
+<li><strong>publish-snapshot</strong> <span class="badge badge-soon">soon</span>: publishes a commit of a private repo to its public copy as one
 new commit, minus excluded files and none of the private history. It scans for secrets
 first and never force-pushes.</li>
 </ul>
 <h3>Machine configuration</h3>
 <ul>
-<li><strong>machine-setup</strong>: installs the command-line tools I want on a machine, by profile,
+<li><strong>machine-setup</strong> <span class="badge badge-soon">soon</span>: installs the command-line tools I want on a machine, by profile,
 and shows what&rsquo;s missing. It works with Homebrew, MacPorts, apt and Synology&rsquo;s Entware,
 logs every install, and never uninstalls anything.</li>
-<li><strong>gar</strong>: audits a machine against its desired state: packages, secrets, environment,
+<li><strong>gar</strong> <span class="badge badge-soon">soon</span>: audits a machine against its desired state: packages, secrets, environment,
 apps, settings and repos. It offers to fix what it can, and asks first.</li>
-<li><strong>machine-rc</strong>: my shell config, one set for Mac, Linux, WSL and Synology.</li>
+<li><strong>machine-rc</strong> <span class="badge badge-soon">soon</span>: my shell config, one set for Mac, Linux, WSL and Synology. It loads
+secrets into the environment from each platform&rsquo;s own store: the Keychain on a Mac,
+<code>pass</code> on Linux.</li>
+<li><strong>config-get</strong> <span class="badge badge-soon">soon</span>: how my scripts read a setting or secret, the same way on every
+machine: from an environment variable if one is set (so secrets stay in the platform&rsquo;s
+store), otherwise from a YAML or JSON file beside the script or in <code>~/.config</code>.</li>
 </ul>
 <h3>File utilities</h3>
 <ul>
-<li><strong>dus</strong> / <strong>space</strong>: disk usage as a tree, siblings sorted by size, with scans cached
+<li><strong>dus</strong> / <strong>space</strong> <span class="badge badge-soon">soon</span>: disk usage as a tree, siblings sorted by size, with scans cached
 in SQLite.</li>
-<li><strong>ddf</strong>: free space on each of my data directories, or on the machine&rsquo;s physical
+<li><strong>ddf</strong> <span class="badge badge-soon">soon</span>: free space on each of my data directories, or on the machine&rsquo;s physical
 volumes when none are configured.</li>
-<li><strong>tarsync</strong>: file sync with <code>tar</code> over a pipe, local or remote. I wrote it in 2006
-and still use it.</li>
-<li><strong>verify-exfat-filenames</strong>: checks that every name under a folder can be stored on
+<li><strong>tarsync</strong> <span class="badge badge-soon">soon</span>: file sync with <code>tar</code> over a pipe, local or remote. I wrote it
+because of Mac&rsquo;s unreliable SMB driver.</li>
+<li><strong>verify-exfat-filenames</strong> <span class="badge badge-soon">soon</span>: checks that every name under a folder can be stored on
 exFAT before I copy it there, and fixes what it can.</li>
-<li><strong>spread-dir</strong>: spreads a folder&rsquo;s entries across several disks by weight. Each name
+<li><strong>spread-dir</strong> <span class="badge badge-soon">soon</span>: spreads a folder&rsquo;s entries across several disks by weight. Each name
 is hashed, so the same name always lands on the same disk.</li>
 </ul>
 <h3>Document and language utilities</h3>
 <ul>
-<li><strong>pdfmultigrep</strong>: searches PDFs for many patterns in one pass, reporting which
+<li><strong>pdfmultigrep</strong> <span class="badge badge-soon">soon</span>: searches PDFs for many patterns in one pass, reporting which
 pattern matched on which page.</li>
-<li><strong>flight-itinerary-formatter</strong>: reformats flight itineraries.</li>
-<li><strong>stressian</strong>: adds stress marks to Russian text.</li>
+<li><strong>flight-itinerary-formatter</strong> <span class="badge badge-soon">soon</span>: reformats flight itineraries.</li>
+<li><strong>stressian</strong> <span class="badge badge-soon">soon</span>: adds stress marks to Russian text.</li>
 </ul>
 <h3>Text and utilities</h3>
 <ul>
-<li><strong>mkpass</strong>: generates passwords and passphrases.</li>
-<li><strong>brief-whois</strong>: domain lookups via RDAP, one line per domain.</li>
+<li><strong>mkpass</strong> <span class="badge badge-soon">soon</span>: generates passwords and passphrases.</li>
+<li><strong>brief-whois</strong> <span class="badge badge-soon">soon</span>: domain lookups via RDAP, one line per domain.</li>
 <li>A handful of small line filters, for splitting, unshuffling and trimming text.</li>
 </ul></div>
 </section>
@@ -249,7 +265,7 @@ pattern matched on which page.</li>
     <div class="card-links">
 <a class="btn btn-repo" href="https://github.com/carlschuyler/gnfj" target="_blank" rel="noopener"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>Source</a><a class="btn btn-primary" href="go/gnfj" target="_blank" rel="noopener">Try it as a guest</a>    </div>
   </article>
-  <div class="mag-outro"><p>Coming: <br/><br/> <strong>Gom Jobber</strong>, gnfj&rsquo;s companion for writing resumes and cover letters: gnfj aggregates and rates the job postings;  Gom Jobber helps collate and navigate the postings, and compose tailored resumes and customize cover  letters using your own voice.<br/><br/>The name is a nod to one of my alltime favorite books: Dune.  <br/><br/> <strong>Paydown Plan</strong>, for monthly budgeting and long-term planning how to pay down debt (or grow your investments).</p></div>
+  <div class="mag-outro"><p>Coming: <br/><br/> <strong>Gom Jobber</strong> <span class="badge badge-soon">soon</span>, gnfj&rsquo;s companion for writing resumes and cover letters: gnfj aggregates and rates the job postings;  Gom Jobber helps collate and navigate the postings, and compose tailored resumes and customize cover  letters using your own voice.<br/><br/>The name is a nod to one of my alltime favorite books: Dune.  <br/><br/> <strong>Paydown Plan</strong> <span class="badge badge-soon">soon</span>, for monthly budgeting and long-term planning how to pay down debt (or grow your investments).</p></div>
 </section>
 </div>
 </div>
@@ -259,6 +275,6 @@ pattern matched on which page.</li>
     Source code licensed under <a href="https://opensource.org/license/mit" target="_blank" rel="noopener">MIT</a>.</p>
     <p>Copyright &copy; 2027 by Carlton Schuyler</p>
   </footer>
-  <script src="site.js?v=c4206b72f0" defer></script>
+  <script src="site.js?v=b37f2e1642" defer></script>
 </body>
 </html>

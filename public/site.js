@@ -156,7 +156,7 @@
     }).then(function (docs) {
       engine = new MiniSearch({
         fields: ["title", "repo", "keywords", "dek", "text"],
-        storeFields: ["title", "kind", "url", "dek"],
+        storeFields: ["title", "kind", "url", "dek", "keywords", "text"],
         searchOptions: { boost: { title: 4, repo: 3, keywords: 2, dek: 1.5 }, prefix: true, fuzzy: 0.2 }
       });
       engine.addAll(docs);
@@ -176,12 +176,40 @@
     });
   }
 
+  // A stretch of the entry's text around the first word that matched, with matches marked.
+  // Falls back to the tagline when only the name or repo matched.
+  var AROUND = 70;
+  function snippet(h) {
+    var terms = h.terms.slice().sort(function (a, b) { return b.length - a.length; });
+    var sources = [h.text, h.dek, h.keywords];
+    for (var i = 0; i < sources.length; i++) {
+      var src = sources[i] || "", low = src.toLowerCase(), at = -1;
+      terms.forEach(function (t) { var j = low.indexOf(t); if (j >= 0 && (at < 0 || j < at)) at = j; });
+      if (at < 0) continue;
+      var start = Math.max(0, at - AROUND), end = Math.min(src.length, at + AROUND * 2);
+      if (start > 0) start = src.indexOf(" ", start) + 1 || start;
+      if (end < src.length) end = src.lastIndexOf(" ", end) > at ? src.lastIndexOf(" ", end) : end;
+      return (start > 0 ? "… " : "") + src.slice(start, end) + (end < src.length ? " …" : "");
+    }
+    return h.dek || "";
+  }
+
+  function highlight(el, str, terms) {
+    var re = new RegExp("(" + terms.map(function (t) {
+      return t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }).join("|") + ")", "ig");
+    str.split(re).forEach(function (part, i) {
+      if (i % 2) { var m = document.createElement("mark"); m.textContent = part; el.appendChild(m); }
+      else if (part) el.appendChild(document.createTextNode(part));
+    });
+  }
+
   function render() {
     var q = input.value.trim();
     list.textContent = "";
     sel = -1;
     if (!q || !engine) { close(); return; }
-    hits = engine.search(q).slice(0, 8);
+    hits = engine.search(q).slice(0, 20);
     if (!hits.length) {
       var none = document.createElement("li");
       none.className = "none";
@@ -193,9 +221,16 @@
       var a = document.createElement("a");
       a.href = box.dataset.index.replace(/search-index\.json$/, "") + h.url;
       a.textContent = h.title;
-      var small = document.createElement("small");
-      small.textContent = h.kind + (h.dek ? ": " + h.dek : "");
-      a.appendChild(small);
+      var kind = document.createElement("small");
+      kind.textContent = h.kind;
+      a.appendChild(kind);
+      var text = snippet(h);
+      if (text) {
+        var snip = document.createElement("span");
+        snip.className = "snippet";
+        highlight(snip, text, h.terms);
+        a.appendChild(snip);
+      }
       a.addEventListener("click", close);
       li.appendChild(a);
       list.appendChild(li);
