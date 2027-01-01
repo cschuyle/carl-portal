@@ -172,7 +172,57 @@ projects on this page.</p></div>
 <h3>Backups</h3>
 <p>I have a few tens of terabytes of data to back up. I use my Synology to do that. I have a
 little script that I use to visualize and dedup my files. Here&rsquo;s a pretty little screenshot:</p>
-<p><img alt="Disk usage of a folder of projects, as nested squares and as rings" src="img/projects/disk-usage.webp" /></p></div>
+<p><img alt="Disk usage of a folder of projects, as nested squares and as rings" src="img/projects/disk-usage.webp" /></p>
+<h3>Software management</h3>
+<ul>
+<li><strong>ici</strong>: builds and deploys a project from my own machine, as the project&rsquo;s config
+says: git checks, tests, image build and push, a release tag, and optionally a Render
+deploy, waiting until it&rsquo;s live. Each step is timed, and the run ends with one summary
+line and a desktop notification.</li>
+<li><strong>publish-snapshot</strong>: publishes a commit of a private repo to its public copy as one
+new commit, minus excluded files and none of the private history. It scans for secrets
+first and never force-pushes.</li>
+<li><strong>code-quality</strong>: a report on a source tree: size per language, complexity and
+maintainability, function length, duplicated blocks, lint and tests. It saves the
+numbers, so I can compare before and after a refactor.</li>
+<li><strong>bash-cc</strong>: cyclomatic complexity for bash scripts, by McCabe&rsquo;s method, since no
+mature tool does it for shell.</li>
+</ul>
+<h3>Machine configuration</h3>
+<ul>
+<li><strong>machine-setup</strong>: installs the command-line tools I want on a machine, by profile,
+and shows what&rsquo;s missing. It works with Homebrew, MacPorts, apt and Synology&rsquo;s Entware,
+logs every install, and never uninstalls anything.</li>
+<li><strong>gar</strong>: audits a machine against its desired state: packages, secrets, environment,
+apps, settings and repos. It offers to fix what it can, and asks first.</li>
+<li><strong>machine-rc</strong>: my shell config, one set for Mac, Linux, WSL and Synology.</li>
+</ul>
+<h3>File utilities</h3>
+<ul>
+<li><strong>dus</strong> / <strong>space</strong>: disk usage as a tree, siblings sorted by size, with scans cached
+in SQLite.</li>
+<li><strong>ddf</strong>: free space on each of my data directories, or on the machine&rsquo;s physical
+volumes when none are configured.</li>
+<li><strong>tarsync</strong>: file sync with <code>tar</code> over a pipe, local or remote. I wrote it in 2006
+and still use it.</li>
+<li><strong>verify-exfat-filenames</strong>: checks that every name under a folder can be stored on
+exFAT before I copy it there, and fixes what it can.</li>
+<li><strong>spread-dir</strong>: spreads a folder&rsquo;s entries across several disks by weight. Each name
+is hashed, so the same name always lands on the same disk.</li>
+</ul>
+<h3>Document and language utilities</h3>
+<ul>
+<li><strong>pdfmultigrep</strong>: searches PDFs for many patterns in one pass, reporting which
+pattern matched on which page.</li>
+<li><strong>flight-itinerary-formatter</strong>: reformats flight itineraries.</li>
+<li><strong>stressian</strong>: adds stress marks to Russian text.</li>
+</ul>
+<h3>Text and utilities</h3>
+<ul>
+<li><strong>mkpass</strong>: generates passwords and passphrases.</li>
+<li><strong>brief-whois</strong>: domain lookups via RDAP, one line per domain.</li>
+<li>A handful of small line filters, for splitting, unshuffling and trimming text.</li>
+</ul></div>
 </section>
 <section class="mag-theme" id="practical">
   <h2 class="mag-theme-title">Practical matters</h2>
@@ -197,7 +247,7 @@ little script that I use to visualize and dedup my files. Here&rsquo;s a pretty 
   <footer class="site-footer">
     <p>Content licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">Creative Commons BY-SA 4.0</a>.
     Source code licensed under <a href="https://opensource.org/license/mit" target="_blank" rel="noopener">MIT</a>.</p>
-    <p>Copyright &copy; 2026 by Carlton Schuyler</p>
+    <p>Copyright &copy; 2027 by Carlton Schuyler</p>
   </footer>
   <script src="site.js?v=ce05a79705" defer></script>
 </body>

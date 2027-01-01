@@ -80,6 +80,56 @@ themes:
 
       ![Disk usage of a folder of projects, as nested squares and as rings](img/projects/disk-usage.webp)
 
+      ### Software management
+
+      - **ici**: builds and deploys a project from my own machine, as the project's config
+      says: git checks, tests, image build and push, a release tag, and optionally a Render
+      deploy, waiting until it's live. Each step is timed, and the run ends with one summary
+      line and a desktop notification.
+      - **publish-snapshot**: publishes a commit of a private repo to its public copy as one
+      new commit, minus excluded files and none of the private history. It scans for secrets
+      first and never force-pushes.
+      - **code-quality**: a report on a source tree: size per language, complexity and
+      maintainability, function length, duplicated blocks, lint and tests. It saves the
+      numbers, so I can compare before and after a refactor.
+      - **bash-cc**: cyclomatic complexity for bash scripts, by McCabe's method, since no
+      mature tool does it for shell.
+
+      ### Machine configuration
+
+      - **machine-setup**: installs the command-line tools I want on a machine, by profile,
+      and shows what's missing. It works with Homebrew, MacPorts, apt and Synology's Entware,
+      logs every install, and never uninstalls anything.
+      - **gar**: audits a machine against its desired state: packages, secrets, environment,
+      apps, settings and repos. It offers to fix what it can, and asks first.
+      - **machine-rc**: my shell config, one set for Mac, Linux, WSL and Synology.
+
+      ### File utilities
+
+      - **dus** / **space**: disk usage as a tree, siblings sorted by size, with scans cached
+      in SQLite.
+      - **ddf**: free space on each of my data directories, or on the machine's physical
+      volumes when none are configured.
+      - **tarsync**: file sync with `tar` over a pipe, local or remote. I wrote it in 2006
+      and still use it.
+      - **verify-exfat-filenames**: checks that every name under a folder can be stored on
+      exFAT before I copy it there, and fixes what it can.
+      - **spread-dir**: spreads a folder's entries across several disks by weight. Each name
+      is hashed, so the same name always lands on the same disk.
+
+      ### Document and language utilities
+
+      - **pdfmultigrep**: searches PDFs for many patterns in one pass, reporting which
+      pattern matched on which page.
+      - **flight-itinerary-formatter**: reformats flight itineraries.
+      - **stressian**: adds stress marks to Russian text.
+
+      ### Text and utilities
+
+      - **mkpass**: generates passwords and passphrases.
+      - **brief-whois**: domain lookups via RDAP, one line per domain.
+      - A handful of small line filters, for splitting, unshuffling and trimming text.
+
   - slug: practical
     title: Practical matters
     intro: >-
