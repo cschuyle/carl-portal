@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% block meta %}<meta name="description" content="{{ meta.description }}">{% endblock %}
-{% block title %}{{ meta.title }}{% endblock %}
+{# head_title: the tab and search-result title; title: the heading on the page #}
+{% block title %}{{ meta.head_title or meta.title }}{% endblock %}
 {% block content %}
 <div class="with-toc">
   <nav class="toc" aria-label="On this page">

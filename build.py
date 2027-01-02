@@ -337,7 +337,13 @@ def find_drafts(obj, path: str = "") -> list[str]:
 
 # --- The CV --------------------------------------------------------------------
 
-CV_TITLE = "Carlton Schuyler"
+CV_TITLES = {  # each version's tab title
+    "resume": "Resume · Carlton Schuyler",
+    "resume-languages": "Resume, with Languages · Carlton Schuyler",
+    "resume-aspirations": "Resume, with Aspirations · Carlton Schuyler",
+    "resume-languages-aspirations": "Resume, with Languages and Aspirations · Carlton Schuyler",
+    "full-cv": "Full CV · Carlton Schuyler",
+}
 CV_DESCRIPTION = "Professional experience, education, and skills"
 # The resume page's toggles (labels from facets.yaml), and the versions: name -> (its page, the
 # toggles it has on; None for the full CV, which has none). Each version is <name>.html (an HTML
@@ -469,7 +475,7 @@ def build(out: Path, release: bool = False) -> None:
     }
     for cv in cv_pages(facets):
         pages[cv["page"]] = env.get_template("cv.html").render(
-            **common, page="cv", canonical=page_url(cv["page"]), cv=cv, title=CV_TITLE, description=CV_DESCRIPTION,
+            **common, page="cv", canonical=page_url(cv["page"]), cv=cv, title=CV_TITLES[cv["fragment"].removesuffix(".html")], description=CV_DESCRIPTION,
             fragment=Markup(add_heading_ids((CV_SET / cv["fragment"]).read_text(encoding="utf-8"))))
         shutil.copyfile(CV_SET / cv["pdf"], out / cv["pdf"])
     for name, page_html in pages.items():

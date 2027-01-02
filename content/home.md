@@ -1,7 +1,8 @@
 ---
 title: "Hi from Carl"
+head_title: "About Carlton (Carl) Schuyler · Software Engineer"
 author: "Carlton Schuyler"
-description: "A Portal to Online Me"
+description: "Software Craftsman: backend, search, data and AI-assisted development. Also a polyglot, expatriate, traveler and collector of Le Petit Prince."
 ---
 
 I've created this portal in the hopes that I (or you!) can find pretty much all

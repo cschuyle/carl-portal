@@ -371,3 +371,12 @@ def test_about_has_one_h1(tmp_path):
     out = tmp_path / "public"
     build.build(out)
     assert (out / "about.html").read_text().count("<h1") == 1
+
+
+def test_every_cv_version_has_its_own_title(tmp_path):
+    assert set(build.CV_TITLES) == set(build.CV_VERSIONS)
+    out = tmp_path / "public"
+    build.build(out)
+    titles = {re.search(r"<title>(.*?)</title>", (out / page).read_text()).group(1)
+              for page, _ in build.CV_VERSIONS.values()}
+    assert len(titles) == len(build.CV_VERSIONS)
