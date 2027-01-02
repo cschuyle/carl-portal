@@ -453,7 +453,7 @@ def build(out: Path, release: bool = False) -> None:
             raise BuildError("release build has DRAFT/TODO content:\n  " + "\n  ".join(drafts))
 
     env = make_env()
-    common = {"year": dt.date.today().year, "root": ""}
+    common = {"year": dt.date.today().year, "root": "", "site": SITE}
 
     if out.exists():
         shutil.rmtree(out)

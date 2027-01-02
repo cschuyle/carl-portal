@@ -397,3 +397,19 @@ def test_structured_data(tmp_path):
     assert snooze["sameAs"] == "https://github.com/carlschuyler/pnit"
     assert all(a["url"].startswith("https://") for a in apps)
     assert jsonld("cv.html") is None
+
+
+def test_link_previews(tmp_path):
+    out = tmp_path / "public"
+    build.build(out)
+    assert (out / "img/share.png").exists()
+    for page in ("index.html", "about.html", "map.html", "tour.html", "cv.html"):
+        html = (out / page).read_text()
+        title = re.search(r"<title>(.*?)</title>", html).group(1)
+        desc = re.search(r'<meta name="description" content="(.*?)">', html).group(1)
+        assert desc and html.count('name="description"') == 1
+        assert f'<meta property="og:title" content="{title}">' in html
+        assert f'<meta property="og:description" content="{desc}">' in html
+        assert re.search(r'<meta property="og:image" content="https://carlschuyler.com/img/share\.png\?v=\w+">', html)
+        assert '<meta name="twitter:card" content="summary_large_image">' in html
+    assert '<meta property="og:url" content="https://carlschuyler.com/map.html">' in (out / "map.html").read_text()

@@ -33,6 +33,8 @@
   - History, reasoning, decisions ...
   - More screenshots
   - Roadmap
+- **The share image on About, clickable**: the link-preview image (`design/share-image/`),
+  shown on my bio page with its parts linked, e.g. each app icon to its card or demo.
 - **New theme: Polyglot and amateur linguist** (after morsor, brdzai and Rovester are open to
   guests): *The Little Prince* in translation, with its languages and dialects. The
   le-petit-prince card may move here from "A collector of lists and information".

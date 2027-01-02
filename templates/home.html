@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block meta %}<meta name="description" content="{{ meta.description }}">{% endblock %}
+{% block description %}{{ meta.description }}{% endblock %}
 {# head_title: the tab and search-result title; title: the heading on the page #}
 {% block title %}{{ meta.head_title or meta.title }}{% endblock %}
 {% block content %}

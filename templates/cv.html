@@ -1,8 +1,8 @@
 {% extends "base.html" %}
 {# One version of the CV (data/cv/<version>.html, an HTML fragment) and its PDF. #}
 {# Visible on the site, but kept out of search results (the PDFs: static/_headers). #}
-{% block meta %}<meta name="description" content="{{ description }}">
-  <meta name="robots" content="noindex">{% endblock %}
+{% block description %}{{ description }}{% endblock %}
+{% block meta %}<meta name="robots" content="noindex">{% endblock %}
 {% block title %}{{ title }}{% endblock %}
 {% block content %}
 <div class="cv-toolbar">
