@@ -363,8 +363,7 @@ def test_resume_kept_out_of_search(tmp_path):
         assert '<meta name="robots" content="noindex">' in (out / page).read_text()
     for name in build.CV_VERSIONS:
         assert f"/{name}.pdf\n  X-Robots-Tag: noindex" in headers
-    assert 'content="noindex">' not in (out / "index.html").read_text().replace(
-        "noindex, nofollow", "")  # only the site-wide block, for now
+    assert "noindex" not in (out / "index.html").read_text()
 
 
 def test_about_has_one_h1(tmp_path):
@@ -413,3 +412,15 @@ def test_link_previews(tmp_path):
         assert re.search(r'<meta property="og:image" content="https://carlschuyler.com/img/share\.png\?v=\w+">', html)
         assert '<meta name="twitter:card" content="summary_large_image">' in html
     assert '<meta property="og:url" content="https://carlschuyler.com/map.html">' in (out / "map.html").read_text()
+
+
+def test_open_to_crawlers(tmp_path):
+    out = tmp_path / "public"
+    build.build(out)
+    for page in ("index.html", "about.html", "map.html", "tour.html"):
+        assert "noindex" not in (out / page).read_text()
+    headers = (out / "_headers").read_text()
+    assert "/*\n  X-Robots-Tag" not in headers
+    robots = (out / "robots.txt").read_text()
+    assert "Disallow: /go/" in robots and "Disallow: /\n" not in robots
+    assert "Sitemap: https://carlschuyler.com/sitemap.xml" in robots

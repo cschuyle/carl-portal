@@ -1,3 +1,6 @@
-# Disallow all crawlers from fetching any URL on this site.
+# Crawl everything except the guest-demo links: each visit to /go/<app> starts a demo session.
+# The resume's pages are crawlable so their noindex tags are seen.
 User-agent: *
-Disallow: /
+Disallow: /go/
+
+Sitemap: https://carlschuyler.com/sitemap.xml

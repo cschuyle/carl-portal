@@ -1,7 +1,3 @@
-# Cloudflare Pages: enforce crawler policy at the edge (supplements meta + robots.txt)
-/*
-  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet, noimageindex
-
 # The resume is for visitors, not search results: its pages carry a noindex meta tag, and the
 # PDFs, which can't, get it here.
 /resume.pdf

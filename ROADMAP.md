@@ -1,8 +1,8 @@
 # Roadmap
 
-- **SEO for carlschuyler.com**: findable both by my name and by the apps' names. Opens to
-  crawlers after `HARDEN-BEFORE-PUBLICIZING.md` is done; the "soon" repos needn't wait.
-  The resume stays out of search results.
+- **SEO for carlschuyler.com**: findable both by my name and by the apps' names. Steps 1–8
+  done; the site is open to crawlers (this repo stays private, so the hardening checklist
+  doesn't gate it). The resume stays out of search results.
   1. One host: 301 carl-portal.pages.dev to carlschuyler.com, and `<link rel="canonical">` on
      every page (`/` for the portfolio, not `/index.html`).
   2. Lift the block: drop the noindex `X-Robots-Tag` (`static/_headers`) and robots meta tags
