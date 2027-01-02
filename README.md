@@ -44,7 +44,26 @@ content). Refuses uncommitted changes or a branch behind origin. Tags the commit
 (build command empty, build output directory `public`). `make hooks` installs a pre-commit hook
 that rejects commits while `public/` is stale.
 
-Cloudflare URL: https://carl-portal.pages.dev/
+Site: https://carlschuyler.com/ (the Pages project's own address, https://carl-portal.pages.dev/,
+redirects there).
+
+### One host: carl-portal.pages.dev redirects to carlschuyler.com
+
+So search engines see one copy of the site (the pages' canonical links name carlschuyler.com
+too). It's an account-level Bulk Redirect in Cloudflare, not part of this repo:
+
+1. Cloudflare dashboard, the account (not the zone) → **Bulk Redirects** → **Create Bulk
+   Redirect List**, content type Redirect. Its name takes letters, digits and underscores only
+   (e.g. `pages_dev_to_domain`). One entry:
+   - Source URL `carl-portal.pages.dev`, target URL `https://carlschuyler.com`, status **301**
+   - Ticked: **Preserve query string**, **Subpath matching**, **Preserve path suffix** (so
+     `/map.html#moocho` and `/go/brdzai` land on the same page)
+   - Not ticked: **Include subdomains**, so preview deployments
+     (`<hash>.carl-portal.pages.dev`) still work
+2. **Bulk Redirects** → **Create Bulk Redirect Rule** on that list, enabled. The rule's name is
+   only a label (hyphens are fine).
+3. Check: `curl -sI https://carl-portal.pages.dev/map.html | grep -iE '^(HTTP|location)'`
+   shows `301` and `location: https://carlschuyler.com/map.html`.
 
 ## GitHub org profile
 
