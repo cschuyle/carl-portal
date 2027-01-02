@@ -130,6 +130,8 @@ kbd { font-family: var(--mono); font-size: .9em; }
 .mag-intro h3 { font: 600 1.2rem/1.3 var(--sans); color: var(--h2); margin: 1.4rem 0 .5rem; }
 .mag-intro img { display: block; max-width: 100%; height: auto; border-radius: .5rem;
   border: 1px solid var(--border); }
+.mag-intro .app-icons { display: flex; flex-wrap: wrap; justify-content: center; gap: .9rem; margin: .2rem 0 1rem; }
+.mag-intro .app-icons img { width: 4.5rem; height: 4.5rem; border: 0; border-radius: 22.5%; }
 .mag-intro > p:first-child::first-letter { float: left; font-size: 3.4em; line-height: .85; margin: .08em .1em 0 0;
   color: var(--h2); font-weight: 600; }
 .mag-outro { padding-top: 1.5rem; border-top: 1px solid var(--border); }

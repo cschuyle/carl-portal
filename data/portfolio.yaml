@@ -42,6 +42,14 @@ themes:
       and then settle into adulthood as heavily used tools and toys.
       Some have passed away, alas, and are mentioned only in historical notes.
 
+      <div class="app-icons">
+      <a href="#snooze-news"><img src="img/apps/snooze-news.png" alt="Snooze News" title="Snooze News" width="180" height="180"></a>
+      <a href="#morsor"><img src="img/apps/morsor.png" alt="Morsor" title="Morsor" width="180" height="180"></a>
+      <a href="#brdzai"><img src="img/apps/brdzai.png" alt="brdzai" title="brdzai" width="180" height="180"></a>
+      <a href="#le-petit-prince"><img src="img/apps/le-petit-prince.png" alt="Le Petit Prince in Lots of Languages" title="Le Petit Prince in Lots of Languages" width="180" height="180"></a>
+      <a href="#rovester"><img src="img/apps/rovester.png" alt="Rovester" title="Rovester" width="180" height="180"></a>
+      </div>
+
   - slug: world-citizen
     title: World Citizen
     intro: >-
