@@ -70,3 +70,5 @@
   (`pg_dump`) and a tested restore are in place; then `pg_dump` and restore per app, with a
   short write freeze. Port Render-specific settings (e.g. gnfj's `FORWARDED_ALLOW_IPS`: behind
   Caddy, each app must trust its forwarded headers, as morsor had to) and custom domains.
+- **Add recipes**
+- **A demo of the brdzai terminal app** in a terminal emulator in the web page itself.
