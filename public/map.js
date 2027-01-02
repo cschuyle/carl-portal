@@ -271,7 +271,7 @@
     h += "<h2>" + nameHtml(n) + "</h2>";
     h += '<p class="card-tagline">' + n.tagline + "</p>";
     if (!n.ready) h += '<p class="map-soon">Not quite ready; stay tuned!</p>';
-    h += "<p>" + n.summary + "</p>";
+    h += n.summary;  // already paragraphs
     if (n.stack.length) {
       h += '<ul class="tags" aria-label="Built with">' + n.stack.map(function (t) {
         return "<li>" + esc(t) + "</li>";

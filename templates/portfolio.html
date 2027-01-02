@@ -41,7 +41,7 @@
     {% endif %}
     <h3 class="mag-title">{% if p.dot and p.name.endswith(".") %}{{ p.name[:-1] }}<span style="color: {{ p.dot }}">.</span>{% else %}{{ p.name }}{% endif %}{% if p.draft %} <span class="badge badge-draft">Draft</span>{% endif %}</h3>
     <p class="mag-dek">{{ p.tagline | mdi }}</p>
-    <p>{{ p.summary | mdi }}</p>
+    {{ p.summary | md }}
     {% if p.stack %}
     <ul class="tags" aria-label="Built with">
       {% for tag in p.stack %}<li>{{ tag }}</li>{% endfor %}

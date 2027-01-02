@@ -25,7 +25,7 @@
     <h2>{{ name_of(n) }}</h2>
     <p class="card-tagline">{{ n.tagline | mdi }}</p>
     {% if not n.ready %}<p><span class="badge">Not quite ready; stay tuned!</span></p>{% endif %}
-    <p>{{ n.summary | mdi }}</p>
+    {{ n.summary | md }}
     <ul>
       {% for li in project_map.links %}
       {% if li.from == n.slug %}<li>{{ li.label | capitalize }} <a href="#{{ li.to }}">{{ (project_map.nodes | selectattr("slug", "equalto", li.to) | first).name }}</a></li>{% endif %}

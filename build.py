@@ -280,20 +280,20 @@ def search_index(themes: list[dict], project_map: dict, facets: dict) -> list[di
                          "keywords": " ".join(p["stack"] + [facets[f] for f in p["facets"]]
                                               + p["keywords"]),
                          "dek": plain(md_inline(p["tagline"])),
-                         "text": plain(md_inline(p["summary"]))})
+                         "text": plain(md_block(p["summary"]))})
     for n in project_map["nodes"]:
         if not n["ready"]:
             docs.append({"id": f"map:{n['slug']}", "title": n["name"], "kind": "On the map",
                          "url": f"map.html#{n['slug']}", "repo": "", "keywords": " ".join(n["stack"]),
                          "dek": plain(md_inline(n["tagline"])),
-                         "text": plain(md_inline(n["summary"]))})
+                         "text": plain(md_block(n["summary"]))})
     return docs
 
 
 def map_json(m: dict) -> dict:
     """The map as the page's script reads it: Markdown rendered, image URLs versioned."""
     return {"nodes": [{**n, "tagline": str(md_inline(n["tagline"])),
-                       "summary": str(md_inline(n["summary"])),
+                       "summary": str(md_block(n["summary"])),
                        "image": asset(n["image"]) if n["image"] else None} for n in m["nodes"]],
             "links": m["links"]}
 
