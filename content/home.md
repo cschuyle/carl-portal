@@ -1,9 +1,11 @@
 ---
 title: "Hi from Carl"
-head_title: "About Carlton (Carl) Schuyler · Software Engineer"
+head_title: "Carlton Schuyler, or Carl Schuyler · Software Engineer"
 author: "Carlton Schuyler"
-description: "Software Craftsman: backend, search, data and AI-assisted development. Also a polyglot, expatriate, traveler and collector of Le Petit Prince."
+description: "Carlton Schuyler (Carl): software craftsman: backend, search, data and AI-assisted development. Also a polyglot, expatriate, traveler and collector of Le Petit Prince."
 ---
+
+I'm Carlton Schuyler; I answer to "Carl Schuyler" too.
 
 I've created this portal in the hopes that I (or you!) can find pretty much all
 the important stuff, and then some!

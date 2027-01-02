@@ -464,10 +464,12 @@ def build(out: Path, release: bool = False) -> None:
     home_html = md.convert(home_md)
     pages = {
         "about.html": env.get_template("home.html").render(
-            **common, page="about", canonical=page_url("about.html"), meta=home_meta, body=Markup(home_html),
+            **common, page="about", canonical=page_url("about.html"), jsonld=person_jsonld(),
+            meta=home_meta, body=Markup(home_html),
             toc=md.toc_tokens),
         "index.html": env.get_template("portfolio.html").render(
-            **common, page="portfolio", canonical=page_url("index.html"), themes=themes, facets=facets),
+            **common, page="portfolio", canonical=page_url("index.html"),
+            jsonld=portfolio_jsonld([p for t in themes for p in t["projects"]]), themes=themes, facets=facets),
         "map.html": env.get_template("map.html").render(
             **common, page="map", canonical=page_url("map.html"), project_map=project_map, map_data=map_json(project_map)),
         "tour.html": env.get_template("tour.html").render(
@@ -494,6 +496,36 @@ def build(out: Path, release: bool = False) -> None:
 def page_url(name: str) -> str:
     """A page's canonical URL: the portfolio is the site's root."""
     return f"{SITE}/" if name == "index.html" else f"{SITE}/{name}"
+
+
+PERSON = {  # schema.org: who the site is about, for search engines
+    "@type": "Person",
+    "name": "Carlton Schuyler",
+    "alternateName": "Carl Schuyler",
+    "jobTitle": "Software Engineer",
+    "url": f"{SITE}/",
+    "sameAs": ["https://github.com/carlschuyler", "https://linkedin.com/in/cschuyle"],
+}
+
+
+def person_jsonld() -> dict:
+    return {"@context": "https://schema.org", **PERSON}
+
+
+def portfolio_jsonld(projects: list[dict]) -> dict:
+    """The portfolio's cards as a schema.org list of applications, each by PERSON."""
+    items = []
+    for i, p in enumerate(projects, 1):
+        app = {"@type": "SoftwareApplication", "name": p["name"],
+               "description": plain(md_inline(p["tagline"])),
+               "url": p["url"] or f"{SITE}/#{p['slug']}",
+               "applicationCategory": "WebApplication", "operatingSystem": "Web",
+               "author": {"@type": "Person", "name": PERSON["name"], "url": PERSON["url"]}}
+        if p["repo"]:
+            app["sameAs"] = p["repo"]
+        items.append({"@type": "ListItem", "position": i, "item": app})
+    return {"@context": "https://schema.org", "@type": "ItemList",
+            "name": "Apps by Carlton Schuyler", "itemListElement": items}
 
 
 def sitemap_xml(names: list[str]) -> str:

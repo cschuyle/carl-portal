@@ -380,3 +380,20 @@ def test_every_cv_version_has_its_own_title(tmp_path):
     titles = {re.search(r"<title>(.*?)</title>", (out / page).read_text()).group(1)
               for page, _ in build.CV_VERSIONS.values()}
     assert len(titles) == len(build.CV_VERSIONS)
+
+
+def test_structured_data(tmp_path):
+    out = tmp_path / "public"
+    build.build(out)
+
+    def jsonld(page):
+        m = re.search(r'<script type="application/ld\+json">(.*?)</script>', (out / page).read_text())
+        return json.loads(m.group(1)) if m else None
+
+    person = jsonld("about.html")
+    assert person["@type"] == "Person" and person["name"] == "Carlton Schuyler"
+    apps = [i["item"] for i in jsonld("index.html")["itemListElement"]]
+    snooze = next(a for a in apps if a["name"] == "Snooze News")
+    assert snooze["sameAs"] == "https://github.com/carlschuyler/pnit"
+    assert all(a["url"].startswith("https://") for a in apps)
+    assert jsonld("cv.html") is None
