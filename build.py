@@ -110,6 +110,7 @@ def normalise_portfolio(data: dict) -> list[dict]:
                              ("repo", None), ("guest", None), ("image", None), ("dot", None),
                              ("draft", False), ("keywords", [])):
             p.setdefault(key, default)
+        p["guest_links"] = guest_links(p)
         p["name_html"] = name_html(p["name"], p["dot"])
         p["name"] = name_text(p["name"])
     return projects
@@ -135,12 +136,24 @@ def normalise_themes(data: dict, projects: list[dict]) -> list[dict]:
     return themes
 
 
-def card_links(p: dict) -> list[dict]:
-    """A card's outbound links, primary first, as on its portfolio card."""
-    links = []
+def guest_links(p: dict) -> list[dict]:
+    """A card's guest links, {text, href}: its one `guest` path, or its `guests` (each a label and
+    a path), for an app with more than one demo."""
+    guests = p.get("guests") or []
+    if guests and p["guest"]:
+        raise BuildError(f"portfolio.yaml: {p['slug']!r} has both 'guest' and 'guests'")
+    for i, g in enumerate(guests):
+        if not isinstance(g, dict) or not g.get("label") or not g.get("path"):
+            raise BuildError(f"portfolio.yaml: {p['slug']!r} guests[{i}] needs 'label' and 'path'")
     if p["guest"]:
         text = "Try the Demo" if p["status"] == "demo" else "Try it as a guest"
-        links.append({"text": text, "href": p["guest"]})
+        return [{"text": text, "href": p["guest"]}]
+    return [{"text": g["label"], "href": g["path"]} for g in guests]
+
+
+def card_links(p: dict) -> list[dict]:
+    """A card's outbound links, primary first, as on its portfolio card."""
+    links = list(p["guest_links"] if "guest_links" in p else guest_links(p))
     if p["url"]:
         links.append({"text": "Visit " + p["url"].replace("https://", ""), "href": p["url"]})
     if p["demo"]:

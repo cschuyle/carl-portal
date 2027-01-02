@@ -6,6 +6,7 @@ import { onRequestGet } from "../functions/go/snooze-news.js";
 import { onRequestGet as gnfj } from "../functions/go/gnfj.js";
 import { onRequestGet as morsor } from "../functions/go/morsor.js";
 import { onRequestGet as brdzai } from "../functions/go/brdzai.js";
+import { onRequestGet as brdzaiTerminal } from "../functions/go/brdzai-terminal.js";
 import { onRequestGet as rovester } from "../functions/go/rovester.js";
 
 test("token matches the contract's test vector", async () => {
@@ -76,6 +77,19 @@ test("brdzai route redirects to its demo with a link signed by morsor's guest ke
   assert.ok(exp > now + 60 && exp <= now + 300);
   assert.equal((await brdzai({ env: { MORSOR_GUEST_KEY: "s" } })).status, 503);
   assert.equal((await brdzai({ env: { BRDZAI_URL: "https://x" } })).status, 503);
+});
+
+test("brdzai terminal route redirects to its browser terminal with a link signed by morsor's guest key", async () => {
+  const r = await brdzaiTerminal({ env: { MORSOR_GUEST_KEY: "s", BRDZAI_TERMINAL_URL: " https://brdzai-term-demo.carlschuyler.com/ " } });
+  assert.equal(r.status, 302);
+  assert.equal(r.headers.get("Cache-Control"), "no-store");
+  const location = r.headers.get("Location");
+  assert.match(location, /^https:\/\/brdzai-term-demo\.carlschuyler\.com\/\?arg=[\w-]+\.[\w-]+$/);
+  const exp = JSON.parse(atob(location.split("arg=")[1].split(".")[0].replace(/-/g, "+").replace(/_/g, "/"))).exp;
+  const now = Math.floor(Date.now() / 1000);
+  assert.ok(exp > now + 60 && exp <= now + 300);
+  assert.equal((await brdzaiTerminal({ env: { MORSOR_GUEST_KEY: "s" } })).status, 503);
+  assert.equal((await brdzaiTerminal({ env: { BRDZAI_TERMINAL_URL: "https://x" } })).status, 503);
 });
 
 test("rovester route redirects to its demo with a link signed by the suite's key", async () => {

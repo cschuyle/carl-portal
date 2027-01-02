@@ -16,6 +16,8 @@
 #   demo     a demo instance          (optional)
 #   repo     public source repository (optional)
 #   guest    site path that signs a visitor in as a guest (optional)
+#   guests   instead of guest, for more than one demo: a list of {label, path} (the button's text
+#            and the site path), each its own button
 #   image    path under static/       (optional; 1200x750 WebP)
 #   keywords extra search terms       (optional; name, repo, stack and facets count already)
 #   facets   keys from facets.yaml
@@ -278,12 +280,17 @@ projects:
       app (Kotlin, compiled to a native binary with GraalVM), and native
       iPhone/iPad and Mac apps (SwiftUI).
 
-      The demo is the web app.
-      It runs on Morsor's made-up lists, and can't change them.
+      There are two demos: the web app, and the terminal app in a terminal
+      right in your browser.
+      Both run on Morsor's made-up lists, and can't change them.
     stack: [Kotlin, Ktor, Lucene, jOOQ, PostgreSQL, GraalVM Native Image, TypeScript, SwiftUI]
     facets: [data-search, backend]
     status: demo
-    guest: go/brdzai
+    guests:
+      - label: Try the Web App
+        path: go/brdzai
+      - label: Try the Terminal App
+        path: go/brdzai-terminal
     repo: https://github.com/carlschuyler/brdzai
 
   - slug: le-petit-prince

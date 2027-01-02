@@ -1,6 +1,6 @@
 # Guest demos server
 
-morsor, brdzai and Rovester demos on one VM: `compose.yaml` runs them behind Caddy, which
+morsor, brdzai (its web app and its terminal client) and Rovester demos on one VM: `compose.yaml` runs them behind Caddy, which
 routes by hostname and gets the HTTPS certificates. The demos keep everything in memory, so
 the server holds no data worth backing up: these files and `.env` are all there is.
 
@@ -8,6 +8,7 @@ the server holds no data worth backing up: these files and `.env` are all there 
 |----------------------------------|----------------|
 | `morsor-demo.carlschuyler.com`   | `morsor:8080`  |
 | `brdzai-demo.carlschuyler.com`   | `brdzai:8080`  |
+| `brdzai-term-demo.carlschuyler.com` | `brdzai-terminal:7681` (ttyd, from brdzai's image) |
 | `rovester-demo.carlschuyler.com` | `rovester:8000`|
 
 ## Setting up a server
@@ -44,17 +45,18 @@ the server holds no data worth backing up: these files and `.env` are all there 
    ```
 
    Without that: `ssh -i ~/.ssh/upcloud_ed25519 root@<IP>`.
-2. DNS, in the Cloudflare dashboard: **carlschuyler.com → DNS → Records → Add record**, three
+2. DNS, in the Cloudflare dashboard: **carlschuyler.com → DNS → Records → Add record**, four
    times:
 
    | Type | Name            | IPv4 address          | Proxy status              | TTL  |
    |------|-----------------|-----------------------|---------------------------|------|
    | A    | `morsor-demo`   | the VM's public IPv4  | **DNS only** (grey cloud) | Auto |
    | A    | `brdzai-demo`   | same                  | DNS only                  | Auto |
+   | A    | `brdzai-term-demo` | same               | DNS only                  | Auto |
    | A    | `rovester-demo` | same                  | DNS only                  | Auto |
 
    The IP: `upctl server show demos`, or the `HostName` in `~/.ssh/config`. Optionally the
-   same three names as `AAAA` records with the VM's public IPv6.
+   same four names as `AAAA` records with the VM's public IPv6.
 
    DNS only, so browsers reach the VM directly and Caddy gets its own certificates from
    Let's Encrypt. Proxied (orange cloud) would need SSL/TLS mode **Full (strict)** to avoid
@@ -63,7 +65,7 @@ the server holds no data worth backing up: these files and `.env` are all there 
    Check that the names resolve before starting Caddy (it needs them for its certificates):
 
    ```sh
-   dig +short morsor-demo.carlschuyler.com brdzai-demo.carlschuyler.com rovester-demo.carlschuyler.com
+   dig +short morsor-demo.carlschuyler.com brdzai-demo.carlschuyler.com brdzai-term-demo.carlschuyler.com rovester-demo.carlschuyler.com
    ```
 
    Each should print the VM's IP.
@@ -80,8 +82,8 @@ the server holds no data worth backing up: these files and `.env` are all there 
    `scp compose.yaml Caddyfile env.example demos:/opt/demos/`
 5. On the VM, in `/opt/demos`: `cp env.example .env`, fill it in, and if the images are
    private, `docker login` to their registry. Then `docker compose up -d`.
-6. Check each hostname in a browser, then point the site's `MORSOR_URL`, `BRDZAI_URL` and
-   `ROVESTER_URL` (Cloudflare Pages settings) at them.
+6. Check each hostname in a browser, then point the site's `MORSOR_URL`, `BRDZAI_URL`,
+   `BRDZAI_TERMINAL_URL` and `ROVESTER_URL` (Cloudflare Pages settings) at them.
 
 ### Redeploying latest demo app images
 

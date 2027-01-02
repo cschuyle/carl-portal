@@ -93,6 +93,7 @@ def test_portfolio_page(tmp_path):
     assert 'href="go/gnfj"' in page
     assert 'href="go/morsor"' in page
     assert 'href="go/brdzai"' in page
+    assert 'href="go/brdzai-terminal"' in page
     assert 'href="go/rovester"' in page
     assert '<section class="mag-theme" id="collector" data-tab-panel>' in page
     # One tab per section, in order.
@@ -303,6 +304,18 @@ def test_guest_link_reads_try_the_demo_for_demos():
     card = {"guest": "go/a", "url": None, "demo": None, "repo": None}
     assert build.card_links({**card, "status": "demo"})[0]["text"] == "Try the Demo"
     assert build.card_links({**card, "status": "live"})[0]["text"] == "Try it as a guest"
+
+
+def test_a_card_can_have_several_guest_links():
+    card = {"slug": "a", "guest": None, "url": None, "demo": None, "repo": "https://r", "status": "demo",
+            "guests": [{"label": "Try the Web App", "path": "go/a"}, {"label": "Try the Terminal App", "path": "go/a-t"}]}
+    assert build.card_links(card) == [{"text": "Try the Web App", "href": "go/a"},
+                                      {"text": "Try the Terminal App", "href": "go/a-t"},
+                                      {"text": "Source", "href": "https://r"}]
+    with pytest.raises(build.BuildError, match="both 'guest' and 'guests'"):
+        build.guest_links({**card, "guest": "go/a"})
+    with pytest.raises(build.BuildError, match=r"guests\[0\] needs 'label' and 'path'"):
+        build.guest_links({**card, "guests": [{"label": "x"}]})
 
 
 def test_search_index(tmp_path):

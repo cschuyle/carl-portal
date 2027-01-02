@@ -1,4 +1,4 @@
-# The guest demos (morsor, brdzai, Rovester) on one server, behind Caddy, which routes by
+# The guest demos (morsor, brdzai's web app and terminal client, Rovester) on one server, behind Caddy, which routes by
 # hostname and gets the HTTPS certificates. All three keep their data in memory: a restart
 # reseeds them. Settings and image references come from .env beside this file (see
 # env.example); it stays on the server and is never committed.
@@ -17,7 +17,7 @@ services:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy_data:/data
       - caddy_config:/config
-    depends_on: [morsor, brdzai, rovester]
+    depends_on: [morsor, brdzai, brdzai-terminal, rovester]
 
   morsor:
     image: ${MORSOR_IMAGE:?set in .env}
@@ -41,6 +41,39 @@ services:
       BRDZAI_TMDB_KEY: ${BRDZAI_TMDB_KEY:-}
     mem_limit: 1000m
     depends_on: [morsor]
+
+  # The brdzai terminal client in a browser terminal (ttyd), from brdzai's own image: one session
+  # per visitor, each started with the visitor's guest link (?arg=) and signed in against the brdzai
+  # demo. ttyd runs only the session script, never a shell. Limits are starting guesses: at most
+  # 4 sessions at once (each a small JVM), 20 minutes each.
+  brdzai-terminal:
+    image: ${BRDZAI_IMAGE:?set in .env}
+    restart: unless-stopped
+    entrypoint:
+      - ttyd
+      - --port=7681
+      - --writable
+      - --url-arg
+      - --check-origin
+      - --max-clients=4
+      - --ping-interval=30
+      - --client-option=titleFixed=brdzai
+      - --client-option=enableSixel=true
+      - --client-option=disableReconnect=true
+      - --client-option=disableLeaveAlert=true
+      - /app/cli/guest-session
+    environment:
+      # The public address: the client shows it, and it's the one the guest link is traded at.
+      BRDZAI_SERVER_URL: https://brdzai-demo.carlschuyler.com
+      BRDZAI_IMAGES: iterm2
+      BRDZAI_SESSION_SECONDS: "1200"
+      BRDZAI_SESSION_HEAP: 96m
+    tmpfs:
+      - /tmp:size=64m
+    mem_limit: 800m
+    cpus: 1.0
+    pids_limit: 200
+    depends_on: [brdzai]
 
   rovester:
     image: ${ROVESTER_IMAGE:?set in .env}
