@@ -1,6 +1,28 @@
 # Roadmap
 
-- **SEO for carlschuyler.com**
+- **SEO for carlschuyler.com**: findable both by my name and by the apps' names. Opens to
+  crawlers after `HARDEN-BEFORE-PUBLICIZING.md` is done; the "soon" repos needn't wait.
+  The resume stays out of search results.
+  1. One host: 301 carl-portal.pages.dev to carlschuyler.com, and `<link rel="canonical">` on
+     every page (`/` for the portfolio, not `/index.html`).
+  2. Lift the block: drop the noindex `X-Robots-Tag` (`static/_headers`) and robots meta tags
+     (`templates/base.html`) for the pages that should be found. `robots.txt` allows crawling,
+     disallows `/go/`, and names the sitemap.
+  3. Resume out of search: every CV page keeps a `noindex` meta tag (crawlable, so the tag is
+     seen; not blocked in `robots.txt`), and the PDFs get `X-Robots-Tag: noindex`. No CV page in
+     the sitemap.
+  4. `build.py` writes `sitemap.xml`: portfolio, About, map, tour.
+  5. Titles and descriptions written for searches: my name (Carlton "Carl" Schuyler, one form
+     throughout) with what I do on About and the portfolio; the app names and what they do in
+     the portfolio and map descriptions.
+  6. Structured data, generated from the YAML: schema.org `Person` on About (name, job,
+     GitHub, LinkedIn), `SoftwareApplication` per portfolio card.
+  7. Link previews: Open Graph and Twitter Card tags, a site share image, the card images for
+     cards.
+  8. About's headings: one h1; its `#` sections become h2, `##` h3.
+  9. After opening: verify in Google Search Console and Bing Webmaster Tools, submit the
+     sitemap; link the site from the GitHub profile and org, LinkedIn, and each public repo's
+     README.
 - **Release tags and notes for the repos published before publish-snapshot made them**
   (polyglit, morsor, rovester, trippypix): tag each published commit `release-v<version>` (if it
   has none) and `RELEASE-<version>`, write its `RELEASE_NOTES.md`, and rewrite the public copy's
