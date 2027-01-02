@@ -127,7 +127,7 @@ behind the letters.
 | Oregon | `oregon.jpg`, my sunset photo, zoomed to the middle 75% of its height | — |
 | Colorado | `flag_Colorado.png`, zoomed so the C (x 66–206, y 37–182 of the 330×220 flag) nearly touches the edges | `pikes-drawing.png` at 90% of the tile's width, tinted dark green (20, 90, 40), with a white glow (pad 10, blur 4), moved down 3% |
 | Ohio | `ohio.jpg`, buckeyes | — |
-| Massachusetts | royal blue `#4169e1` | `jumbo.png` (Tufts's Jumbo) at 40% of the tile's height, faded into the blue, with a very thin black outline, rotated 33° counter-clockwise, moved 5% right and 15% up, clipped to the outline |
+| Massachusetts | royal blue `#4169e1` | `jumbo.png` (Tufts's Jumbo) at 40% of the tile's height, faded into the blue, with a very thin black outline, rotated 97° clockwise, moved 9% right and 17% up, clipped to the outline |
 | Costa Rica | `flag_Costa_Rica.png` | the sloth, `sloth-ext.png`, at 58% of the tile's width (its branch extended to reach the borders), moved 9% right and 9% up, clipped to the outline with the white edge redrawn over it |
 | Belgium | `belgium-flowers.png`, the flag in flowers (Midjourney) | `tremens-logo.png` (the Delirium elephant) at 38% of the tile's width, moved 7% right and 7% up |
 | Germany | `germany-mj.png`, a Midjourney picture recoloured to the flag | a map stop at Düsseldorf (51.2277° N, 6.7735° E): a near-cyan (30, 245, 215) ring with a glow, around an orange starburst (four long points, four short, thin rays past the ring), drawn at 72 px |

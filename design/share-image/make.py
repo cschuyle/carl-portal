@@ -455,7 +455,7 @@ def formula(w):
 
 
 CLIP = {"Massachusetts", "Costa Rica"}
-NUDGE = {"Belgium": (0.07, -0.07), "Massachusetts": (0.05, -0.15), "Costa Rica": (0.09, -0.09), "Hungary": (-0.06, 0), "Colorado": (0, 0.03)}  # up and right
+NUDGE = {"Belgium": (0.07, -0.07), "Massachusetts": (0.09, -0.17), "Costa Rica": (0.09, -0.09), "Hungary": (-0.06, 0), "Colorado": (0, 0.03)}  # up and right
 
 def star_mark(colour, size=72):
     """A map stop as on Rovester's icon: a ring of the colour with a glow, round an orange starburst
@@ -495,7 +495,7 @@ MARKS = {"Germany": ((6.7735, 51.2277), (30, 245, 215))}  # Düsseldorf, near cy
 
 OVERLAYS = {
     "Colorado": lambda tw: glow(tinted(logo("pikes-drawing.png", int(tw * .9)), (20, 90, 40)), pad=10, blur=4),
-    "Massachusetts": lambda tw, th: faded("jumbo.png", int(th * .4), outline=True).rotate(33, resample=Image.BICUBIC, expand=True),  # Tufts's Jumbo
+    "Massachusetts": lambda tw, th: faded("jumbo.png", int(th * .4), outline=True).rotate(-97, resample=Image.BICUBIC, expand=True),  # Tufts's Jumbo
     "Belgium": lambda tw: elephant(int(tw * .38)),
     "Costa Rica": lambda tw: sloth(int(tw * .58)),
     "Hungary": lambda tw: formula(int(tw * .6)),
