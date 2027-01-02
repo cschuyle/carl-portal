@@ -11,65 +11,79 @@
 
 title: "Guided tour: a month in Italy"
 intro: >-
-  Several of my projects work together. This tour follows one made-up story through them: a month
-  in Italy next spring, to get my Italian past ordering coffee. Language school in Bologna, then
-  Florence, Naples and Rome, and films with Italian subtitles as homework.
+  Several of my projects work together.
+  This tour follows one made-up story through them: a month in Italy next
+  spring, to get my Italian past ordering coffee.
+  Language school in Bologna, then Florence, Naples and Rome, and films with
+  Italian subtitles as homework.
 
 
-  Each step opens an app as a guest, in a new tab, with made-up data shaped like mine. The demos
-  run on free hosting, so the first one may take a minute to wake up. Nothing you change is kept.
+  Each step opens an app as a guest, in a new tab, with made-up data shaped like
+  mine.
+  The demos run on free hosting, so the first one may take a minute to wake up.
+  Nothing you change is kept.
 
 steps:
   - app: rovester
     title: Plan the trip
     body: >-
-      Rovester holds the plan: an itinerary beside a map, and a chat where the trip was
-      brainstormed. Two weeks of school in Bologna, with day trips to Ferrara, Ravenna and Modena;
-      Florence and Siena; Naples, to hear Neapolitan, with Pompeii and Procida; then Rome to fly
-      home.
+      Rovester holds the plan: an itinerary beside a map, and a chat where the
+      trip was brainstormed.
+      Two weeks of school in Bologna, with day trips to Ferrara, Ravenna and
+      Modena; Florence and Siena; Naples, to hear Neapolitan, with Pompeii and
+      Procida; then Rome to fly home.
     try: >-
-      Open the plan *A month in Italy, for the Italian*. Read the chat, then the map. The chat asks
-      for films with Italian subtitles and for *The Little Prince* in Bolognese and Neapolitan:
-      the next steps look for them. The Places tab has earlier trips to Italy, down to single
-      sites.
+      Open the plan *A month in Italy, for the Italian*.
+      Read the chat, then the map.
+      The chat asks for films with Italian subtitles and for *The Little Prince*
+      in Bolognese and Neapolitan: the next steps look for them.
+      The Places tab has earlier trips to Italy, down to single sites.
 
   - app: morsor
     title: Find the homework
     body: >-
-      Morsor searches all my lists at once: films on DVD, Blu-ray and bought online,
-      watchlists and favorites, books and audiobooks, and *The Little Prince* in many languages.
+      Morsor searches all my lists at once: films on DVD, Blu-ray and bought
+      online, watchlists and favorites, books and audiobooks, and *The Little
+      Prince* in many languages.
     try: >-
-      Search for `subtitles:ita` to find the films I can watch with Italian subtitles. *Cinema
-      Paradiso* shows up twice: I have it on DVD and on Blu-ray. Then search for `Bolognese` and
-      `Neapolitan`: both editions of *The Little Prince* are already in the collection.
+      Search for `subtitles:ita` to find the films I can watch with Italian
+      subtitles.
+      *Cinema Paradiso* shows up twice: I have it on DVD and on Blu-ray.
+      Then search for `Bolognese` and `Neapolitan`: both editions of *The Little
+      Prince* are already in the collection.
 
   - app: brdzai
     title: Ask in plain words
     body: >-
-      brdzai answers questions about the same lists in a chat. Its catalog comes from Morsor,
-      so it knows what the previous step found.
+      brdzai answers questions about the same lists in a chat.
+      Its catalog comes from Morsor, so it knows what the previous step found.
     try: >-
-      Ask for *Cinema Paradiso*: it says where each copy is. Ask for *L'Avventura*, the third film
-      in the plan's chat: I don't have it yet, but it's on my wish list.
+      Ask for *Cinema Paradiso*: it says where each copy is.
+      Ask for *L'Avventura*, the third film in the plan's chat: I don't have it
+      yet, but it's on my wish list.
 
   - app: le-petit-prince
     title: The Little Prince, for real
     body: >-
-      The demos use made-up lists. This one is my real collection: more than 1,000 editions of
-      *Le Petit Prince*, among them more than a dozen Italian dialects and minority languages,
-      from Milanese and Piedmontese to Sicilian and Sardinian.
+      The demos use made-up lists.
+      This one is my real collection: more than 1,000 editions of *Le Petit
+      Prince*, among them more than a dozen Italian dialects and minority
+      languages, from Milanese and Piedmontese to Sicilian and Sardinian.
     try: >-
       Search for *Italian* and sort by language.
 
   - app: snooze-news
     title: Italy in the news
     body: >-
-      Head on over to my news browser: stories from news feeds around the world, gathered every
-      hour and grouped by story. Unlike the demos, this is the real news.
+      Head on over to my news browser: stories from news feeds around the world,
+      gathered every hour and grouped by story.
+      Unlike the demos, this is the real news.
     try: >-
-      Search for *Italy*. No guarantees it's been in the news recently... but I'd be surprised if
-      it weren't!
+      Search for *Italy*.
+      No guarantees it's been in the news recently... but I'd be surprised if it
+      weren't!
 
 outro: >-
-  That's the tour. The [map](map.html) shows how these projects, and the others, fit together;
+  That's the tour.
+  The [map](map.html) shows how these projects, and the others, fit together;
   the [portfolio](index.html) has more on each.

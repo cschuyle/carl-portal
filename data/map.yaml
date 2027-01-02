@@ -34,11 +34,17 @@ nodes:
     color: "#3b82f6"
     theme: collector
     name: Moocho.me
-    tagline: Stores the data behind Morsor and its companions. Painstakingly and often manually curated over many years from many sources. These days, I use AI to supercharge the curation.
+    tagline: >-
+      Stores the data behind Morsor and its companions.
+      Painstakingly and often manually curated over many years from many
+      sources.
+      These days, I use AI to supercharge the curation.
     summary: >-
-      The pool of data itself: my lists of films, books, music, human languages and more, kept in one central place
-      that's mine. Morsor is the primary way in: it's the API that the other apps use to reach the
-      data, as well as an app of its own for browsing and searching it.
+      The pool of data itself: my lists of films, books, music, human languages
+      and more, kept in one central place that's mine.
+      Morsor is the primary way in: it's the API that the other apps use to
+      reach the data, as well as an app of its own for browsing and searching
+      it.
     image: img/map/moocho-store.svg
 
   - slug: morsor
@@ -47,9 +53,10 @@ nodes:
     name: Morsor
     tagline: My lists of lists.
     summary: >-
-      I keep a few dozen lists: books, movies, music, languages and more. Morsor lets me browse
-      and search them all at once, and compare them: which of the movies I like can I stream for
-      free, and which do I have to rent? It's the catalog behind several of the other projects.
+      I keep a few dozen lists: books, movies, music, languages and more.
+      Morsor lets me browse and search them all at once, and compare them: which
+      of the movies I like can I stream for free, and which do I have to rent?
+      It's the catalog behind several of the other projects.
     stack: [Java, Spring Boot, React]
     image: img/map/morsor.svg
 
@@ -58,8 +65,9 @@ nodes:
     name: Rovester
     tagline: A travel companion, styled like a retro terminal.
     summary: >-
-      Plans trips as itineraries beside a map, and keeps the places I've been, from countries
-      down to single sites, with dated trips. Family and friends can follow along as guests.
+      Plans trips as itineraries beside a map, and keeps the places I've been,
+      from countries down to single sites, with dated trips.
+      Family and friends can follow along as guests.
     stack: [Python, FastAPI]
     image: img/map/rovester.svg
 
@@ -68,8 +76,10 @@ nodes:
     name: brdzai
     tagline: A chat-style finder for things I own or want.
     summary: >-
-      Type or say what you're after. It looks in my own catalog first, then online, and offers to
-      play it, download it or add it to a wish list. On the web, iPhone and Mac.
+      Type or say what you're after.
+      It looks in my own catalog first, then online, and offers to play it,
+      download it or add it to a wish list.
+      On the web, iPhone and Mac.
     stack: [Kotlin, Ktor, Swift, TypeScript, PostgreSQL, Lucene]
     image: img/map/brdzai.svg
 
@@ -78,8 +88,8 @@ nodes:
     name: Paydown Plan
     tagline: Personal finance planning.
     summary: >-
-      Tracks account balances, interest rates and recurring payments, and projects balances
-      forward to plan paying down debt.
+      Tracks account balances, interest rates and recurring payments, and
+      projects balances forward to plan paying down debt.
     stack: [Python, Streamlit]
     image: img/map/paydown-plan.svg
 
@@ -88,12 +98,14 @@ nodes:
     name: Gom Jobber
     tagline: gnfj's companion, for writing resumes and cover letters.
     summary: >-
-      gnfj finds and ranks the jobs; Gom Jobber helps write the application for one: a resume or
-      CV, and a cover letter, from my skills and history, fitted to the job's posting when there
-      is one. It drafts, and I decide what goes out. They're separate programs, each usable
-      without the other: Gom Jobber will ask gnfj for postings, company details and saved
-      applications, and gnfj needn't know it exists. The resume and CV on this site were made
-      with it.
+      gnfj finds and ranks the jobs; Gom Jobber helps write the application for
+      one: a resume or CV, and a cover letter, from my skills and history,
+      fitted to the job's posting when there is one.
+      It drafts, and I decide what goes out.
+      They're separate programs, each usable without the other: Gom Jobber will
+      ask gnfj for postings, company details and saved applications, and gnfj
+      needn't know it exists.
+      The resume and CV on this site were made with it.
     stack: [Python, RenderCV]
     image: img/map/gomjobber.svg
 
@@ -101,10 +113,13 @@ nodes:
     at: [0.92, 0.95]
     color: "#22c55e"
     name: Distillations
-    tagline: How I build software, distilled from these projects, and decades of building software.
+    tagline: >-
+      How I build software, distilled from these projects, and decades of
+      building software.
     summary: >-
-      The principles, practices and decisions that keep coming up across my projects, each linked
-      to the code that shows it. Written to be read by people and by AI coding tools alike.
+      The principles, practices and decisions that keep coming up across my
+      projects, each linked to the code that shows it.
+      Written to be read by people and by AI coding tools alike.
     stack: [Markdown, Python]
     image: img/map/distillations.svg
 
