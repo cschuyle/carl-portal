@@ -26,71 +26,85 @@ themes:
   - slug: collector
     title: "Moocho.me: A Sovereign Data Heap"
     intro: |-
-      Moocho.me was born because I collect things: books in translation, lists of films and
-      music, places I've been, the news of the day, recipes. It's fine to use apps that keep my
-      data in the cloud, but I need a central place to navigate and process it holistically. And
-      experiment on it! Moocho.me is the pool of data and the tools to manage it. It keeps my
-      collections in order, storing the data in a hybrid document/graph structure.
+      Moocho.me was born because I collect things: books in translation, lists
+      of films and music, places I've been, the news of the day, recipes.
+      It's fine to use apps that keep my data in the cloud, but I need a central
+      place to navigate and process it holistically.
+      And experiment on it!
+      Moocho.me is the pool of data and the tools to manage it.
+      It keeps my collections in order, storing the data in a hybrid
+      document/graph structure.
 
-      I've built a number of apps that work with Moocho.me, letting me (and you) browse, slice
-      and dice the data in sundry nifty ways. These apps tend to have a lifecycle in which
-      they're born into chaos, spend their childhood in constant flux, have a very active
-      adolescence, and then settle into adulthood as heavily used tools and toys. Some have
-      passed away, alas, and are mentioned only in historical notes.
+      I've built a number of apps that work with Moocho.me, letting me (and you)
+      browse, slice and dice the data in sundry nifty ways.
+      These apps tend to have a lifecycle in which they're born into chaos,
+      spend their childhood in constant flux, have a very active adolescence,
+      and then settle into adulthood as heavily used tools and toys.
+      Some have passed away, alas, and are mentioned only in historical notes.
 
   - slug: world-citizen
     title: World Citizen
     intro: >-
-      The news of the day from around the world, in many languages; and the places I've been, and
-      the ones I'm planning to go to.
+      The news of the day from around the world, in many languages; and the
+      places I've been, and the ones I'm planning to go to.
 
   - slug: development
     title: My development toolkit
     intro: |-
-      I work across several machines. My machine setup and shell configuration let me switch
-      between them and feel at home on each.
+      I work across several machines.
+      My machine setup and shell configuration let me switch between them and
+      feel at home on each.
 
       ### Platforms
 
-      I develop on a variety of hardware, and I travel between a few locations. 
+      I develop on a variety of hardware, and I travel between a few locations.
 
-      - I haul around a MacBook Air, and have a couple of ancient
-      Macs. Remember the cylindrical Mac Pro, otherwise affectionately
-      known as the "trash can"? Yeah, I have one, but it's so old that I've given up on macOS and
-      run Linux on it instead (Mint at the moment). The other is an Intel Mac Mini, but Homebrew (my preferred package manager)
-      ditched Intel a while ago, so on that one I use MacPorts. 
+      - I haul around a MacBook Air, and have a couple of ancient Macs.
+      Remember the cylindrical Mac Pro, otherwise affectionately known as the
+      "trash can"?
+      Yeah, I have one, but it's so old that I've given up on macOS and run
+      Linux on it instead (Mint at the moment).
+      The other is an Intel Mac Mini, but Homebrew (my preferred package
+      manager) ditched Intel a while ago, so on that one I use MacPorts.
 
-      - I have an Intel NUC with a hefty
-      GPU, where I do image and photo stuff, and some batch crunching which does ML, as scheduled jobs for my production apps; 
-      I use WSL for that at the moment but will probably switch to booting it into Linux, as I don't really have a need for Windows.
+      - I have an Intel NUC with a hefty GPU, where I do image and photo stuff,
+      and some batch crunching which does ML, as scheduled jobs for my
+      production apps; I use WSL for that at the moment but will probably switch
+      to booting it into Linux, as I don't really have a need for Windows.
 
-      - And finally, I use a Synology NAS to store digital media, host a Plex server, and orchestrate backups.
+      - And finally, I use a Synology NAS to store digital media, host a Plex
+      server, and orchestrate backups.
 
       I use zsh and Oh My Zsh at the moment as my shell setup.
 
-      All the above means there is a _bit_ of synchronization that needs doing to keep everything up
-      to date and working well together. I've built a set of tools over the years to set up new
-      workstations and keep everything in sync (the two *machine-setup* repos).
+      All the above means there is a _bit_ of synchronization that needs doing
+      to keep everything up to date and working well together.
+      I've built a set of tools over the years to set up new workstations and
+      keep everything in sync (the two *machine-setup* repos).
 
       ### Code quality
 
-      I've built a couple scripts that I use to keep me honest regarding code quality. I like to test my LLM companions' code quality, too.
+      I've built a couple scripts that I use to keep me honest regarding code
+      quality.
+      I like to test my LLM companions' code quality, too.
 
-      - **code-quality** <span class="badge badge-soon">soon</span>: a report on a source tree: size per language, complexity and
-      maintainability, function length, duplicated blocks, lint and tests. It saves the
-      numbers, so I can compare before and after a refactor.
-      - **bash-cc** <span class="badge badge-soon">soon</span>: cyclomatic complexity for bash scripts, by McCabe's method, since no
-      mature tool does it for shell.
+      - **code-quality** <span class="badge badge-soon">soon</span>: a report on
+      a source tree: size per language, complexity and maintainability, function
+      length, duplicated blocks, lint and tests.
+      It saves the numbers, so I can compare before and after a refactor.
+      - **bash-cc** <span class="badge badge-soon">soon</span>: cyclomatic
+      complexity for bash scripts, by McCabe's method, since no mature tool does
+      it for shell.
 
       ### Development practices for my pet projects
 
-      Head on over to [Distillations](map.html#distillations) if you're interested in how the
-      various pet projects I work on have dovetailed into a distillation of software
-      architectures, testing and deployment practices, and which languages and frameworks I
-      specialize in.
+      Head on over to [Distillations](map.html#distillations) if you're
+      interested in how the various pet projects I work on have dovetailed into
+      a distillation of software architectures, testing and deployment
+      practices, and which languages and frameworks I specialize in.
 
-      Coming: the setup itself, and **Distillations**: how I build software, distilled from the
-      projects on this page.
+      Coming: the setup itself, and **Distillations**: how I build software,
+      distilled from the projects on this page.
 
   - slug: operations
     title: My operational toolkit
@@ -99,104 +113,115 @@ themes:
 
       ### Backups
 
-      I have a few tens of terabytes of data to back up. I use my Synology to do that. I have a
-      little script that I use to visualize and dedup my files. Here's a pretty little screenshot:
+      I have a few tens of terabytes of data to back up.
+      I use my Synology to do that.
+      I have a little script that I use to visualize and dedup my files.
+      Here's a pretty little screenshot:
 
-      ![Disk usage of a folder of projects, as nested squares and as
-      rings](img/projects/disk-usage.webp)
+      ![Disk usage of a folder of projects, as nested squares and as rings](img/projects/disk-usage.webp)
 
       ### Software management
 
-      - **ici** <span class="badge badge-soon">soon</span>: builds and deploys a project from my
-      own machine, as the project's config
-      says: git checks, tests, image build and push, a release tag, and optionally a Render
-      deploy, waiting until it's live. Each step is timed, and the run ends with one summary
-      line and a desktop notification.
-      - **publish-snapshot** <span class="badge badge-soon">soon</span>: publishes a commit of a
-      private repo to its public copy as one
-      new commit, minus excluded files and none of the private history. It scans for secrets
-      first and never force-pushes.
+      - **ici** <span class="badge badge-soon">soon</span>: builds and deploys a
+      project from my own machine, as the project's config says: git checks,
+      tests, image build and push, a release tag, and optionally a Render
+      deploy, waiting until it's live.
+      Each step is timed, and the run ends with one summary line and a desktop
+      notification.
+      - **publish-snapshot** <span class="badge badge-soon">soon</span>:
+      publishes a commit of a private repo to its public copy as one new commit,
+      minus excluded files and none of the private history.
+      It scans for secrets first and never force-pushes.
 
       ### Machine configuration
 
-      - **machine-setup** <span class="badge badge-soon">soon</span>: installs the command-line
-      tools I want on a machine, by profile,
-      and shows what's missing. It works with Homebrew, MacPorts, apt and Synology's Entware,
-      logs every install, and never uninstalls anything.
-      - **gar** <span class="badge badge-soon">soon</span>: audits a machine against its desired
-      state: packages, secrets, environment,
-      apps, settings and repos. It offers to fix what it can, and asks first.
-      - **machine-rc** <span class="badge badge-soon">soon</span>: my shell config, one set for
-      Mac, Linux, WSL and Synology. It loads
-      secrets into the environment from each platform's own store: the Keychain on a Mac,
-      `pass` on Linux.
-      - **config-get** <span class="badge badge-soon">soon</span>: how my scripts read a setting
-      or secret, the same way on every
-      machine: from an environment variable if one is set (so secrets stay in the platform's
-      store), otherwise from a YAML or JSON file beside the script or in `~/.config`.
+      - **machine-setup** <span class="badge badge-soon">soon</span>: installs
+      the command-line tools I want on a machine, by profile, and shows what's
+      missing.
+      It works with Homebrew, MacPorts, apt and Synology's Entware, logs every
+      install, and never uninstalls anything.
+      - **gar** <span class="badge badge-soon">soon</span>: audits a machine
+      against its desired state: packages, secrets, environment, apps, settings
+      and repos.
+      It offers to fix what it can, and asks first.
+      - **machine-rc** <span class="badge badge-soon">soon</span>: my shell
+      config, one set for Mac, Linux, WSL and Synology.
+      It loads secrets into the environment from each platform's own store: the
+      Keychain on a Mac, `pass` on Linux.
+      - **config-get** <span class="badge badge-soon">soon</span>: how my
+      scripts read a setting or secret, the same way on every machine: from an
+      environment variable if one is set (so secrets stay in the platform's
+      store), otherwise from a YAML or JSON file beside the script or in
+      `~/.config`.
 
       ### File utilities
 
-      - **dus** / **space** <span class="badge badge-soon">soon</span>: disk usage as a tree,
-      siblings sorted by size, with scans cached
-      in SQLite.
-      - **ddf** <span class="badge badge-soon">soon</span>: free space on each of my data
-      directories, or on the machine's physical
-      volumes when none are configured.
-      - **tarsync** <span class="badge badge-soon">soon</span>: file sync with `tar` over a
-      pipe, local or remote. I wrote it
-      because of Mac's unreliable SMB driver.
-      - **verify-exfat-filenames** <span class="badge badge-soon">soon</span>: checks that every
-      name under a folder can be stored on
-      exFAT before I copy it there, and fixes what it can.
-      - **spread-dir** <span class="badge badge-soon">soon</span>: spreads a folder's entries
-      across several disks by weight. Each name
-      is hashed, so the same name always lands on the same disk.
+      - **dus** / **space** <span class="badge badge-soon">soon</span>: disk
+      usage as a tree, siblings sorted by size, with scans cached in SQLite.
+      - **ddf** <span class="badge badge-soon">soon</span>: free space on each
+      of my data directories, or on the machine's physical volumes when none are
+      configured.
+      - **tarsync** <span class="badge badge-soon">soon</span>: file sync with
+      `tar` over a pipe, local or remote.
+      I wrote it because of Mac's unreliable SMB driver.
+      - **verify-exfat-filenames** <span class="badge badge-soon">soon</span>:
+      checks that every name under a folder can be stored on exFAT before I copy
+      it there, and fixes what it can.
+      - **spread-dir** <span class="badge badge-soon">soon</span>: spreads a
+      folder's entries across several disks by weight.
+      Each name is hashed, so the same name always lands on the same disk.
 
       ### Document and language utilities
 
-      - **pdfmultigrep** <span class="badge badge-soon">soon</span>: searches PDFs for many
-      patterns in one pass, reporting which
-      pattern matched on which page.
-      - **flight-itinerary-formatter** <span class="badge badge-soon">soon</span>: reformats
-      flight itineraries.
-      - **stressian** <span class="badge badge-soon">soon</span>: adds stress marks to Russian text.
+      - **pdfmultigrep** <span class="badge badge-soon">soon</span>: searches
+      PDFs for many patterns in one pass, reporting which pattern matched on
+      which page.
+      - **flight-itinerary-formatter**
+      <span class="badge badge-soon">soon</span>: reformats flight itineraries.
+      - **stressian** <span class="badge badge-soon">soon</span>: adds stress
+      marks to Russian text.
 
       ### Text and utilities
 
-      - **mkpass** <span class="badge badge-soon">soon</span>: generates passwords and passphrases.
-      - **brief-whois** <span class="badge badge-soon">soon</span>: domain lookups via RDAP, one
-      line per domain.
-      - A handful of small line filters, for splitting, unshuffling and trimming text.
+      - **mkpass** <span class="badge badge-soon">soon</span>: generates
+      passwords and passphrases.
+      - **brief-whois** <span class="badge badge-soon">soon</span>: domain
+      lookups via RDAP, one line per domain.
+      - A handful of small line filters, for splitting, unshuffling and trimming
+      text.
 
   - slug: practical
     title: Practical matters
     intro: >-
-      Software for the business of life: finding your next job, and keeping personal finances on track.
+      Software for the business of life: finding your next job, and keeping
+      personal finances on track.
     outro: |-
       Coming:
 
-      **Gom Jobber** <span class="badge badge-soon">soon</span>, gnfj's companion for writing
-      resumes and cover letters: gnfj aggregates and rates the job postings; Gom Jobber helps
-      collate and navigate the postings, and compose tailored resumes and customize cover
-      letters using your own voice.
+      **Gom Jobber** <span class="badge badge-soon">soon</span>, gnfj's
+      companion for writing resumes and cover letters: gnfj aggregates and rates
+      the job postings; Gom Jobber helps collate and navigate the postings, and
+      compose tailored resumes and customize cover letters using your own voice.
 
       The name is a nod to one of my alltime favorite books: Dune.
 
-      **Paydown Plan** <span class="badge badge-soon">soon</span>, for monthly budgeting and
-      long-term planning how to pay down debt (or grow your investments).
-      
+      **Paydown Plan** <span class="badge badge-soon">soon</span>, for monthly
+      budgeting and long-term planning how to pay down debt (or grow your
+      investments).
+
 projects:
   - slug: snooze-news
     theme: world-citizen
     name: Snooze News
     tagline: >-
-      A personal news browser, incorporating my own wishes: multilingual, and the concept of
-      "mood".
+      A personal news browser, incorporating my own wishes: multilingual, and
+      the concept of "mood".
     summary: |-
-      Gathers stories from news feeds around the world every hour, groups related stories into
-      clusters, and filters them by language and source with saved "moods". Stories are enriched
-      with the people, places and organizations they mention, and can be translated.
+      Gathers stories from news feeds around the world every hour, groups
+      related stories into clusters, and filters them by language and source
+      with saved "moods".
+      Stories are enriched with the people, places and organizations they
+      mention, and can be translated.
 
       The guest access contains real, recent news.
     stack: [Python, spaCy, GLiNER, PyTorch, Argos Translate, PostgreSQL, SQLite, TypeScript]
@@ -205,18 +230,20 @@ projects:
     guest: go/snooze-news
     image: img/projects/snooze-news.webp
     repo: https://github.com/carlschuyler/pnit
-    
+
 
   - slug: morsor
     theme: collector
     name: Morsor
     tagline: Moocho lists, searched and compared all at once.
     summary: |-
-      I keep a few dozen lists: films on disc and bought online, watchlists and favorites, books
-      read, wanted and heard, records, and *The Little Prince* in many languages. Morsor
-      searches them all at once and compares them: which films on my watchlist do I already own,
-      which favorites don't I have yet, and which films can I watch with Italian subtitles? It's
-      also the catalog (API) behind several of the other projects.
+      I keep a few dozen lists: films on disc and bought online, watchlists and
+      favorites, books read, wanted and heard, records, and *The Little Prince*
+      in many languages.
+      Morsor searches them all at once and compares them: which films on my
+      watchlist do I already own, which favorites don't I have yet, and which
+      films can I watch with Italian subtitles?
+      It's also the catalog (API) behind several of the other projects.
 
       The demo has made-up lists shaped like mine.
     stack: [Java, Spring Boot, Lucene, React, TypeScript, PostgreSQL]
@@ -230,17 +257,21 @@ projects:
     name: brdzai
     tagline: Ask what's in Moocho, in plain words.
     summary: |-
-      A chat-style finder for my films, books, and whatever else I decide to throw in there
-      (recipes, for instance: yum!). Ask for a title or a series ("the James Bond movies") and
-      brdzai answers with cards: whether I have it and where (which shelf, which store), whether
-      it's on a wish list, and a poster. What it doesn't know it looks up online, and offers to
-      add to a wish list. Its catalog comes from Morsor's lists, and you sign in with the same
+      A chat-style finder for my films, books, and whatever else I decide to
+      throw in there (recipes, for instance: yum!).
+      Ask for a title or a series ("the James Bond movies") and brdzai answers
+      with cards: whether I have it and where (which shelf, which store),
+      whether it's on a wish list, and a poster.
+      What it doesn't know it looks up online, and offers to add to a wish list.
+      Its catalog comes from Morsor's lists, and you sign in with the same
       account.
 
-      One server, four ways to chat with it: a web app (TypeScript), a terminal app (Kotlin,
-      compiled to a native binary with GraalVM), and native iPhone/iPad and Mac apps (SwiftUI).
+      One server, four ways to chat with it: a web app (TypeScript), a terminal
+      app (Kotlin, compiled to a native binary with GraalVM), and native
+      iPhone/iPad and Mac apps (SwiftUI).
 
-      The demo is the web app. It runs on Morsor's made-up lists, and can't change them.
+      The demo is the web app.
+      It runs on Morsor's made-up lists, and can't change them.
     stack: [Kotlin, Ktor, Lucene, jOOQ, PostgreSQL, GraalVM Native Image, TypeScript, SwiftUI]
     facets: [data-search, backend]
     status: demo
@@ -252,8 +283,11 @@ projects:
     name: Le Petit Prince in Lots of Languages
     tagline: My collection of *The Little Prince* in translation.
     summary: >-
-      A searchable, sortable gallery of the more than 1,000 editions of *Le Petit Prince* I own,
-      in languages and scripts from all over the world, with a summary view and export. If you are a Little Prince collector, and are interested in trading copies, or taking a duplicate off my hands, drop me a line!
+      A searchable, sortable gallery of the more than 1,000 editions of *Le
+      Petit Prince* I own, in languages and scripts from all over the world,
+      with a summary view and export.
+      If you are a Little Prince collector, and are interested in trading
+      copies, or taking a duplicate off my hands, drop me a line!
     stack: [React, TypeScript, Vite]
     facets: [frontend, data-search]
     status: live
@@ -266,14 +300,17 @@ projects:
     name: Rovester
     tagline: A travel companion, styled like a retro terminal.
     summary: |-
-      Plans trips as itineraries beside a map, with day trips and a note on each place, and
-      keeps the places I've been, from countries down to single sites, with dated trips, on a
-      world map. Each plan has a chat for brainstorming it: the app itself has no AI; an AI
-      assistant writes the plan into the chat and onto the map. Family and friends can follow
-      along as guests.
+      Plans trips as itineraries beside a map, with day trips and a note on each
+      place, and keeps the places I've been, from countries down to single
+      sites, with dated trips, on a world map.
+      Each plan has a chat for brainstorming it: the app itself has no AI; an AI
+      assistant writes the plan into the chat and onto the map.
+      Family and friends can follow along as guests.
 
-      The demo has a made-up plan, a month in Italy to learn Italian, and made-up places. Change
-      anything: your copy is yours alone, and is forgotten when the demo restarts.
+      The demo has a made-up plan, a month in Italy to learn Italian, and
+      made-up places.
+      Change anything: your copy is yours alone, and is forgotten when the demo
+      restarts.
     stack: [Python, FastAPI, JavaScript, PostgreSQL, SQLite]
     facets: [backend, frontend]
     status: demo
@@ -286,31 +323,36 @@ projects:
     dot: "#ec6a35"
     tagline: A better job search app.
     summary: >-
-      A job search app that I built because I thought I could do better than, or at least supplement, what's out there. 
-      Pulls jobs from public boards, ranks according to personal criteria, and lets you track applications and potential leads.
-      Coming: an MCP server, so an AI assistant can work with it directly: find jobs, read their
-      postings and company details, and save applications. Its first user will be Gom Jobber.
+      A job search app that I built because I thought I could do better than, or
+      at least supplement, what's out there.
+      Pulls jobs from public boards, ranks according to personal criteria, and
+      lets you track applications and potential leads.
+      Coming: an MCP server, so an AI assistant can work with it directly: find
+      jobs, read their postings and company details, and save applications.
+      Its first user will be Gom Jobber.
     stack: [Python, FastAPI, htmx, TypeScript, PostgreSQL, SQLite]
     facets: [data-search, backend, frontend]
     status: live
     guest: go/gnfj
     repo: https://github.com/carlschuyler/gnfj
     image: img/projects/gnfj.webp
-    
+
 
   - slug: trippypix
     theme: world-citizen
     name: TrippyPix
-    tagline: My travel photos as diamond collages, stained glass and spinning globes.
+    tagline: >-
+      My travel photos as diamond collages, stained glass and spinning globes.
     summary: |-
-      A photo site with some fun experimental effects that started with pictures taken with the
-      camera tilted 45 degrees. It shows them as diamonds, and other shapes, depending on which
-      geometry you're tiling them on: in a grid, a slideshow, a few fun patterns, world-map
-      projections, or a sphere you can spin, with fading or stained-glass borders between
-      photos.
+      A photo site with some fun experimental effects that started with pictures
+      taken with the camera tilted 45 degrees.
+      It shows them as diamonds, and other shapes, depending on which geometry
+      you're tiling them on: in a grid, a slideshow, a few fun patterns,
+      world-map projections, or a sphere you can spin, with fading or
+      stained-glass borders between photos.
 
-      I've populated the demo version with what I think are nifty murals and graffiti from my
-      travels.
+      I've populated the demo version with what I think are nifty murals and
+      graffiti from my travels.
 
       Click any photo for where and when it was taken.
     stack: [JavaScript, three.js, Python, Pillow, Cloudflare Pages Functions, AWS S3]
