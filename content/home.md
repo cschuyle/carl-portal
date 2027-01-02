@@ -11,7 +11,7 @@ the important stuff, and then some!
 
 ---
 
-# What I Do
+## What I Do
 
 I'm a Software Engineer, Hands-On Technical Leader, Coding Architect, Versatile
 Developer.
@@ -36,7 +36,7 @@ All that.
 Above all I value clean, simple, powerful, self-explanatory code.
 I also value collaboration and communication between humans.
 
-## "AI"
+### "AI"
 For the past 2 years I've been heavily into AI-assisted coding (let's not call
 it vibe, or agentic ... let's leave it at *evolving*).
 Specifically, two things: Using the tools (to be honest: mostly babysitting
@@ -44,7 +44,7 @@ them); and building multi-model systems to do new and interesting things (the
 term *agentic systems* doesn't seem to do this new class of intelligent systems
 justice).
 
-## Origin Story
+### Origin Story
 There's a bit more to the story: I grew up on Applesoft Basic
 (<span class="appleii">Apple<span class="appleii-squash">&nbsp;][&nbsp;</span>+</span>),
 dabbled in some 6053 assembly language, went on to Pascal.
@@ -65,7 +65,7 @@ complex than a script.
 That said, I feel like Python and TypeScript occupy a nice middle ground.
 And hey there's also Bash, which I wouldn't leave home without.
 
-# Where
+## Where
 
 Originally, I'm from the Willamette <kbd>/wil-LAM-met/</kbd> Valley in Oregon
 <kbd>/OR-uh-gun/</kbd>, specifically Lake Oswego <kbd>/os-WEE-go/</kbd>.
@@ -80,15 +80,15 @@ Roving Coding Consultant, spent many a month in residence hotels: from Madison
 and Chicago, to San Antonio, to Philadelphia, to Cincinnati, to San Francisco,
 Berkeley and Oakland; not to mention Shanghai and Bengaluru.
 
-## ... also, Not Here
+### ... also, Not Here
 I've also lived quite a few years outside the USA: in Costa Rica (ten years),
 Belgium (where I spent middle and high school), Budapest (where I realized that
 my Math abilities are not quite what Hungarian education demands), and
 Düsseldorf (where my food and travel fixations found their happy place).
 
-# Play!
+## Play!
 
-## Languages ... of the Human Kind
+### Languages ... of the Human Kind
 
 I'm a polyglot, meaning I groove to human language.
 I started my journey into foreign (to me) languages with French in Brussels,
@@ -110,7 +110,7 @@ Related to my infatuation with foreign language is my collection of translations
 of various books, mostly *Le Petit Prince*.
 Here is my [Little Prince Collection](https://lepetitprince.international).
 
-## Languages ... Created by Humans
+### Languages ... Created by Humans
 
 I'm interested in Constructed Languages (conlangs).
 Have you heard of Lojban?
@@ -119,7 +119,7 @@ Or if you're less interested in the language itself but are into scripts,
 alphabets, abugidas ...
 Let's talk!
 
-## The World. I Live Here
+### The World. I Live Here
 
 Because of my family, and my work, and just plain old interest, I've spent a lot
 of time traveling around the world.
@@ -128,7 +128,7 @@ I'm always keen to visit and try to figure out what makes various places tick.
 There are plenty of places of which I have zero inkling.
 My goal is to gain a sense of more ... until I can't anymore.
 
-## Books and Video
+### Books and Video
 
 When I was around eight years old, I was introduced to *The Chronicles of
 Narnia*.
@@ -143,7 +143,7 @@ and off-kilter fiction.
 I've also become much more interested in audiobooks (because: eyesight,
 roadtrips, and airplanes), and anything which is Video: Movies, series, etc.
 
-## Oh and I collect
+### Oh and I collect
 
 ...
 Unfortunately.
@@ -155,7 +155,7 @@ My house is literally sinking - picture your favorite 1970's quicksand scene; or
 better yet, find non-Newtonian fluid videos on YouTube! - into the bentonite sea
 upon which one builds houses in much of the Front Range.
 
-## Eat, Drink, Cook
+### Eat, Drink, Cook
 
 I enjoy cooking - doesn't really matter what; from the staples of my childhood,
 to experimenting with flavors and techniques from all over the place.

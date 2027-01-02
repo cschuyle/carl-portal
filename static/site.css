@@ -25,6 +25,9 @@ a:hover { text-decoration: underline; }
 h1, h2, h3 { line-height: 1.25; }
 h1 { color: var(--h1); }
 h2 { color: var(--h2); }
+/* About's sections are h2 and h3 (the page has one h1), drawn as h1 and h2 were. */
+.page-about .prose h2 { font-size: 2em; margin: .67em 0; color: var(--h1); }
+.page-about .prose h3 { font-size: 1.5em; margin: .83em 0; color: var(--h2); }
 kbd { font-family: var(--mono); font-size: .9em; }
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 1rem; top: .5rem; z-index: 10; background: var(--surface); padding: .25rem .5rem; }

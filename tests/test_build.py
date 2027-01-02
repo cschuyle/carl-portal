@@ -344,3 +344,30 @@ def test_project_name_takes_inline_markdown_and_dot():
     assert p["name_html"] == "<em>Le Petit Prince</em> in X"
     g = build.normalise_portfolio({"projects": [project(name="gnfj.", dot="#ec6a35")]})[0]
     assert g["name_html"] == 'gnfj<span style="color: #ec6a35">.</span>'
+
+
+def test_canonical_urls_and_sitemap(tmp_path):
+    out = tmp_path / "public"
+    build.build(out)
+    assert '<link rel="canonical" href="https://carlschuyler.com/">' in (out / "index.html").read_text()
+    assert 'href="https://carlschuyler.com/about.html"' in (out / "about.html").read_text()
+    sitemap = (out / "sitemap.xml").read_text()
+    assert "<loc>https://carlschuyler.com/</loc>" in sitemap and "cv" not in sitemap
+
+
+def test_resume_kept_out_of_search(tmp_path):
+    out = tmp_path / "public"
+    build.build(out)
+    headers = (out / "_headers").read_text()
+    for page, _ in build.CV_VERSIONS.values():
+        assert '<meta name="robots" content="noindex">' in (out / page).read_text()
+    for name in build.CV_VERSIONS:
+        assert f"/{name}.pdf\n  X-Robots-Tag: noindex" in headers
+    assert 'content="noindex">' not in (out / "index.html").read_text().replace(
+        "noindex, nofollow", "")  # only the site-wide block, for now
+
+
+def test_about_has_one_h1(tmp_path):
+    out = tmp_path / "public"
+    build.build(out)
+    assert (out / "about.html").read_text().count("<h1") == 1

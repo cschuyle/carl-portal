@@ -35,6 +35,8 @@ DATA = ROOT / "data"
 TEMPLATES = ROOT / "templates"
 STATIC = ROOT / "static"
 OUT = ROOT / "public"
+SITE = "https://carlschuyler.com"  # the one host search engines should see
+SITEMAP = ["index.html", "about.html", "map.html", "tour.html"]  # the CV stays out of search
 CV_SET = DATA / "cv"  # the published CV set, vendored (make fetch-cv)
 
 TODO_MARK = re.compile(r"\bTODO\b")
@@ -452,33 +454,47 @@ def build(out: Path, release: bool = False) -> None:
     shutil.copytree(STATIC, out)
 
     md = markdown.Markdown(extensions=["extra", "smarty", "toc"],
-                           extension_configs={"toc": {"toc_depth": "1-2"}})
+                           extension_configs={"toc": {"toc_depth": "2-3"}})
     home_html = md.convert(home_md)
     pages = {
         "about.html": env.get_template("home.html").render(
-            **common, page="about", meta=home_meta, body=Markup(home_html),
+            **common, page="about", canonical=page_url("about.html"), meta=home_meta, body=Markup(home_html),
             toc=md.toc_tokens),
         "index.html": env.get_template("portfolio.html").render(
-            **common, page="portfolio", themes=themes, facets=facets),
+            **common, page="portfolio", canonical=page_url("index.html"), themes=themes, facets=facets),
         "map.html": env.get_template("map.html").render(
-            **common, page="map", project_map=project_map, map_data=map_json(project_map)),
-        "tour.html": env.get_template("tour.html").render(**common, page="tour", tour=tour),
+            **common, page="map", canonical=page_url("map.html"), project_map=project_map, map_data=map_json(project_map)),
+        "tour.html": env.get_template("tour.html").render(
+            **common, page="tour", canonical=page_url("tour.html"), tour=tour),
     }
     for cv in cv_pages(facets):
         pages[cv["page"]] = env.get_template("cv.html").render(
-            **common, page="cv", cv=cv, title=CV_TITLE, description=CV_DESCRIPTION,
+            **common, page="cv", canonical=page_url(cv["page"]), cv=cv, title=CV_TITLE, description=CV_DESCRIPTION,
             fragment=Markup(add_heading_ids((CV_SET / cv["fragment"]).read_text(encoding="utf-8"))))
         shutil.copyfile(CV_SET / cv["pdf"], out / cv["pdf"])
     for name, page_html in pages.items():
         (out / name).write_text(page_html, encoding="utf-8")
     (out / "search-index.json").write_text(
         json.dumps(search_index(themes, project_map, facets)
-                   + page_sections(home_html, "about.html", "About me", "12")
+                   + page_sections(home_html, "about.html", "About me", "23")
                    + page_sections(add_heading_ids(
                        (CV_SET / f"{CV_FULL}.html").read_text(encoding="utf-8")),
                        CV_VERSIONS[CV_FULL][0], "Resume", "23"),
                    ensure_ascii=False),
         encoding="utf-8")
+    (out / "sitemap.xml").write_text(sitemap_xml(SITEMAP), encoding="utf-8")
+
+
+def page_url(name: str) -> str:
+    """A page's canonical URL: the portfolio is the site's root."""
+    return f"{SITE}/" if name == "index.html" else f"{SITE}/{name}"
+
+
+def sitemap_xml(names: list[str]) -> str:
+    urls = "".join(f"  <url><loc>{page_url(n)}</loc></url>\n" for n in names)
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            f"{urls}</urlset>\n")
 
 
 def same_tree(a: Path, b: Path) -> bool:
