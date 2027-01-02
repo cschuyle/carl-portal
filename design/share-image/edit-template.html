@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Share image: arrange</title>
+<style>
+  body { margin: 0; font: 14px system-ui, sans-serif; background: #111; color: #ddd; }
+  header { display: flex; gap: .6em; align-items: center; padding: .6em 1em; flex-wrap: wrap; }
+  button { font: inherit; padding: .35em .8em; border-radius: 6px; border: 1px solid #555; background: #2a2a2a; color: #eee; cursor: pointer; }
+  button:hover { background: #3a3a3a; }
+  #info { margin-left: auto; font-variant-numeric: tabular-nums; color: #aaa; }
+  #wrap { padding: 0 1em 1em; }
+  #stage { position: relative; background: /*BG*/; transform-origin: 0 0; overflow: hidden; }
+  #stage img { position: absolute; cursor: grab; user-select: none; -webkit-user-drag: none; }
+  #stage img.sel { outline: 1px dashed #7dd3fc; }
+  #stage img.dragging { cursor: grabbing; }
+  #handle { position: absolute; width: 14px; height: 14px; background: #7dd3fc; border: 2px solid #111;
+            border-radius: 3px; cursor: nwse-resize; display: none; z-index: 10000; }
+  .hint { color: #888; padding: 0 1em .6em; }
+</style>
+</head>
+<body>
+<header>
+  <button id="png">Download PNG</button>
+  <button id="layout">Download layout.json</button>
+  <button id="front">Bring to front</button>
+  <button id="back">Send to back</button>
+  <button id="reset">Reset</button>
+  <span id="info">Click an item</span>
+</header>
+<div class="hint">Drag items to move them. Drag the blue corner to resize (aspect kept). Arrow keys nudge the selected item by 1px (Shift: 10px); + and − resize it.</div>
+<div id="wrap"><div id="stage"></div></div>
+<script>
+const W = /*W*/0, H = /*H*/0;
+const ITEMS = /*ITEMS*/[];
+const stage = document.getElementById("stage");
+const info = document.getElementById("info");
+stage.style.width = W + "px";
+stage.style.height = H + "px";
+let scale = 1, sel = null;
+const handle = document.createElement("div");
+handle.id = "handle";
+handle.addEventListener("pointerdown", resizeDown);
+
+function fit() {
+  scale = Math.min(1.5, (document.getElementById("wrap").clientWidth) / W);
+  stage.style.transform = `scale(${scale})`;
+  document.getElementById("wrap").style.height = H * scale + 20 + "px";
+}
+
+function build() {
+  stage.innerHTML = "";
+  for (const it of ITEMS) {
+    const img = new Image();
+    img.src = it.src;
+    img.width = it.w;
+    img.height = it.h;
+    img.dataset.name = it.name;
+    img.style.left = it.x + "px";
+    img.style.top = it.y + "px";
+    img.draggable = false;
+    img.addEventListener("pointerdown", down);
+    stage.appendChild(img);
+  }
+  stage.appendChild(handle);
+  select(null);
+}
+
+function pos(img) { return [parseInt(img.style.left), parseInt(img.style.top)]; }
+
+function select(img) {
+  if (sel) sel.classList.remove("sel");
+  sel = img;
+  if (sel) sel.classList.add("sel");
+  show();
+}
+
+function show() {
+  if (!sel) { info.textContent = "Click an item"; handle.style.display = "none"; return; }
+  const [x, y] = pos(sel);
+  const orig = ITEMS.find(i => i.name === sel.dataset.name);
+  info.textContent = `${sel.dataset.name}: x ${x}, y ${y}, ${sel.width}×${sel.height} (${Math.round(100 * sel.width / orig.w)}%)`;
+  handle.style.display = "block";
+  handle.style.left = x + sel.width - 8 + "px";
+  handle.style.top = y + sel.height - 8 + "px";
+  stage.appendChild(handle);  // keep it on top
+}
+
+function setWidth(img, w) {
+  const orig = ITEMS.find(i => i.name === img.dataset.name);
+  w = Math.max(8, Math.round(w));
+  img.width = w;
+  img.height = Math.round(w * orig.h / orig.w);
+  show();
+}
+
+function resizeDown(e) {
+  e.preventDefault();
+  e.stopPropagation();
+  if (!sel) return;
+  handle.setPointerCapture(e.pointerId);
+  const w0 = sel.width, sx = e.clientX, sy = e.clientY, ratio = sel.height / sel.width;
+  const move = ev => {
+    // follow whichever way the pointer moved further, in the image's proportions
+    const dx = (ev.clientX - sx) / scale, dy = (ev.clientY - sy) / scale / ratio;
+    setWidth(sel, w0 + (Math.abs(dx) > Math.abs(dy) ? dx : dy));
+  };
+  const up = () => {
+    handle.removeEventListener("pointermove", move);
+    handle.removeEventListener("pointerup", up);
+  };
+  handle.addEventListener("pointermove", move);
+  handle.addEventListener("pointerup", up);
+}
+
+function down(e) {
+  e.preventDefault();
+  const img = e.currentTarget;
+  select(img);
+  img.setPointerCapture(e.pointerId);
+  img.classList.add("dragging");
+  const [x0, y0] = pos(img), sx = e.clientX, sy = e.clientY;
+  const move = ev => {
+    img.style.left = Math.round(x0 + (ev.clientX - sx) / scale) + "px";
+    img.style.top = Math.round(y0 + (ev.clientY - sy) / scale) + "px";
+    show();
+  };
+  const up = () => {
+    img.classList.remove("dragging");
+    img.removeEventListener("pointermove", move);
+    img.removeEventListener("pointerup", up);
+  };
+  img.addEventListener("pointermove", move);
+  img.addEventListener("pointerup", up);
+}
+
+document.addEventListener("keydown", e => {
+  if (!sel) return;
+  if (e.key === "+" || e.key === "=") { e.preventDefault(); setWidth(sel, sel.width * 1.03); return; }
+  if (e.key === "-" || e.key === "_") { e.preventDefault(); setWidth(sel, sel.width / 1.03); return; }
+  const d = e.shiftKey ? 10 : 1;
+  const dx = { ArrowLeft: -d, ArrowRight: d }[e.key] || 0;
+  const dy = { ArrowUp: -d, ArrowDown: d }[e.key] || 0;
+  if (!dx && !dy) return;
+  e.preventDefault();
+  const [x, y] = pos(sel);
+  sel.style.left = x + dx + "px";
+  sel.style.top = y + dy + "px";
+  show();
+});
+
+stage.addEventListener("pointerdown", e => { if (e.target === stage) select(null); });
+document.getElementById("front").onclick = () => { if (sel) { stage.appendChild(sel); show(); } };
+document.getElementById("back").onclick = () => { if (sel) { stage.insertBefore(sel, stage.firstChild); show(); } };
+const layers = () => [...stage.querySelectorAll("img")];
+document.getElementById("reset").onclick = build;
+
+function download(name, blob) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+document.getElementById("png").onclick = () => {
+  const c = document.createElement("canvas");
+  c.width = W; c.height = H;
+  const ctx = c.getContext("2d");
+  ctx.fillStyle = getComputedStyle(stage).backgroundColor;
+  ctx.fillRect(0, 0, W, H);
+  for (const img of layers()) {
+    const [x, y] = pos(img);
+    ctx.drawImage(img, x, y, img.width, img.height);
+  }
+  c.toBlob(b => download("og.png", b), "image/png");
+};
+
+// name -> [x, y, z, width]: z is the stacking order, bottom first.
+document.getElementById("layout").onclick = () => {
+  const out = {};
+  layers().forEach((img, z) => { out[img.dataset.name] = [...pos(img), z, img.width]; });
+  download("layout.json", new Blob([JSON.stringify(out, null, 1)], { type: "application/json" }));
+};
+
+window.addEventListener("resize", fit);
+build();
+fit();
+</script>
+</body>
+</html>
