@@ -9,7 +9,7 @@
   {% for t in themes %}
     <li><a href="#{{ t.slug }}">{{ t.title }}</a>
     {% if t.projects %}
-      <ul>{% for p in t.projects %}<li><a href="#{{ p.slug }}">{{ p.name }}</a></li>{% endfor %}</ul>
+      <ul>{% for p in t.projects %}<li><a href="#{{ p.slug }}">{{ p.name_html }}</a></li>{% endfor %}</ul>
     {% endif %}
     </li>
   {% endfor %}
@@ -39,7 +39,7 @@
     </figure>
     {% set side.n = side.n + 1 %}
     {% endif %}
-    <h3 class="mag-title">{% if p.dot and p.name.endswith(".") %}{{ p.name[:-1] }}<span style="color: {{ p.dot }}">.</span>{% else %}{{ p.name }}{% endif %}{% if p.draft %} <span class="badge badge-draft">Draft</span>{% endif %}</h3>
+    <h3 class="mag-title">{{ p.name_html }}{% if p.draft %} <span class="badge badge-draft">Draft</span>{% endif %}</h3>
     <p class="mag-dek">{{ p.tagline | mdi }}</p>
     {{ p.summary | md }}
     {% if p.stack %}

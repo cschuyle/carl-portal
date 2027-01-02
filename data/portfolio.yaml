@@ -203,7 +203,7 @@ themes:
       the job postings; Gom Jobber helps collate and navigate the postings, and
       compose tailored resumes and customize cover letters using your own voice.
 
-      The name is a nod to one of my alltime favorite books: Dune.
+      The name is a nod to one of my alltime favorite books: *Dune*.
 
       **Paydown Plan** <span class="badge badge-soon">soon</span>, for monthly
       budgeting and long-term planning how to pay down debt (or grow your
@@ -280,7 +280,7 @@ projects:
 
   - slug: le-petit-prince
     theme: collector
-    name: Le Petit Prince in Lots of Languages
+    name: "*Le Petit Prince* in Lots of Languages"
     tagline: My collection of *The Little Prince* in translation.
     summary: >-
       A searchable, sortable gallery of the more than 1,000 editions of *Le

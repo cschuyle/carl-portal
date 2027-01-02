@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block meta %}<meta name="description" content="My projects, and how they fit together.">{% endblock %}
 {% block title %}Map · Carlton Schuyler{% endblock %}
-{% macro name_of(n) %}{% if n.dot and n.name.endswith(".") %}{{ n.name[:-1] }}<span style="color: {{ n.dot }}">.</span>{% else %}{{ n.name }}{% endif %}{% endmacro %}
+{% macro name_of(n) %}{{ n.name_html }}{% endmacro %}
 {% block content %}
 <h1 class="page-title">Map</h1>
 <p class="lede">My projects, and how they fit together. Pick one to see what it does; drag them around if you like.</p>
@@ -28,8 +28,8 @@
     {{ n.summary | md }}
     <ul>
       {% for li in project_map.links %}
-      {% if li.from == n.slug %}<li>{{ li.label | capitalize }} <a href="#{{ li.to }}">{{ (project_map.nodes | selectattr("slug", "equalto", li.to) | first).name }}</a></li>{% endif %}
-      {% if li.to == n.slug %}<li>{{ li.inverse | capitalize }} <a href="#{{ li.from }}">{{ (project_map.nodes | selectattr("slug", "equalto", li.from) | first).name }}</a></li>{% endif %}
+      {% if li.from == n.slug %}<li>{{ li.label | capitalize }} <a href="#{{ li.to }}">{{ (project_map.nodes | selectattr("slug", "equalto", li.to) | first).name_html }}</a></li>{% endif %}
+      {% if li.to == n.slug %}<li>{{ li.inverse | capitalize }} <a href="#{{ li.from }}">{{ (project_map.nodes | selectattr("slug", "equalto", li.from) | first).name_html }}</a></li>{% endif %}
       {% endfor %}
     </ul>
     {% for l in n.links if l.href.startswith("https://github.com/") %}

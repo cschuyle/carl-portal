@@ -336,3 +336,11 @@ def test_add_heading_ids_unique_and_keeps_existing():
     html = '<h2>Skills</h2><h3><strong>Dev</strong>, Acme</h3><h2>Skills</h2><h2 id="x">X</h2>'
     assert re.findall(r'id="([^"]+)"', build.add_heading_ids(html)) == [
         "skills", "dev-acme", "skills-2", "x"]
+
+
+def test_project_name_takes_inline_markdown_and_dot():
+    p = build.normalise_portfolio({"projects": [project(name="*Le Petit Prince* in X")]})[0]
+    assert p["name"] == "Le Petit Prince in X"
+    assert p["name_html"] == "<em>Le Petit Prince</em> in X"
+    g = build.normalise_portfolio({"projects": [project(name="gnfj.", dot="#ec6a35")]})[0]
+    assert g["name_html"] == 'gnfj<span style="color: #ec6a35">.</span>'

@@ -9,7 +9,7 @@
   {% for st in tour.steps %}
   <li class="tour-step" id="step-{{ loop.index }}">
     <p class="tour-app">Step {{ loop.index }} of {{ tour.steps | length }} ·
-      <a href="{{ root }}map.html#{{ st.app }}">{% if st.dot and st.name.endswith(".") %}{{ st.name[:-1] }}<span style="color: {{ st.dot }}">.</span>{% else %}{{ st.name }}{% endif %}</a></p>
+      <a href="{{ root }}map.html#{{ st.app }}">{{ st.name_html }}</a></p>
     <h2>{{ st.title }}</h2>
     <p>{{ st.body | mdi }}</p>
     {% if st.try %}<p class="tour-try"><strong>Try this:</strong> {{ st.try | mdi }}</p>{% endif %}

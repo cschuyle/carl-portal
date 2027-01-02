@@ -27,7 +27,7 @@ from pathlib import Path
 import markdown
 import yaml
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
-from markupsafe import Markup
+from markupsafe import Markup, escape
 
 ROOT = Path(__file__).resolve().parent
 CONTENT = ROOT / "content"
@@ -55,6 +55,20 @@ def md_inline(text: str) -> Markup:
     if html.startswith("<p>") and html.endswith("</p>") and html.count("<p>") == 1:
         html = html[3:-4]
     return Markup(html)
+
+
+def name_html(name: str, dot: str | None) -> Markup:
+    """A project's name (inline Markdown, e.g. *italics*) as HTML, its trailing . in `dot`'s
+    colour when it has one, as on the app's logo."""
+    html = str(md_inline(name))
+    if dot and html.endswith("."):
+        html = html[:-1] + f'<span style="color: {escape(dot)}">.</span>'
+    return Markup(html)
+
+
+def name_text(name: str) -> str:
+    """A project's name as plain text, for where markup can't go (labels, search)."""
+    return unescape(re.sub(r"<[^>]+>", "", str(md_inline(name))))
 
 
 def split_front_matter(text: str) -> tuple[dict, str]:
@@ -94,6 +108,8 @@ def normalise_portfolio(data: dict) -> list[dict]:
                              ("repo", None), ("guest", None), ("image", None), ("dot", None),
                              ("draft", False), ("keywords", [])):
             p.setdefault(key, default)
+        p["name_html"] = name_html(p["name"], p["dot"])
+        p["name"] = name_text(p["name"])
     return projects
 
 
@@ -164,7 +180,9 @@ def normalise_map(data: dict, projects: list[dict], themes: list[dict] = ()) -> 
         color = n.get("color")
         if color and not re.fullmatch(r"#[0-9a-fA-F]{6}", str(color)):
             raise BuildError(f"map.yaml: {slug!r} color must be #rrggbb, in quotes: {color!r}")
-        nodes.append({"slug": slug, "name": src["name"], "dot": src.get("dot"), "color": color,
+        nodes.append({"slug": slug, "name": name_text(src["name"]),
+                      "name_html": src.get("name_html") or name_html(src["name"], src.get("dot")),
+                      "dot": src.get("dot"), "color": color,
                       "at": n.get("at"),
                       "tagline": src["tagline"], "summary": src["summary"],
                       "stack": src.get("stack") or [], "image": image,
@@ -209,6 +227,7 @@ def normalise_tour(data: dict, project_map: dict) -> dict:
         if not node["links"]:
             raise BuildError(f"tour.yaml: steps[{i}] app: nothing to open: {st['app']!r}")
         steps.append({"app": st["app"], "name": node["name"], "dot": node["dot"],
+                      "name_html": node.get("name_html") or name_html(node["name"], node["dot"]),
                       "title": st["title"], "body": st["body"], "try": st.get("try"),
                       "links": node["links"]})
     return {"title": data["title"], "intro": data["intro"], "steps": steps,
@@ -292,7 +311,7 @@ def search_index(themes: list[dict], project_map: dict, facets: dict) -> list[di
 
 def map_json(m: dict) -> dict:
     """The map as the page's script reads it: Markdown rendered, image URLs versioned."""
-    return {"nodes": [{**n, "tagline": str(md_inline(n["tagline"])),
+    return {"nodes": [{**n, "name_html": str(n["name_html"]), "tagline": str(md_inline(n["tagline"])),
                        "summary": str(md_block(n["summary"])),
                        "image": asset(n["image"]) if n["image"] else None} for n in m["nodes"]],
             "links": m["links"]}

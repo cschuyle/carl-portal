@@ -34,12 +34,7 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
-  function nameHtml(n) {
-    if (n.dot && n.name.slice(-1) === ".") {
-      return esc(n.name.slice(0, -1)) + '<span style="color: ' + esc(n.dot) + '">.</span>';
-    }
-    return esc(n.name);
-  }
+  function nameHtml(n) { return n.name_html; }  // built from the name's Markdown
 
   // --- Model -------------------------------------------------------------------------------
   var bySlug = {};
