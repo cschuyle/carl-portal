@@ -92,7 +92,11 @@ After an app's image script pushes a new image:
 ```sh
 ssh demos 'cd /opt/demos && docker compose pull && docker compose up -d'
 ```
-There's also a `demos/depli.redeploy-latest-images.sh` script which does the same.
+Or run `redeploy-latest-images.sh` (here): the same, and it also copies `DEMOS-CHEATSHEET.md` to `~` on
+the VM, for reading while signed in there.
+
+Adding a demo: `ADDING-A-DEMO.md`. The terminal demo's setup troubles and their fixes:
+`TERMINAL-DEMO-SAGA.md`.
 
 ## Updating
 

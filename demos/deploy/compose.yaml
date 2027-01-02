@@ -57,10 +57,16 @@ services:
       - --check-origin
       - --max-clients=4
       - --ping-interval=30
-      - --client-option=titleFixed=brdzai
-      - --client-option=enableSixel=true
-      - --client-option=disableReconnect=true
-      - --client-option=disableLeaveAlert=true
+      # Each client option as two words (-t, then key=value): ttyd 1.7.7 loops forever, at full CPU and
+      # never listening, on the --client-option=key=value form.
+      - -t
+      - titleFixed=brdzai
+      - -t
+      - enableSixel=true
+      - -t
+      - disableReconnect=true
+      - -t
+      - disableLeaveAlert=true
       - /app/cli/guest-session
     environment:
       # The public address: the client shows it, and it's the one the guest link is traded at.
