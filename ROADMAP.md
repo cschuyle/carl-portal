@@ -71,4 +71,18 @@
   short write freeze. Port Render-specific settings (e.g. gnfj's `FORWARDED_ALLOW_IPS`: behind
   Caddy, each app must trust its forwarded headers, as morsor had to) and custom domains.
 - **Add recipes**
-- **A demo of the brdzai terminal app** in a terminal emulator in the web page itself.
+- **A demo of the brdzai terminal app**, in a terminal emulator in the web page: its own
+  `go/brdzai-terminal`, beside the web app's `go/brdzai`, and both on the brdzai card. ttyd, in its
+  own container on the demos VM with its own hostname behind Caddy (e.g.
+  `brdzai-term-demo.carlschuyler.com`), serves the page (xterm.js) and starts the real native
+  `brdzai` binary for each visitor, signed in as a guest (`BRDZAI_TOKEN`) against the brdzai demo.
+  It runs only `brdzai`, never a shell. It needs a cap on sessions at once, an idle timeout, and
+  memory and CPU limits per session (the demos VM's `mem_limit`s are still guesses). Pictures:
+  brdzai gets a setting that forces iTerm2-style images, which xterm.js's image add-on can draw.
+  Check that the add-on handles `doNotMoveCursor`. The card's "The demo is the web app" changes.
+  Guest token: as for the web app, `go/brdzai-terminal` (a Cloudflare function) signs a one-time
+  guest link with `MORSOR_GUEST_KEY` and redirects to the ttyd hostname with it in the URL; ttyd's
+  `--url-arg` hands it to a startup script that trades it with the brdzai demo for a token, then
+  runs `brdzai`. The key stays in Cloudflare; only visitors through the go page get in. brdzai's
+  `/login/guest` answers with a cookie and a redirect, so it likely needs a form that returns the
+  token itself.
